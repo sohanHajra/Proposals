@@ -6,7 +6,7 @@ Sasha Stoikov and Rolf Waeber. *Reducing transaction costs with low-latency trad
 Companion talk read alongside it. Sasha Stoikov, *Time is Money. Estimating the Cost of Latency in Trading*, Cornell University, slides dated April 16, 2015, 61 slides. Where a point comes only from the talk, I say "talk" and give the slide.
 
 ## Reading depth
-I read the preprint all the way through, every section, figure and the reference list, and viewed every page as an image to check the figures and Table 1. I read every slide of the talk, and viewed each slide with a chart or table as an image. I did not rerun anything. Values I quote from charts are read by eye, so treat them as approximate.
+I read the preprint all the way through, every section, figure and table and the reference list. I went through every slide of the talk, charts and tables included. I didn't redo their calculations beyond the few checks I mention below. Values I quote from charts are read by eye, so treat them as approximate.
 
 ## Core idea
 A trader must sell one lot within a short window T using market orders only. The top of book imbalance, bid size over bid plus ask size, predicts the next price move. With latency L the order fills at the bid L milliseconds after the decision. The paper solves when to sell as an optimal stopping problem, and calls the drop in value as L grows the cost of latency (pp. 2 to 3).

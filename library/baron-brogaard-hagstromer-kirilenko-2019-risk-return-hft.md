@@ -4,7 +4,7 @@
 Matthew Baron, Jonathan Brogaard, Björn Hagströmer and Andrei Kirilenko (2019). *Risk and Return in High-Frequency Trading*. Journal of Financial and Quantitative Analysis 54(3):993-1024, June 2019. [doi:10.1017/S0022109018001096](https://doi.org/10.1017/S0022109018001096). Published online 2018.
 
 ## Reading depth
-I read the published article all the way through, pages 993 to 1024, including every footnote and the reference list. I viewed Tables 2 to 6 and Figure 1 as page images because the text layer drops minus signs. I did not read the Supplementary Material (Sections A1 to A11), which holds the fee adjustment, the alternative latency measures, the persistence regressions and the firm list. Where the article only points to it, I say so and claim nothing about its contents.
+I read the published article all the way through, pages 993 to 1024, including every table, figure and footnote and the reference list. I did not read the Supplementary Material (Sections A1 to A11), which holds the fee adjustment, the alternative latency measures, the persistence regressions and the firm list. Where the article only points to it, I say so and claim nothing about its contents.
 
 ## Core idea
 Does being fast pay, and is it absolute speed or rank that matters? Using regulator data that names the firm on every trade, the authors measure each high frequency firm's reaction time and relate it to its trading revenue. Their answer is that rank among competitors explains revenue far better than raw speed (pp. 993 to 997).
