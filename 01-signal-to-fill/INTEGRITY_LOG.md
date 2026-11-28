@@ -44,7 +44,7 @@ This time I did it by rereading every changed file against its source (the two p
 **Open**
 - RQ2 is now restricted to INTC and MSFT. I chose this from the spread audit before computing any fill or markout number, but it is still a choice made after seeing data, and it is written down as such.
 - The 0.1 bps bar is a judgement call. It is fixed now so it cannot move after results.
-- Tables and figures in Albers et al. did not render and some Yueshen figure pages were images I did not view. Only numbers stated in their text are quoted.
+- Tables and figures in Albers et al. did not render and I hadn't yet read some of the Yueshen figures. Only numbers stated in their text are quoted.
 - LOBSTER files only carry messages inside the 10 level window, so lifecycle shares describe orders that stayed in view.
 
 **Checked, no issue**
