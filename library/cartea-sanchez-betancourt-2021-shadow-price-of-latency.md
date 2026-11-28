@@ -9,14 +9,14 @@ I read the typeset journal article, pages 254 to 294. Page numbers in this note 
 I read it all the way through, every table and figure included, and the appendices too. I followed the proofs in Appendix A to see how each step goes and what it rests on, but I did not rederive them. Values I quote from figures are read off the charts, so treat them as approximate. Table values are as printed, and I checked a few of the sums myself.
 
 ## Core idea
-A trader who takes liquidity with a price limit aims at the best quote she saw. By the time her order lands the quote may have moved. If it moved away she misses, and if it moved toward her she gets a better price. She can either pay to be faster or let each order walk the book a little (the "discretion"). The paper builds a rule that sets that discretion order by order, then asks what reaching the same fill ratio by cutting latency would be worth. That money figure is the shadow price of latency (pp. 254 to 256).
+A trader who takes liquidity with a price limit aims at the best quote it saw. By the time the order lands the quote may have moved. If it moved away the order misses, and if it moved toward the order it gets a better price. The trader can either pay to be faster or let each order walk the book a little (the "discretion"). The paper builds a rule that sets that discretion order by order, then asks what reaching the same fill ratio by cutting latency would be worth. That money figure is the shadow price of latency (pp. 254 to 256).
 
 ## Model and its assumptions
 - Latency is defined broadly, from the moment the exchange streams the quote to the moment it processes the order, decision time included (pp. 257 to 258).
 - Orders are fill or kill or immediate or cancel with a limit price. Discretion is the gap between the limit and the best quote the trader saw (p. 260).
 - Volatility of the microprice follows a mean reverting process, with an Ornstein Uhlenbeck and a Heston version as checks (p. 262).
 - The trader's rolling fill ratio is itself modelled as mean reverting. Volatility above its long run level pushes it down and discretion pushes it up, linearly and without a bound (equations 9 and 10, pp. 262 to 263). This is a reduced form for the fill ratio, not a model of the book or the queue.
-- She penalises discretion and distance from a target fill ratio quadratically and guards against a wrong fill model with an entropy penalty (pp. 264 to 265). The result is a closed form feedback rule. Discretion rises when the fill ratio is below target and when volatility is above its mean (Theorem 1, p. 266, and p. 267).
+- The trader penalises discretion and distance from a target fill ratio quadratically and guards against a wrong fill model with an entropy penalty (pp. 264 to 265). The result is a closed form feedback rule. Discretion rises when the fill ratio is below target and when volatility is above its mean (Theorem 1, p. 266, and p. 267).
 - The noise in the fill ratio is independent of the noise in volatility. With correlation the closed form survives for two of the three volatility models (footnote 5, p. 263). The main result needs the ambiguity aversion to stay below a stated bound (Theorem 1).
 
 ## Data
@@ -34,7 +34,7 @@ A trader who takes liquidity with a price limit aims at the best quote she saw. 
 - Misses rise with volatility. Across pooled volatility quartiles T1's fill rate goes 94.7%, 92.7%, 90.8%, 87.5% (Table 5, p. 273) and T2's 94.5%, 92.0%, 89.9%, 84.3% (Table 8, p. 275). The top quartile holds 36.5% of T1's misses and 40.0% of T2's (p. 255, and it matches the tables).
 - With the rule and a target discretion of zero, T1 would have filled 8,318 of its 9,483 misses at 1.76 ticks on average. A market order 20 ms or 100 ms later would have cost 2.01 or 2.58 ticks on those same trades (Table 4, p. 272). For T2 the numbers are 6,283 of 7,038 at 1.24 ticks against 2.82 and 2.75 (Table 7, p. 275).
 - In the top volatility quartile the gap is wider. T1 1.88 ticks against 3.04 for the 100 ms retry, T2 1.86 against 3.31 (Tables 5 and 8).
-- Implied latency: T1's naive orders fill as if her latency were 20.02 ms on average (median 18), and the rule's fills match a latency of about 2.34 ms (Table 9, p. 278). On one day the map runs from 100% at 0 ms to 89% at 50 ms (p. 277).
+- Implied latency: T1's naive orders fill as if the trader's latency were 20.02 ms on average (median 18), and the rule's fills match a latency of about 2.34 ms (Table 9, p. 278). On one day the map runs from 100% at 0 ms to 89% at 50 ms (p. 277).
 - Shadow price: T1 would pay about 3 million JPY (about 30,000 USD) over the period to go from 20.02 ms to 2.34 ms, with about 5 million JPY as an upper bound (Table 10, p. 279). The authors say this is below what colocation and hardware cost, on the word of market participants (p. 279).
 - Results barely move with the horizon, the volatility model, or shocks of 20% to the volatility parameters (Tables 11 to 18, pp. 290 to 293).
 
