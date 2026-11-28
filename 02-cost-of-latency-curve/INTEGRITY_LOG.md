@@ -1,0 +1,13 @@
+# 02 Integrity log
+
+What I found when I went back over each piece of work, what I fixed, and what is still open.
+
+## 2026-11-28 · Step 0
+
+- **Open:** The Step 0 rules were written before the runs (11:58 and 12:15 CST) but committed after them. Git can't show the order. Said so in the rules file, the README and the notebook.
+- **Checked:** ETHUSDT and 1000PEPEUSDT were run first as a code check, after the rules were written. Disclosed in the notebook. Neither changed a threshold.
+- **Checked:** The tidied script reproduces the original run exactly on those two symbols.
+- **Checked:** The universe is every listed USDT perpetual on each day, with no symbol added or dropped by hand. Empty files are listed in each day's summary.
+- **Checked, bias:** I first told myself crypto alone was enough because the pass rule was met. On a second look the symbols below 0.40 are mostly thin books, so liquidity and r move together. The README says crypto can run the test but not settle it.
+- **Open:** Both days were test days for BTCUSDT in 01. That was a different question and Step 0 never computes a latency cost, but the overlap is noted. They are build days for 02.
+- **Open:** No literature review in this folder yet. The README's line that no direct test has turned up is from my own search so far and stays provisional.

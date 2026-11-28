@@ -1,0 +1,18 @@
+# 02 Lab notebook
+
+## 2026-11-28 (Sat) · Step 0, is there a range of r to test?
+
+- **Why:** Moallemi and Sağlam's closed form needs r = σ√Δt/δ below about 0.40<!--nc-->. In 01, BTCUSDT's spread was one tick almost all the time, so I expected Bitcoin to be far outside it. Before planning anything I wanted to know whether any crypto perpetuals sit inside.
+- **Rules first:** I wrote the measures and the pass rule at 11:58 CST, before reading any data ([rules](step0/SPEC.md)). At least 15<!--nc--> active symbols below 0.40<!--nc--> at every delay from 1<!--nc--> to 500<!--nc--> ms, with r spanning a factor of 10<!--nc--> or more.
+- **Universe:** Every Binance USDT perpetual Tardis lists across 2026-11-01, 758<!--c:s0.sun.universe--> of them. Two files were empty. 610<!--c:s0.sun.usable--> had enough updates to count.
+- **One thing to say plainly:** I ran ETHUSDT and 1000PEPEUSDT first to check the code worked. That was after the rules were written, with the same code, and they are part of the run. It did show me early that ETH is already past 0.40<!--nc--> at 10<!--nc--> ms.
+- **Result, Sunday:** passes. 463<!--c:s0.sun.below_all--> symbols below 0.40<!--nc--> at every delay, r spanning 671<!--c:s0.sun.span--> times. The 5<!--nc--> minute volatility check and the direct check of mid moves agree closely. Median r at 100<!--nc--> ms is 0.09<!--c:s0.sun.median100-->.
+- **Bitcoin:** r of 7.7<!--c:s0.sun.btc100--> at 100<!--nc--> ms and 17.3<!--c:s0.sun.btc500--> at 500<!--nc--> ms. Only under about a millisecond is it inside the range.
+- **Surprise:** I expected crypto to be mostly outside the range. Most perpetuals are inside, but they're the thin ones. Of the 63<!--c:s0.sun.busy.symbols--> busiest, 23<!--c:s0.sun.busy.below_100ms--> are below 0.40<!--nc--> at 100<!--nc--> ms and 10<!--c:s0.sun.busy.below_500ms--> at 500<!--nc--> ms.
+- **Weekday recheck:** 2026-11-01 was a Sunday, and quiet days lower volatility and so r. At 12:15 CST, before opening it, I added 2026-10-01, a Thursday, with the same code and thresholds. It passes too. 464<!--c:s0.thu.below_all--> of 692<!--c:s0.thu.usable--> active symbols are below 0.40<!--nc--> at every delay, spanning 490<!--c:s0.thu.span--> times, and median r at 100<!--nc--> ms is 0.11<!--c:s0.thu.median100-->. Weekday volatility roughly doubles r for the big names. Bitcoin is at 17.0<!--c:s0.thu.btc100--> at 100<!--nc--> ms and 38.1<!--c:s0.thu.btc500--> at 500<!--nc--> ms. Of the 154<!--c:s0.thu.busy.symbols--> busiest, 68<!--c:s0.thu.busy.below_100ms--> are below 0.40<!--nc--> at 100<!--nc--> ms and 20<!--c:s0.thu.busy.below_500ms--> at 500<!--nc--> ms.
+- **What I take from it:** crypto alone is enough to run the test but not to settle it. Low r and thin books go together, so a curve could reflect liquidity rather than r. Equities break that link, so 02 will add Nasdaq full depth data with a written rule for which stocks.
+- **Code:** I tidied the script before committing it (paths, names, comments). To check nothing changed, I reran ETHUSDT and 1000PEPEUSDT for 2026-11-01 with the committed version and every number matched the original run.
+- *Limits and gaps*
+  - *Missing:* whether latency costs are measurable on thin books; any venue but Binance; any check of tick sizes against contract specs.
+  - *Fell short:* the rules were committed after the runs, so the order rests on my word and these timestamps.
+  - *More resources:* Nasdaq full depth data. One day across every Nasdaq stock is priced at about 90<!--nc--> dollars, more than a single free credit, so the stock rule has to come first.

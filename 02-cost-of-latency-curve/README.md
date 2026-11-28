@@ -1,0 +1,35 @@
+# 02 Cost of Latency Curve
+
+Does the cost of latency on real order books follow Moallemi and Sağlam (2013)? Their closed form says that for a trader working a limit order, the cost of delay as a share of the cost of immediacy depends on one ratio, r = σ√Δt/δ, the price move over the delay against the spread. If that's right, costs across very different assets and delays should fall on one curve against r, and the curve should bend like a square root with a log term.
+
+## Status
+
+🟡 In progress. The feasibility check (Step 0) is done. No preregistration yet and no test data opened.
+
+- [Step 0 rules](step0/SPEC.md)
+- [Lab notebook](LAB_NOTEBOOK.md)
+- [Integrity log](INTEGRITY_LOG.md)
+
+## Step 0. Is there anything to test?
+
+The closed form only works when r is below about 0.40<!--nc-->. Bitcoin is far outside that, so before writing anything down I checked how many crypto perpetuals sit inside it. I took every Binance USDT perpetual listed across the day, with no picking, and measured spread and volatility. Nothing about latency cost was computed.
+
+| Day | Perpetuals | Active | Below 0.40<!--nc--> at every delay, 1<!--nc--> to 500<!--nc--> ms | Spread of r |
+|---|---|---|---|---|
+| 2026-11-01, Sunday | 758<!--c:s0.sun.universe--> | 610<!--c:s0.sun.usable--> | 463<!--c:s0.sun.below_all--> | 671<!--c:s0.sun.span--> times |
+| 2026-10-01, Thursday | 742<!--c:s0.thu.universe--> | 692<!--c:s0.thu.usable--> | 464<!--c:s0.thu.below_all--> | 490<!--c:s0.thu.span--> times |
+
+The bar I set beforehand was 15<!--nc--> symbols and a tenfold spread, so both days pass easily.
+
+The catch is who those symbols are. Of the 154<!--c:s0.thu.busy.symbols--> busiest perpetuals on the Thursday, only 20<!--c:s0.thu.busy.below_500ms--> are below 0.40<!--nc--> at 500<!--nc--> ms. Most of the range comes from thin books with wide spreads, and Bitcoin sits at r of 17.0<!--c:s0.thu.btc100--> at 100<!--nc--> ms. A curve fitted on crypto alone could end up tracking how thin a book is rather than r. US stocks have deep books and small r together, so I plan to add Nasdaq full depth data, with the stocks chosen by a written rule.
+
+## What Step 0 doesn't show
+
+- Whether the cost of latency is big enough to measure above the noise. Thin books mean few fills.
+- More than one venue, or more than two days. Both days are now build days and won't be test days.
+- Exact tick sizes. I inferred them from the prices seen that day.
+- The order of events in git. I wrote the rules before running anything, but committed them afterwards.
+
+## Next
+
+A literature review (no direct test of the closed form on order books has turned up in my search so far), pricing the equity data, then a preregistration with the symbol rule, the tests and what would count as a failure.
