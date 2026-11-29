@@ -4,7 +4,7 @@
 Bartholomäus Ende, Tim Uhle and Moritz C. Weber (2011). *The Impact of a Millisecond: Measuring Latency Effects in Securities Trading*. Wirtschaftsinformatik Proceedings 2011, paper 116, 10th International Conference on Wirtschaftsinformatik, Zurich. Read from the AIS eLibrary copy, 12 pages including the cover sheet.
 
 ## Reading depth
-I read the whole paper. Its figures are charts whose main numbers the text states, and I quote only numbers from the text and tables.
+I read the whole paper. Its figures are charts whose main numbers the text states, and I quoted only numbers from the text and tables.
 
 ## Core idea
 Over a delay, the top of the book can change against you. The paper measures how often that happens on Xetra for delays of 1 to 100 ms, for four simple strategies (buy or sell, with market or with limit orders), and calls it order book fluctuation (pp. 4 to 6).
