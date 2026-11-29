@@ -26,3 +26,10 @@
 - *Limits and gaps*
   - *Missing:* Garvey (2012). Google Scholar's citation list.
   - *Fell short:* some citing papers were screened on title and abstract only.
+
+## 2026-11-29 (Sun) · the one page proposal
+
+- **What:** Wrote the one page [proposal](PROPOSAL.md) for 02, in the same format as 01's.
+- **Order of events:** My usual order is proposal first, then reading, then the preregistration. This time Step 0 came before the proposal. I ran it as an exploratory check to see whether the question could be asked at all, and the proposal was written afterwards with that result in hand. Step 0 computed no latency cost, so it doesn't touch what 02 will test.
+- *Limits and gaps*
+  - *Fell short:* the proposal was not written before the first look at data, as the diagram on the front page says it should be.

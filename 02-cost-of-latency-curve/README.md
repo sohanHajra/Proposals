@@ -6,6 +6,7 @@ Does the cost of latency on real order books follow Moallemi and Sağlam (2013)?
 
 🟡 In progress. The feasibility check (Step 0) is done. No preregistration yet and no test data opened.
 
+- [Proposal](PROPOSAL.md)
 - [Step 0 rules](step0/SPEC.md)
 - [Lab notebook](LAB_NOTEBOOK.md)
 - [Integrity log](INTEGRITY_LOG.md)
