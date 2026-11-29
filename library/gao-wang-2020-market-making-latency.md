@@ -4,7 +4,7 @@
 Xuefeng Gao and Yunhan Wang (2020). *Optimal market making in the presence of latency*. Quantitative Finance 20(9). I read the arXiv version 3 of March 17, 2020 (arXiv 1806.05849), 38 pages. Page numbers below are from it.
 
 ## Reading depth
-I read the main text, Sections 1 to 6, all the way through, and Appendices A and C in full. I did not work through the proofs in Appendix B. Numbers I quote come from the text and tables. I don't read values off Figures 2 to 4.
+I read the main text, Sections 1 to 6, all the way through, and Appendices A and C in full. I did not work through the proofs in Appendix B. Numbers I quote come from the text and tables. I didn't read values off Figures 2 to 4.
 
 ## Core idea
 A market maker in a large tick stock quotes one unit on each side every Δt, and every quote lands a fixed latency later. The price is a symmetric one tick random walk with jumps at rate λ. Quotes fill either from "uninformed" market orders at rate λ+ or λ− while the price stays put, or because the price jumps through them. The paper sets this up as a Markov decision problem and asks when making markets pays and how latency hurts (pp. 1 to 5).
