@@ -16,3 +16,13 @@
   - *Missing:* whether latency costs are measurable on thin books; any venue but Binance; any check of tick sizes against contract specs.
   - *Fell short:* the rules were committed after the runs, so the order rests on my word and these timestamps.
   - *More resources:* Nasdaq full depth data. One day across every Nasdaq stock is priced at about 90<!--nc--> dollars, more than a single free credit, so the stock rule has to come first.
+
+## 2026-11-28 (Sat, evening) · reading and data, before the preregistration
+
+- **Who has tested this:** I went through every paper I could find that cites Moallemi and Sağlam, across three citation databases. None tests their closed form on order book data, replays their trader, or checks how cost scales with delay against the spread. So for now the claim is that no direct test turned up in my search, not that none exists. Google Scholar's list and Garvey (2012), the one other paper framed as an empirical cost of latency, are still to come.
+- **Read in full and added to the library:** Stoikov and Waeber (2016) with Stoikov's talk, Baron, Brogaard, Hagströmer and Kirilenko (2019), Gao and Wang (2020) and Ende, Uhle and Weber (2011). Gao and Wang's appendix is the closest precedent for how I plan to replay orders through a real Nasdaq book. Their filter on orders whose price moved during the delay is one I won't copy, since that's where this cost lives.
+- **Equity data:** Nasdaq full depth from Databento, inside a one month window, with the stocks drawn by a written rule. The raw files stay off GitHub under the data licence.
+- **Next:** finish the preregistration, commit it, then fetch data.
+- *Limits and gaps*
+  - *Missing:* Garvey (2012). Google Scholar's citation list.
+  - *Fell short:* some citing papers were screened on title and abstract only.

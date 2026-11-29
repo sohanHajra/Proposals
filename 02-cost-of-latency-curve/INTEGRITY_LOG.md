@@ -11,3 +11,9 @@ What I found when I went back over each piece of work, what I fixed, and what is
 - **Checked, bias:** I first told myself crypto alone was enough because the pass rule was met. On a second look the symbols below 0.40 are mostly thin books, so liquidity and r move together. The README says crypto can run the test but not settle it.
 - **Open:** Both days were test days for BTCUSDT in 01. That was a different question and Step 0 never computes a latency cost, but the overlap is noted. They are build days for 02.
 - **Open:** No literature review in this folder yet. The README's line that no direct test has turned up is from my own search so far and stays provisional.
+
+## 2026-11-28 (evening) · literature before the preregistration
+
+- **Checked:** Every paper named in the notebook entry was read in full before I wrote about it, with what I left unread stated in each library note.
+- **Open:** Garvey (2012) is on loan and unread. The no direct test line stays provisional until it is read.
+- **Checked, bias:** Gao and Wang drop delayed orders whose price moved. I noted it so the replay doesn't inherit a filter that would hide the cost being measured.
