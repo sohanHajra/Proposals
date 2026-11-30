@@ -5,7 +5,7 @@
 **Research questions, each taken from a one page proposal to running code.**
 I write the hypotheses down before I look at any test results. Dead ends stay in the log, and a null result gets published like any other.
 
-*Sohan Hajra · UIUC B.S. Mathematics & Computer Science · [sohanhajra.github.io](https://sohanhajra.github.io)*
+*Sohan Hajra · UIUC B.S. Mathematics & Computer Science · [sohanhajra.com](https://sohanhajra.com)*
 
 [![claimcheck](https://github.com/sohanHajra/Proposals/actions/workflows/claimcheck.yml/badge.svg)](https://github.com/sohanHajra/Proposals/actions/workflows/claimcheck.yml)
 
