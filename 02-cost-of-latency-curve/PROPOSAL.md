@@ -27,4 +27,4 @@ I would look for three things. First, whether the measured cost matches the pred
 
 **Reading Moallemi and Sağlam for 01:** Their paper gave a closed form I couldn't find tested against real books, and my BTCUSDT data sat outside its range. [library note](../library/moallemi-saglam-2013-cost-of-latency.md)
 
-**UIUC / B.S. MATHEMATICS & COMPUTER SCIENCE** linkedin.com/in/sohan-hajra | github.com/sohanHajra | sohanhajra.github.io | sohancollege27@gmail.com
+**UIUC / B.S. MATHEMATICS & COMPUTER SCIENCE** linkedin.com/in/sohan-hajra | github.com/sohanHajra | sohanhajra.com | sohancollege27@gmail.com
