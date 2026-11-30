@@ -29,4 +29,4 @@ I would plot fill probability and execution shortfall across delay ranges, with 
 
 **ChainDEX prototype** Looking again at swap quotes and slippage reminded me that a quoted price and an executed trade are different things. [sohanHajra/ChainDEX](https://github.com/sohanHajra/ChainDEX)
 
-**UIUC / B.S. MATHEMATICS & COMPUTER SCIENCE** linkedin.com/in/sohan-hajra | github.com/sohanHajra | sohanhajra.github.io | sohancollege27@gmail.com
+**UIUC / B.S. MATHEMATICS & COMPUTER SCIENCE** linkedin.com/in/sohan-hajra | github.com/sohanHajra | sohanhajra.com | sohancollege27@gmail.com
