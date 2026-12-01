@@ -54,3 +54,7 @@ flowchart LR
 - A proposal that isn't good enough ships late rather than thin.
 - Every result number in a proposal's notes carries a hidden tag that points to the field in the results file it came from. [claimcheck](claimcheck/) rereads those files and fails when a number in the prose and the file disagree. It also checks that every source says how deeply I read it and that the preregistration was committed before any test day result. Run it with `make verify` in a proposal folder. It also runs on every push, and the badge at the top shows the last result. It can't tell whether a result is right, only that the notes report what the code wrote. Every new proposal uses it from the start, following [this guide](claimcheck/ADOPTING.md).
 - Each proposal keeps an [integrity log](01-signal-to-fill/INTEGRITY_LOG.md). When I finish a piece of work I go back over the logic, the sources and any bias, and write down what I found and what I fixed.
+
+## License and citing
+
+The code (claimcheck, scripts and each proposal's code) is under the [MIT License](LICENSE). The writing, notes, figures and results are under [CC BY 4.0](LICENSE-CC-BY-4.0), so you can reuse them as long as you credit me. To cite this work, use the Cite this repository button or [CITATION.cff](CITATION.cff).
