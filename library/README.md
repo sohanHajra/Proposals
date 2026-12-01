@@ -22,3 +22,4 @@ I don't keep the PDFs here, for copyright reasons. Each note gives the DOI or th
 | Baron, Brogaard, Hagströmer & Kirilenko (2019), Journal of Financial and Quantitative Analysis 54(3):993-1024 | [baron-brogaard-hagstromer-kirilenko-2019-risk-return-hft.md](baron-brogaard-hagstromer-kirilenko-2019-risk-return-hft.md) | 02 literature check |
 | Gao & Wang (2020), Quantitative Finance 20(9) (read in the arXiv v3 of March 2020) | [gao-wang-2020-market-making-latency.md](gao-wang-2020-market-making-latency.md) | 02 literature check |
 | Ende, Uhle & Weber (2011), Wirtschaftsinformatik Proceedings 2011, paper 116 | [ende-uhle-weber-2011-impact-of-a-millisecond.md](ende-uhle-weber-2011-impact-of-a-millisecond.md) | 02 literature check |
+| Garvey (2012), Journal of Trading 7(1):62-73 (read in the September 2011 author manuscript) | [garvey-2012-latency-cost-information.md](garvey-2012-latency-cost-information.md) | [02-cost-of-latency-curve](../02-cost-of-latency-curve/) |
