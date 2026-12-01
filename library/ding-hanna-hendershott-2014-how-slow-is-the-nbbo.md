@@ -1,0 +1,84 @@
+# Ding, Hanna & Hendershott (2014), How Slow Is the NBBO? A Comparison with Direct Exchange Feeds
+
+## Citation
+Shengwei Ding, John Hanna and Terrence Hendershott (2014). *How Slow Is the NBBO? A Comparison with Direct Exchange Feeds*. The Financial Review 49(2):313-332, special issue on computerized and high frequency trading. [doi:10.1111/fire.12037](https://doi.org/10.1111/fire.12037). The authors keep a copy and the online appendix on [Hendershott's faculty page](https://faculty.haas.berkeley.edu/hender/).
+
+I read the published version, 20 pages. Page numbers below are the journal's own (pp. 313 to 332). The online appendix named in footnote 7 is a separate six page file, [NBBO_Appendix.pdf](http://faculty.haas.berkeley.edu/hender/NBBO_Appendix.pdf), with its own Appendices A to C and no page numbers, so I cite it as "online App A", "App B", "App C".
+
+## Reading depth
+I read the paper all the way through on 2026-12-01, main text, every footnote, Figures 1 to 6, Tables 1 to 4 and the reference list. I also read the six page online appendix. I redid the Section 5 arithmetic by hand and checked the text's numbers against the tables and the figure labels. Values I give from the charts are my reading of them and approximate, except where the figure prints the number itself (Figures 4 and 5 print counts, medians and means under each panel). I didn't check Table 1's value column for every security, only for AAPL and a few others, and I have not seen any working paper version, the data or the Matlab code.
+
+## Core idea
+The SIP builds the public NBBO from every exchange's quotes. A trader who buys the exchanges' own feeds can build an NBBO sooner. The paper puts one server in one data center, takes both feeds, stamps both with the same clock and measures how far behind the SIP runs, how often the two NBBOs disagree, by how much, and what that might cost (pp. 314 to 317). The answer is about 1.5 ms of lag, more than two disagreements a second in AAPL, and small costs for someone trading at random times but real money for someone trading against the stale price all day (pp. 320 to 323, 331).
+
+## Data
+- A Redline ticker plant on an IBM server with 24 CPUs, colocated at Savvis NJ2 where BATS runs BZX and BYX. Direct feeds from BZX, BYX, EDGA, EDGX and NASDAQ TotalView, plus the NASDAQ (UTP) SIP. Only Nasdaq listed stocks (p. 317, footnote 7).
+- Both feeds are stamped on arrival at that server, so exchange clocks don't matter (p. 317). The stamp is a CPU tick count, convertible to the nanosecond (online App A).
+- The "synthetic" NBBO takes the direct feed price from BATS, EDGE or NASDAQ when it is better than the SIP price, or worse when that exchange was alone at the SIP NBBO, and takes every other exchange from the SIP (p. 317). The authors say it is accurate if more than 90% of top of book updates come from directly fed exchanges (p. 318).
+- AAPL on May 9, 2012 for the detailed look, AAPL across May 2012 for Figure 6, and 24 securities (including the QQQ and SQQQ ETFs) over the 16 trading days May 4 to May 25, 2012 for Tables 1 to 4. Characteristics come from CRSP and the Herfindahl from TAQ exchange codes (pp. 318, 325, footnote 10).
+- Panel size is 24 × 16 = 384 security days (p. 327). Three drop from the regressions, ARNA on May 10 (missing in CRSP) and EDS on May 15 and CLNT on May 16 (no dislocations, so no log), which gives the 381 in Table 4 (footnote 12, p. 330).
+- Costs mentioned in passing. A colocated server on SIP data alone is about $7,000 a month and one that also takes direct feeds about three times that (footnote 3, p. 315).
+
+## Methods
+- Latency is the SIP timestamp minus the synthetic timestamp for the same NBBO change (p. 319).
+- A price dislocation is a moment when the synthetic and SIP NBBO differ (Figure 2, p. 319). Its size is the dollar gap. Durations are not measured. For the cost sums the authors assume a dislocation lasts as long as the latency (p. 322).
+- Cost of routing a market order off a stale SIP NBBO is frequency × duration × mean size, with half of the dislocated time counted as a wrong route (p. 322). A dark pool example prices a fast trader buying at a stale SIP midpoint and selling at the new one (p. 323).
+- Cross section and panel. Correlations (Table 2), univariate regressions with security fixed effects (Table 3) and panel regressions with and without fixed effects (Table 4) of log number, log value and average percentage size of dislocations on log price, high to low volatility, log share volume and the Herfindahl, with heteroskedasticity robust errors (pp. 327 to 330).
+
+## What the charts and tables show
+- Figure 1 (p. 318). AAPL SIP bid and ask over May 9. The two lines can't be told apart at that scale. Opening price $563.70, close $569.18, mean spread $0.1621, which the text calls roughly three basis points (p. 318). By my sum that is about 2.9 bp at a $566 price.
+- Figure 2 (p. 319). One minute, 9:31 to 9:32. Dislocation marks sit in clusters around price changes, several in some seconds.
+- Figure 3 (p. 320). Histograms of latency by source exchange. On my reading BATS updates peak at about 1.4 ms with most between 1 and 3 ms, NASDAQ updates peak near 0.8 to 0.9 ms with a tail to about 3 ms, and EDGE updates begin abruptly at about 0.6 ms and mostly sit below 2 ms. NASDAQ updates are the most numerous by a wide margin (peak bar about 9,000, against about 2,300 for BATS and 1,500 for EDGE). The text gives "about 1.5 milliseconds" averaged across exchanges and roughly 300 microseconds to execute a market order (p. 320). The 300 has no source given.
+- BATS updates lag the most because the server sits next to BATS, so the BATS figure includes the full trip to the SIP and back (p. 319). The SEC's 2010 concept release put SIP latency at about 5 ms, and the BATS measure here is under half that (p. 320).
+- Figure 4 (p. 321), printed under each panel. Bid side 24,978 dislocations, median $0.0200, mean $0.0353, std $0.0433, max $0.39, early morning mean $0.0483, late afternoon mean $0.0278. Ask side 29,756, median $0.0100, mean $0.0337, std $0.0418, max $0.45, early morning mean $0.0452, late afternoon mean $0.0291. The two sides sum to 54,734, the number used on p. 322. The count weighted mean comes to 3.44 cents, the text's 3.4.
+- Figure 5 (p. 322), ask side by exchange. BATS 5,662 (median $0.02, mean $0.0427), EDGE 4,393 (median $0.02, mean $0.0412), NASDAQ 19,701 (median $0.01, mean $0.0294). These sum to 29,756, the Figure 4 ask total. So NASDAQ has the most dislocations and the smallest ones (p. 321).
+- Figure 6 (p. 324). AAPL daily dislocations and high to low volatility over May 2012. The text gives a high of 81,279 on May 18 (volatility 2%, the second highest, volume over 26 million shares) and the three lowest days May 2, 10 and 25 at 40,486, 35,264 and 41,467, with volatilities 0.73%, 0.65% and 0.66% and volume 15, 12 and 12 million shares. The chart agrees on those days. Correlation of dislocations with volatility 0.71, of volatility with volume 0.86 (p. 324).
+- Table 1 (p. 326). AAPL averages 60.78 thousand dislocations a day (range 35.26 to 81.28 thousand), average size 0.01% of price, value $1,900 a day. Amazon is next at 19.74 thousand, so AAPL has about three times as many (p. 327). The smallest names have far fewer but larger ones, for example Alexza ($0.41 share price) 500 a day at 0.57%, Cleantech 1,440 at 0.44%, Exceed 270 at 0.78%. Several names barely dislocate at all, Mannkind and SIRI at 30 a day and Brocade at 50.
+- Table 2 (p. 328), pooled correlations. Number against value of dislocations 0.97. Number against share price 0.92, against volume 0.85, against market cap 0.88. Average percentage size against volatility 0.45 and against the Herfindahl 0.55. Volume against number of trades 0.73. Volatility against number of dislocations is −0.12 in the pool, opposite in sign to AAPL's time series in Figure 6 (p. 327).
+- Table 3 (p. 329), each a separate fixed effects regression. On log number of dislocations, log price 1.16 (0.20), volatility 14.68 (3.03), log volume 0.61 (0.08), Herfindahl −3.67 (1.06), all significant at 1%. Log value looks the same (1.22, 16.97, 0.66, −3.95). Average size falls with log price (−0.11) and rises with volatility (0.95, 5% level), with volume and Herfindahl not significant.
+- Table 4 (p. 330), multivariate. Without fixed effects, log number on log price 1.15, volatility 37.11, log volume −0.16 (all 1%), Herfindahl 2.48 (1.39) not significant, R² 0.63. With fixed effects 1.11, 6.32 (5%), 0.46 (1%), −1.37 (1.06), R² 0.92. Volatility is positive and significant for every measure in both versions. Volume flips sign from negative across securities to positive within a security. The Herfindahl is significant only in two of the six columns (p. 331).
+
+## Main results
+- About 1.5 ms of lag between the SIP and the synthetic NBBO at one New Jersey data center in May 2012 (p. 320).
+- AAPL dislocates about 2.34 times a second, mostly by a cent or two, with a long tail past 10 cents (pp. 321 to 322).
+- For a market order sent at a random time, the stale price costs almost nothing. The paper gets about $0.006 per 100 shares and $942 for AAPL's whole day, 0.001 bp of dollar volume (p. 322).
+- For someone always in the market, it can matter. If all of AAPL's dark pool volume (11%, 1,888,478 shares) traded during dislocations at the SIP midpoint, picking off those orders would make $32,510 in one day. The authors call this an upper bound (p. 323).
+- More dislocations on high volatility, high volume days and in higher priced stocks. Higher price means more but smaller dislocations, which they put down to the fixed one cent tick (pp. 329 to 331).
+
+## Limits
+- One server, one location, one month in 2012. The authors say the latency numbers depend on where the server sits (p. 320).
+- The synthetic NBBO only gains on updates from the five directly fed exchanges. The paper's own bar is 90% of top of book updates from those. The online appendix's Appendix C shows that for AAPL the directly fed exchanges were at the top of the SIP book only about 47% (bid) to 48% (ask) of the time by my sum, with NYSE Arca alone at about 39%. That bar is not met for AAPL, and the main text does not say so.
+- Durations are assumed equal to the latency, not measured. That assumption drives every cost number (p. 322).
+- The cost sums are illustrations, not estimates. The authors say a realised cost would need trades and dislocations synchronised across venues, which they can't do (footnote 9, p. 325).
+- No order book depth, no fills, no trader level data. Volatility is the day's high to low range.
+- The regressions show association only. The authors note that collinearity among the characteristics makes inference less precise, with market cap and volume at 0.90 (p. 330).
+
+## Slips I found
+- The text says Figure 4 reports the median dislocation as the one cent tick (p. 321). Figure 4 prints $0.0200 for the bid and $0.0100 for the ask.
+- AAPL "rose between 1% and 2%" from $563.70 to $569.18 (p. 318). That is 0.97%.
+- The $942 on p. 322 doesn't come out of the stated inputs. 2.34 a second × 1.5 ms is 3.51 ms, half of that is 0.1755%, and × $0.034 × 17,167,989 shares gives about $1,024, or about $1,037 with the unrounded 3.44 cent mean. The rounded $0.006 per 100 shares gives about $1,030. The 0.001 bp conclusion holds either way. The $32,510 on p. 323 does reproduce, but only with the unrounded mean (half of 3.443 cents × 1,888,478 shares). With the 3.4 cents the text names it would be about $32,100.
+- The number and value of dislocations are said to correlate at 0.95 (p. 327). Table 2 gives 0.97. The 0.95 in Table 2 is share price against value.
+- Cleantech and Alexza are said to have "only 5 and 50 dislocations per day" at 21 and 57 basis points (p. 327). Table 1 gives 1.44 and 0.50 thousand a day, so 1,440 and 500, at 0.44% and 0.57%. Only the 57 bp matches.
+- Figure 2's time axis is labelled Jan, Feb, Mar, though the caption says 9:31 to 9:32 a.m. The text says the figure plots the SIP bid and ask (p. 318), while the legend says synthetic ask and synthetic bid. The caption says the dots mark when the synthetic NBBO updates before the SIP, the text says when the two differ.
+- Footnote 8 (p. 320) says Figure 4 excludes EDGE observations with latency under 600 microseconds. The cut shows in Figure 3's EDGE histogram, which starts at about 0.6 ms. Figure 4 is about price differences, so I think Figure 3 is meant.
+- The abstract and conclusion say dislocations "typically last one to two milliseconds" (pp. 313, 331), p. 321 says "several milliseconds", and p. 322 says durations were assumed rather than measured.
+- The text calls 300 microseconds less than one fifth of 1.5 ms (p. 320). It is exactly one fifth.
+- On my reading of Figure 6 the May 1 point sits a little above 80,000, about level with May 18, so I can't confirm from the chart that May 18 is the largest. May 1 is outside the 24 security window anyway.
+- The p. 324 argument that the Section 5 costs are a lower bound by Jensen's inequality is really about the covariances among count, size and volume. Positive pairwise correlations alone don't fix the sign of the three way term. This is my own reading, and the direction they claim is plausible.
+- Table 1 gives volatility in percent (AAPL 1.32). Tables 3 and 4 don't say whether it enters as percent or as a fraction. A coefficient of 14.68 on log dislocations per percentage point would be implausible, so I assume a fraction, but the paper doesn't say.
+- Typos. "Hass School" (p. 313), "APPL" (p. 321). In the references the Hirshleifer, Subrahmanyam and Titman authors are garbled, Wang (2002) is in "Annals of Economics and Financial", and Stoll (2001) is in "Financial Analyst Journal" (p. 332).
+- Online appendix. It says daily data were collected for six symbols, AAPL, AMZN, SOHU, SQQQ, FSLR and DNDN (online App A), not 24. Its prose lists FH_PID_NASDAQ among the exchanges "not directly connected", against the main text's direct TotalView feed. The sample rows in App B show asks of 547.1 below bids of 547.29, so the columns look swapped. The paired SIP and synthetic rows there are under a microsecond apart, nothing like the 1.5 ms in Figure 3, and the appendix doesn't explain why. App C lists GOOG, ADRE, KNDI, QQQC and QQQM, none of them in the main sample.
+
+## What it means for my work (my own inference)
+- It is not a test of the Moallemi and Sağlam closed form. It cites them once, as modelling "another cost of latency" for traders using limit orders (footnote 6, p. 316), and goes no further. There is no σ√Δt, no spread ratio and no cost curve against delay. My "no direct test found in my search" stands.
+- It gives one real number for a delay a US equity trader carries without choosing it. In May 2012, at one New Jersey site, a trader on the SIP saw the book about 1 to 2 ms late. That sits at the bottom of 02's 1 to 500 ms grid. Since 02's cost is the shortfall at a delay minus the shortfall at 1 ms, a SIP sized lag mostly falls inside my baseline. No change to the grid.
+- The cost it prices is the taker side and the stale reference price, a market order routed to the wrong venue or a resting dark pool order picked off at an old midpoint. That is the stale quote channel from the Aquilina, Budish and O'Neill note, not the price shading channel in Moallemi and Sağlam. Their cost sum is also linear in the lag, since it is count × lag × size at a fixed mean size. That is an accounting choice, not evidence about the shape of the curve, so I don't read it for or against square root scaling.
+- The direction of their cross section is worth keeping in mind. More dislocations on volatile days and in stocks where the one cent tick is small next to the price, larger ones (in percent) where the tick is large. That is the same two ingredients as r = σ√Δt/δ, volatility and the spread in ticks. But they measure counts of feed disagreements at a fixed lag, not cost against delay, so I don't count it as support for the closed form.
+- For the Nasdaq leg. In App C, NASDAQ was at the top of the AAPL book only about 15 to 17% of the time in 2012. A book built from one venue's feed is not the NBBO, and fills seen there are not all the fills that happened. When I write the Nasdaq part of the preregistration I want it to say plainly that prices and fills come from Nasdaq's own book, and what that leaves out. I am not claiming anything about today's venue shares from a 2012 table.
+- No change to the 02 plan.
+
+## Still to do
+- Check whether any later paper measures SIP against direct feed lags after the 2014 to 2016 SIP upgrades, if the Nasdaq leg ever needs a realistic data lag. None found in my search so far, but I haven't looked hard.
+
+## Used in
+02 literature check (no preregistration yet).

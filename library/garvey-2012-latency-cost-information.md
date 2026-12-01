@@ -36,7 +36,7 @@ Latency cost here is the gap between the price a trader saw when deciding to tra
 - Two controls in Exhibit 5 touch the model's inputs and they point opposite ways. The percentage spread coefficient is negative (−0.20), which matches the model, where cost falls as δ grows against σ√Δt. The volatility coefficient is also negative (−0.02), which goes against it, since the model says more volatility means more cost. Both are controls in a regression on human scale delays with a cost that isn't scaled by the spread, so I read neither as evidence for or against the model.
 
 ## Not yet read
-- Garvey and Wu (2010), Speed, distance, and electronic trading, Journal of Financial Markets 13, 367-396. Described here as an empirical look at latency cost by trader location (p. 2). Not opened.
+- Garvey and Wu (2010) is now read in full, see its [note](garvey-wu-2010-speed-distance-trading.md).
 
 ## Used in
 02-cost-of-latency-curve. Literature review, as an empirical study of latency cost on real orders. It does not change the finding that no direct test of the closed form turned up in my search.
