@@ -44,3 +44,7 @@
 - *Limits and gaps*
   - *Fell short:* the Journal of Risk version of the Manahov study is still read from its abstract only. Two references in the Le et al. companion look wrong to me and I haven't opened them to confirm.
   - *More resources:* a library copy of the Journal of Risk article, which sits behind Risk.net's subscription. An interlibrary loan request is in.
+
+## 2026-12-02 (Wed) · the model papers and the Ethereum delay paper
+
+- **Menkveld and Zoican (2017):** Read all of it, proofs included ([note](../library/menkveld-zoican-2017-exchange-latency-liquidity.md)). It's a model of the exchange's own latency, the same for every trader, and shows a faster exchange can widen the spread when there is little news per liquidity trader. No data, no √Δt, and it doesn't cite Moallemi and Sağlam, so it doesn't test the closed form. What I take for 02 is a cleaner way to state a limit of replaying a book, that it can't see orders already in flight. When I recomputed the figures, Figure 5 matched but Figures 3 and 6 didn't, and the threshold in equation (8) doesn't match the quadratic its proof starts from. The direction of every result survives.

@@ -25,3 +25,8 @@ What I found when I went back over each piece of work, what I fixed, and what is
 - **Checked, bias:** I didn't drop Manahov because its tables look unreliable. The note says which numbers I won't cite and why, and the cancel probabilities are kept only as a rough sense of order life.
 - **Open:** The Journal of Risk version of the Manahov study is judged from its abstract only. The ES price level in Manahov's data sample is from my memory, not checked; the tick size point stands without it.
 - **Checked:** The Le et al. companion (2019) was read in full in the evening. Every star was tested against its standard error and every N against Table 1 and the large plus small split. The slips are in its note, and the 2020 note now says when the companion was read. Two reference corrections in that note are my belief and are marked as unopened.
+
+## 2026-12-02 · Wednesday's reading
+
+- **Checked:** Menkveld and Zoican. I recomputed equations (6), (8) and (10), the derivatives behind Propositions 2 and 4 and Corollary 6, and every figure from its caption's values. The mismatches are written into the note with my numbers, and the one that may be my own misreading (equations 3 to 5 against 6) is marked as such.
+- **Checked, bias:** It would be easy to read the hump shaped spread result as support for a curve with a turning point in 02. It isn't. The model's delay is the exchange's and is shared by everyone, and the note says so.

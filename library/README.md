@@ -32,3 +32,4 @@ I don't keep the PDFs here, for copyright reasons. Each note gives the DOI or th
 | Le, Le, Liu & Fong (2019), Annals of Operations Research 297:241 to 275 | [le-le-liu-fong-2019-multiple-spell-order-placement.md](le-le-liu-fong-2019-multiple-spell-order-placement.md) | 02 literature check |
 | Manahov (2026), Journal of Asset Management 27:29 (with its online appendix) | [manahov-2026-speed-order-cancellation.md](manahov-2026-speed-order-cancellation.md) | 02 literature check |
 | Virgilio (2018), Algorithmic Finance 7:71-86 | [virgilio-2018-absolute-relative-speed.md](virgilio-2018-absolute-relative-speed.md) | 02 literature check |
+| Menkveld & Zoican (2017), Review of Financial Studies 30(4):1188-1228 | [menkveld-zoican-2017-exchange-latency-liquidity.md](menkveld-zoican-2017-exchange-latency-liquidity.md) | 02 literature check |
