@@ -35,3 +35,4 @@ I don't keep the PDFs here, for copyright reasons. Each note gives the DOI or th
 | Menkveld & Zoican (2017), Review of Financial Studies 30(4):1188-1228 | [menkveld-zoican-2017-exchange-latency-liquidity.md](menkveld-zoican-2017-exchange-latency-liquidity.md) | 02 literature check |
 | Foucault, Kozhan & Tham (2017), Review of Financial Studies 30(4):1053-1094 | [foucault-kozhan-tham-2017-toxic-arbitrage.md](foucault-kozhan-tham-2017-toxic-arbitrage.md) | 02 literature check |
 | Rojček & Ziegler (2016), SSRN working paper 2624639, version of March 9, 2016 | [rojcek-ziegler-2016-hft-limit-order-regulation.md](rojcek-ziegler-2016-hft-limit-order-regulation.md) | 02 literature check |
+| Zhao (2026), working paper, Princeton, version of June 2026 (earlier version SSRN 4436697) | [zhao-2026-cost-of-delay-ethereum.md](zhao-2026-cost-of-delay-ethereum.md) | 02 literature check |
