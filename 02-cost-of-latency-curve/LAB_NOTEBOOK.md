@@ -37,9 +37,9 @@
 ## 2026-12-01 (Tue) · six more papers, then a second look and two appendices
 
 - **What:** Read Garvey and Wu (2010), Ding, Hanna and Hendershott (2014), Le, Le, Liu and Fong (2020), Manahov (2026) and Virgilio (2018), and the published QJE version of Aquilina, Budish and O'Neill. Each has a note in the [library](../library/README.md).
-- **Second look:** In the evening I went back over every figure in the six and the tables behind each slip I had flagged. Nothing in the notes needed correcting.
+- **Second look:** In the evening I went back over every figure and every table in the six, cell by cell, and the QJE tables number by number against the working paper. Nothing in the notes needed correcting. Three small slips in Ding et al.'s online appendix were added to that note.
 - **Appendices:** Read the QJE online appendix for Aquilina, Budish and O'Neill. Its numbers are the working paper's, so nothing changes. Read Manahov's online appendix, where every main text result sits. Several numbers in the text don't match the tables (November arbitrage count, the arbitrage window, the HFT execution probability, the order to trade ratios), and some tables can't be right as printed (correlations above 1, R² and F that don't fit together).
 - **For 02:** None of the six tests the Moallemi and Sağlam closed form, so "no direct test found in my search" stands. New from Aquilina Table VIII, FTSE 250 races lose money on average at 1 ms (−0.26 bp) and turn positive by 10 ms. One line added to the limits, that exchange delay grows with traffic (Virgilio).
 - *Limits and gaps*
   - *Fell short:* the Journal of Risk version of the Manahov study is still read from its abstract only. Le et al.'s 2019 companion paper is unread.
-  - *More resources:* none needed for these.
+  - *More resources:* a library copy of each. The Journal of Risk article sits behind Risk.net's subscription, and I haven't found an open copy of the companion paper (Annals of Operations Research 297, 2021, pp. 241 to 275, online 2019).
