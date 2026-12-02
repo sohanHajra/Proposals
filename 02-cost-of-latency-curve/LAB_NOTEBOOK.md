@@ -33,3 +33,13 @@
 - **Order of events:** My usual order is proposal first, then reading, then the preregistration. This time Step 0 came before the proposal. I ran it as an exploratory check to see whether the question could be asked at all, and the proposal was written afterwards with that result in hand. Step 0 computed no latency cost, so it doesn't touch what 02 will test.
 - *Limits and gaps*
   - *Fell short:* the proposal was not written before the first look at data, as the diagram on the front page says it should be.
+
+## 2026-12-01 (Tue) · six more papers, then a second look and two appendices
+
+- **What:** Read Garvey and Wu (2010), Ding, Hanna and Hendershott (2014), Le, Le, Liu and Fong (2020), Manahov (2026) and Virgilio (2018), and the published QJE version of Aquilina, Budish and O'Neill. Each has a note in the [library](../library/README.md).
+- **Second look:** In the evening I went back over every figure in the six and the tables behind each slip I had flagged. Nothing in the notes needed correcting.
+- **Appendices:** Read the QJE online appendix for Aquilina, Budish and O'Neill. Its numbers are the working paper's, so nothing changes. Read Manahov's online appendix, where every main text result sits. Several numbers in the text don't match the tables (November arbitrage count, the arbitrage window, the HFT execution probability, the order to trade ratios), and some tables can't be right as printed (correlations above 1, R² and F that don't fit together).
+- **For 02:** None of the six tests the Moallemi and Sağlam closed form, so "no direct test found in my search" stands. New from Aquilina Table VIII, FTSE 250 races lose money on average at 1 ms (−0.26 bp) and turn positive by 10 ms. One line added to the limits, that exchange delay grows with traffic (Virgilio).
+- *Limits and gaps*
+  - *Fell short:* the Journal of Risk version of the Manahov study is still read from its abstract only. Le et al.'s 2019 companion paper is unread.
+  - *More resources:* none needed for these.

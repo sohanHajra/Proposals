@@ -17,3 +17,10 @@ What I found when I went back over each piece of work, what I fixed, and what is
 - **Checked:** Every paper named in the notebook entry was read in full before I wrote about it, with what I left unread stated in each library note.
 - **Open:** Garvey (2012) is on loan and unread. The no direct test line stays provisional until it is read.
 - **Checked, bias:** Gao and Wang drop delayed orders whose price moved. I noted it so the replay doesn't inherit a filter that would hide the cost being measured.
+
+## 2026-12-01 · six papers and two appendices
+
+- **Checked:** Each note's numbers were checked against the page they come from, and every figure was looked at a second time in the evening. No note changed.
+- **Found and fixed:** Manahov's results were first noted from the main text only, with the appendix unread and said so. Once the appendix was in hand every quoted number was checked against it and the mismatches are written into the note. The 63% share of August profit at 0 to 20 ms now carries the caveat that the horizon bins add to more than the monthly total.
+- **Checked, bias:** I didn't drop Manahov because its tables look unreliable. The note says which numbers I won't cite and why, and the cancel probabilities are kept only as a rough sense of order life.
+- **Open:** The Journal of Risk version of the Manahov study is judged from its abstract only. The ES price level in Manahov's data sample is from my memory, not checked; the tick size point stands without it.
