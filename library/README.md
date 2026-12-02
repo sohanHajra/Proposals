@@ -29,5 +29,6 @@ I don't keep the PDFs here, for copyright reasons. Each note gives the DOI or th
 | Garvey & Wu (2010), Journal of Financial Markets 13:367-396 | [garvey-wu-2010-speed-distance-trading.md](garvey-wu-2010-speed-distance-trading.md) | 02 literature check |
 | Ding, Hanna & Hendershott (2014), The Financial Review 49(2):313-332 | [ding-hanna-hendershott-2014-how-slow-is-the-nbbo.md](ding-hanna-hendershott-2014-how-slow-is-the-nbbo.md) | 02 literature check |
 | Le, Le, Liu & Fong (2020), International Review of Financial Analysis 72:101575 | [le-le-liu-fong-2020-multiple-duration-order-placement.md](le-le-liu-fong-2020-multiple-duration-order-placement.md) | 02 literature check |
+| Le, Le, Liu & Fong (2019), Annals of Operations Research 297:241 to 275 | [le-le-liu-fong-2019-multiple-spell-order-placement.md](le-le-liu-fong-2019-multiple-spell-order-placement.md) | 02 literature check |
 | Manahov (2026), Journal of Asset Management 27:29 (with its online appendix) | [manahov-2026-speed-order-cancellation.md](manahov-2026-speed-order-cancellation.md) | 02 literature check |
 | Virgilio (2018), Algorithmic Finance 7:71-86 | [virgilio-2018-absolute-relative-speed.md](virgilio-2018-absolute-relative-speed.md) | 02 literature check |
