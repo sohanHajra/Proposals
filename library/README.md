@@ -34,3 +34,4 @@ I don't keep the PDFs here, for copyright reasons. Each note gives the DOI or th
 | Virgilio (2018), Algorithmic Finance 7:71-86 | [virgilio-2018-absolute-relative-speed.md](virgilio-2018-absolute-relative-speed.md) | 02 literature check |
 | Menkveld & Zoican (2017), Review of Financial Studies 30(4):1188-1228 | [menkveld-zoican-2017-exchange-latency-liquidity.md](menkveld-zoican-2017-exchange-latency-liquidity.md) | 02 literature check |
 | Foucault, Kozhan & Tham (2017), Review of Financial Studies 30(4):1053-1094 | [foucault-kozhan-tham-2017-toxic-arbitrage.md](foucault-kozhan-tham-2017-toxic-arbitrage.md) | 02 literature check |
+| Rojček & Ziegler (2016), SSRN working paper 2624639, version of March 9, 2016 | [rojcek-ziegler-2016-hft-limit-order-regulation.md](rojcek-ziegler-2016-hft-limit-order-regulation.md) | 02 literature check |
