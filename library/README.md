@@ -33,3 +33,4 @@ I don't keep the PDFs here, for copyright reasons. Each note gives the DOI or th
 | Manahov (2026), Journal of Asset Management 27:29 (with its online appendix) | [manahov-2026-speed-order-cancellation.md](manahov-2026-speed-order-cancellation.md) | 02 literature check |
 | Virgilio (2018), Algorithmic Finance 7:71-86 | [virgilio-2018-absolute-relative-speed.md](virgilio-2018-absolute-relative-speed.md) | 02 literature check |
 | Menkveld & Zoican (2017), Review of Financial Studies 30(4):1188-1228 | [menkveld-zoican-2017-exchange-latency-liquidity.md](menkveld-zoican-2017-exchange-latency-liquidity.md) | 02 literature check |
+| Foucault, Kozhan & Tham (2017), Review of Financial Studies 30(4):1053-1094 | [foucault-kozhan-tham-2017-toxic-arbitrage.md](foucault-kozhan-tham-2017-toxic-arbitrage.md) | 02 literature check |
