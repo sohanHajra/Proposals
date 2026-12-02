@@ -55,3 +55,11 @@
   - *Fell short:* the Internet Appendix of Foucault, Kozhan and Tham isn't in my copy and is unread. Zhao's estimates rest on mempool data I can't get, so none of its numbers could be rerun, only checked against each other. Rojček and Ziegler describe sensitivity runs they don't show. A few reference slips in the notes are from my memory and not confirmed against the sources.
   - *More resources:* the FKT Internet Appendix from the journal site, and Zhao's mempool sample if it is released with a published version. Neither changes the 02 plan as it stands.
   - *Carried forward:* two points for the next prereg draft revision, the race shaped delay cost from Foucault, Kozhan and Tham and the arrival rule for a delayed taker order from Rojček and Ziegler.
+
+## 2026-12-02 (Wed, afternoon) · the Foucault, Kozhan and Tham Internet Appendix
+
+- **What:** Read the Internet Appendix to Foucault, Kozhan and Tham, all 29 pages, every table and the 2005 to 2011 figure. Added to the [note](../library/foucault-kozhan-tham-2017-toxic-arbitrage.md).
+- **What it adds:** The robustness tables mostly hold up as the article describes them. Two of its sentences don't. Depth falls with ϕ significantly too, not only with π^tox, and five minute price impacts aren't "identical" to one minute ones, since ϕ loses significance there. The OLS effect of π^tox is about 24 times smaller than the IV one. The forecasting regression prints calendar month dummies, which fits my reading of how AD is identified. In 2005 to 2011 the ϕ effect sits entirely in its predictable part, and π^tox falls from about 0.9 to about 0.5 after 2009.
+- **For 02:** Still no test of the Moallemi and Sağlam closed form. It gives no duration distribution, only daily means, so the race shaped cost stays a guess from their model. The plan doesn't change, and the two points for the next prereg draft revision stand.
+- *Limits and gaps*
+  - *Fell short:* values from Figure IA.4.2 are read off the plot and rough. None of the regressions can be rerun without the Reuters data.

@@ -33,6 +33,6 @@ I don't keep the PDFs here, for copyright reasons. Each note gives the DOI or th
 | Manahov (2026), Journal of Asset Management 27:29 (with its online appendix) | [manahov-2026-speed-order-cancellation.md](manahov-2026-speed-order-cancellation.md) | 02 literature check |
 | Virgilio (2018), Algorithmic Finance 7:71-86 | [virgilio-2018-absolute-relative-speed.md](virgilio-2018-absolute-relative-speed.md) | 02 literature check |
 | Menkveld & Zoican (2017), Review of Financial Studies 30(4):1188-1228 | [menkveld-zoican-2017-exchange-latency-liquidity.md](menkveld-zoican-2017-exchange-latency-liquidity.md) | 02 literature check |
-| Foucault, Kozhan & Tham (2017), Review of Financial Studies 30(4):1053-1094 | [foucault-kozhan-tham-2017-toxic-arbitrage.md](foucault-kozhan-tham-2017-toxic-arbitrage.md) | 02 literature check |
+| Foucault, Kozhan & Tham (2017), Review of Financial Studies 30(4):1053-1094, with its Internet Appendix | [foucault-kozhan-tham-2017-toxic-arbitrage.md](foucault-kozhan-tham-2017-toxic-arbitrage.md) | 02 literature check |
 | Rojček & Ziegler (2016), SSRN working paper 2624639, version of March 9, 2016 | [rojcek-ziegler-2016-hft-limit-order-regulation.md](rojcek-ziegler-2016-hft-limit-order-regulation.md) | 02 literature check |
 | Zhao (2026), working paper, Princeton, version of June 2026 (earlier version SSRN 4436697) | [zhao-2026-cost-of-delay-ethereum.md](zhao-2026-cost-of-delay-ethereum.md) | 02 literature check |
