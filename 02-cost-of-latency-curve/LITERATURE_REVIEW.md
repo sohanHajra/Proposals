@@ -109,6 +109,6 @@ Each gap is scored on how much it matters for the question (1 to 3) and how far 
 
 ## Unverified (not opened at the source)
 
-- Ogunsakin (2015), an MSc dissertation at Manchester on HFT latency and market quality. I located it and saw enough to know it is a model with an agent simulation that lists Moallemi and Sağlam among its references, and two later journal versions are also simulations. Not read.
+- Ogunsakin (2015), an MSc dissertation at Manchester on HFT latency and market quality. I located it and saw enough to know it is a model checked by simulating many traders, that lists Moallemi and Sağlam among its references, and two later journal versions are also simulations. Not read.
 - Noguer i Alonso (2026), a "Staleness Law" on Zenodo. By its own abstract an analytical framework, not empirical evidence. Abstract only.
 - Goettler, Parlour & Rajan (2005), *Equilibrium in a Dynamic Limit Order Market*, Journal of Finance (details from memory, not checked). The model Rojček and Ziegler build on. Not opened, and nothing here relies on it.
