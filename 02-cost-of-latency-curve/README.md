@@ -38,4 +38,6 @@ From this folder, `make env` builds the 01 environment (Python 3.12<!--nc-->, pa
 
 ## Next
 
-A literature review (no direct test of the closed form on order books has turned up in my search so far), pricing the equity data, then a preregistration with the symbol rule, the tests and what would count as a failure.
+Close the literature review (no direct test of the closed form on order books has turned up in my search so far), then check the model inside its own assumptions before testing it on real books (the predictions are in [model-check](model-check/PREDICTIONS.md)), then a preregistration with the symbol rule, the tests and what would count as a failure.
+
+The equity data is chosen. I'm buying Nasdaq and NYSE full depth order book data from Databento by the request, priced before each download, rather than on a monthly plan. More Nasdaq days may come from a course data set if I get permission to use them.
