@@ -111,3 +111,11 @@
 - *Limits and gaps*
   - *Not read:* the published 2020 Baldauf and Mollner paper past its first pages and its Internet Appendix, the typeset 2022 version, Scholtus's 2014 thesis (to see whether its chapter settles the clash between Table 3 and Figure 9 over whether 50<!--cite--> ms is significant on calm days), and the published versions of Stoikov and Waeber, Garvey, Gao and Wang, and Lehalle and Mounjid. Each row says so.
   - *Followed, not rederived:* Moallemi and Sağlam's Appendices A to C. In the Kirilenko appendix the Burkholder and Doob constants were taken on trust, not checked against Karatzas and Shreve.
+
+## 2026-12-03 (Thu, afternoon) · the published versions arrive
+
+- **What I did:** I got the published versions I'd been missing and read each one in full against the version I'd read before. That's the 2020 Baldauf and Mollner article with its Internet Appendix, the typeset 2022 paper, and the journal versions of Stoikov and Waeber, Gao and Wang, and Lehalle and Mounjid. I also read a paper new to the library, Scholtus, van Dijk and Frijns on trading macro news, in its journal version and its Tinbergen discussion paper.
+- **What changed:** no number or result the review leans on. Stoikov and Waeber's printed method step is 1000<!--cite--> ms where the preprint said 100<!--cite-->. The typeset 2022 Baldauf and Mollner prints the wrong plot as Figure 1. The news paper adds one more study that reports a loss at many delays, eleven from 10<!--cite--> ms to 1<!--cite--> s on SPY, but it's a missed drift on market orders, so it isn't a test of the closed form either.
+- **Bottom line:** still no direct test of the closed form found in my search.
+- *Limits and gaps*
+  - *Not read:* Scholtus's 2014 thesis, still the only way to settle the 50<!--cite--> ms clash in the technical trading paper, and the news paper's Internet Appendix. Garvey (2012) stays read in the author's manuscript, since the printed version isn't reachable.

@@ -98,3 +98,14 @@ What I found when I went back over each piece of work, what I fixed, and what is
 - **Open:** model-check/PREDICTIONS.md line 7 uses "his" for Almgren. It's a wording slip in a file frozen before any simulation code, so I've left it as committed.
 - **Found and fixed:** Smaller wording. Stoikov and Waeber's trader mostly loses value as latency grows (one cell rises from 1 to 100 ms), the Kirilenko row says no earlier version I could open, the model check will test the repricing question rather than settle it, and the Ogunsakin line says only what I saw when locating it.
 - **Checked:** The Moallemi and Sağlam note gives Theorem 6 as working paper pp. 53 to 54. The statement runs over those two pages and the non Gaussian conjecture follows on p. 55, which the note cites on its own, so the page range stays.
+
+## 2026-12-03 · the published versions and the Scholtus, van Dijk and Frijns news paper
+
+- **Checked:** I read the published Baldauf and Mollner (2020) and its 103 page Internet Appendix, the typeset Baldauf and Mollner (2022), and the journal versions of Stoikov and Waeber, Gao and Wang, and Lehalle and Mounjid in full, each compared with the version I had read before. No number or result the review leans on changed.
+- **Found and fixed:** Stoikov and Waeber's printed method step is 1000 ms where the preprint said 100 ms, which matches their Figures 3 and 5. The note now gives 1000 ms, and its line on the signal decaying within about a second is narrowed to what Table 1 shows.
+- **Found:** The typeset 2022 Baldauf and Mollner prints the SPY plot as Figure 1 under the XSP caption, so its XSP numbers can only be checked against the working paper or the manuscript. The note says so.
+- **Found:** Checking Lehalle and Mounjid's Appendix A line by line, the step where the bid queue runs out keeps the price where Section 3 drops it a tick, and the appendix fills one event later. Both are in both versions and don't change how I use the paper.
+- **Found and fixed:** Gao and Wang's note gave the Figure 3 and 4 flows as 0.4λ and 0.7λ where the paper has them relative to λ+_GE. Two slips that were in their preprint all along are now listed.
+- **Found and fixed:** The Scholtus and van Dijk note's open question on how the news paper frames the 1 s figure is answered. It quotes 2.03% bare, which matches the calm days cell of the 2012 Table 3, not the all days figure.
+- **Checked, bias:** The news paper's loss is larger on high VIX days, which is easy to read as support for the closed form. It's a missed drift on market orders, so the review doesn't use it that way.
+- **Open:** Scholtus's 2014 thesis is still needed for the 50 ms clash. The news paper's Internet Appendix, and whether its exit moves with the delay, are unread. Garvey (2012) stays read in the author's manuscript.
