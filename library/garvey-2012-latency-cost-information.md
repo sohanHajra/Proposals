@@ -40,3 +40,6 @@ Latency cost here is the gap between the price a trader saw when deciding to tra
 
 ## Used in
 02-cost-of-latency-curve. Literature review, as an empirical study of latency cost on real orders. It does not change the finding that no direct test of the closed form turned up in my search.
+
+## Version check, 2026-12-03
+I looked for a free copy of the printed article, Journal of Trading 7(1):62 to 73, doi:10.3905/jot.2012.7.1.062. Unpaywall finds no open copy and the article isn't in Sohan's Drive folder. The printed version stays unread. Reading depth unchanged.

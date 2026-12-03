@@ -68,3 +68,6 @@ The value of a sell order at the ask is written as fill probability times the pr
 - What would the touch against regular contrast look like in ticks on the LOBSTER day, using their one minute mid rule? An idea for after the test days, not run.
 - Which number of trading days is right for Table 3, 21 or 30?
 - Is there a later or published version that fixes Theorem 3?
+
+## Version check, 2026-12-03
+Moallemi's own publication list and Columbia's faculty page still list this as a working paper, initial version December 2016, revised June 2017, which is the copy I read. I found no journal version and no later revision. Reading depth unchanged.

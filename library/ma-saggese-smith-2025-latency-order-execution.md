@@ -53,3 +53,6 @@ I recomputed the limit fill probability from equation 2 by numerical integration
 
 ## Used in
 02 literature check (no preregistration yet).
+
+## Version check, 2026-12-03
+arXiv still lists v2 of April 15, 2025 as the latest version, the one I read, with no journal reference. Reading depth unchanged.

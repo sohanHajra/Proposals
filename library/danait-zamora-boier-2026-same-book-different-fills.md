@@ -66,3 +66,6 @@ Level two data shows how much rests at each price but not the queue of orders be
 - [Yueshen (2026)](yueshen-2026-queuing-uncertainty.md), which they cite for queue uncertainty from latency. Theirs comes after the fact, from data that has lost the order IDs.
 - [Moallemi & Sağlam (2013)](moallemi-saglam-2013-cost-of-latency.md).
 - [Albers et al. (2025)](albers-cucuringu-howison-shestopaloff-2025-good-bad-latency.md).
+
+## Version check, 2026-12-03
+arXiv still lists v3 of October 17, 2026 as the latest version, the one I read, with no journal reference. Reading depth unchanged.

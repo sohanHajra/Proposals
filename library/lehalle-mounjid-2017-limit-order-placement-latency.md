@@ -53,3 +53,6 @@ The paper has three parts (abstract, p. 1). First, labelled trades on Nasdaq OMX
 
 ## Used in
 02 literature check (no preregistration yet).
+
+## Version check, 2026-12-03
+arXiv still has v4 of March 15, 2018 as the latest version, the one I read. The journal version, Market Microstructure and Liquidity 3(1):1750009, doi:10.1142/S2382626617500095, is not open access on World Scientific (no access without a subscription or purchase). So I still can't say whether the slips below were fixed there. Reading depth unchanged.

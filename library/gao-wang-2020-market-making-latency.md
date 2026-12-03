@@ -45,3 +45,6 @@ A market maker in a large tick stock quotes one unit on each side every Δt, and
 
 ## Used in
 02 literature check (no preregistration yet).
+
+## Version check, 2026-12-03
+arXiv still has v3 of March 17, 2020 as the latest version, the one I read. The published article, Quantitative Finance 20(9):1495 to 1512, doi:10.1080/14697688.2020.1741670, is behind a paywall on Taylor and Francis (no free or open access, no supplemental file), and the author's page links only arXiv and the publisher. I haven't read the published version, so the N = 599 slip and the other small slips may or may not be fixed there. Reading depth unchanged.

@@ -76,3 +76,6 @@ Take the dynamic limit order market of Goettler, Parlour and Rajan (2005, 2009),
 - Is there a later or published version with simulation errors and the sensitivity runs shown?
 - Which of the three versions of the asymmetric base case is right.
 - What "1.0s" means in a model whose clock has no units.
+
+## Version check, 2026-12-03
+SSRN still carries the March 9, 2016 revision I read (Swiss Finance Institute Research Paper 15-23), and the papers that cite it, including Baldauf and Mollner (2020) and a 2020 JFQA paper, cite that working paper. I found no journal version and no later revision. Reading depth unchanged.

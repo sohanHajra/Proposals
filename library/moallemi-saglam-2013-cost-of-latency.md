@@ -64,3 +64,18 @@ I found no difference in results, assumptions or numbers. The theorems, the figu
 - How do they convert a daily volatility to the per second volatility the formula needs? The paper does not say.
 - Do the jump results hold with proofs, and for jump sizes that are not Gaussian?
 - With random latency instead of a fixed one, does the √(Δt log(1/Δt)) shape survive? Cartea and Sánchez-Betancourt (2023) study stochastic delay, but I have read them since and they don't derive a cost of latency curve, so they don't answer this ([note](cartea-sanchez-betancourt-2023-execution-stochastic-delay.md)).
+
+## Journal electronic companion, read 2026-12-03
+On 2026-12-03 I got the journal's own electronic companion from INFORMS PubsOnline, where the article and its supplemental material are both marked free access. The file is opre.2013.1165-sm.pdf, 22 pages, titled "Electronic Companion to 'The Cost of Latency in High-Frequency Trading'" and dated February 5, 2013, the same date as the working paper. I compared it with the companion bound into the working paper file (PDF pages 34 to 55, printed 1 to 22) word by word and number by number by computer and read every place where they differ. It has no figures or tables.
+
+What I found.
+- Appendices A to D are the same text, the same equations and the same constants as in the working paper. The only differences in wording come from the fonts, which the two files encode differently.
+- The companion has its own short reference list (Aït-Sahalia and Jacod 2010, Barndorff-Nielsen, Pollard and Shephard 2010, Bertsekas and Shreve 1978).
+- One citation broke in the journal file. Where the working paper cites "Durrett, 2004" for the normal tail bound, the companion prints "(see, e.g., ?)" (companion p. 8, which is also printed p. 8 of the companion bound into the working paper file, PDF page 41). It changes nothing in the argument.
+- The jump result is Theorem 6 on companion pp. 20 to 22, still stated without proof, with the non Gaussian case still a conjecture.
+- I also downloaded the free access article file again. Apart from the download stamp it matches the published copy I already hold.
+
+So the proofs behind the closed form are the same in the version of record, and nothing in this note changes. Page references to "working paper" pages stay valid. The working paper file binds in the same companion with the same printed page numbers 1 to 22, so companion page n is printed page n in both files (PDF page n + 33 in the working paper file).
+
+Reading depth now. Full text of the published article and of the working paper, every figure and table. The proofs in Appendices A to C followed but not rederived, in the working paper and in the journal's own electronic companion, which I confirmed matches it.
+

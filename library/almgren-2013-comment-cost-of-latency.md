@@ -6,10 +6,10 @@ Robert Almgren (2013). *Response to "The cost of latency," by Ciamac Moallemi an
 A one page comment, not a refereed paper. Almgren was at NYU and Quantitative Brokers at the time.
 
 ## Reading depth
-I read the comment and the authors' reply in full on 2026-12-02. Both are short. I didn't redo his calculation, only followed it.
+I read the comment and the authors' reply in full on 2026-12-02. Both are short. I didn't redo Almgren's calculation, only followed it.
 
 ## Core idea
-In Section 4.3 of Moallemi and Sağlam, the model with discrete decision times only fills the limit order if it sits within a margin of the bid at the start of each interval. Almgren argues this is the wrong way to discretise. The bid keeps moving inside the interval by an amount of order √Δt, the same size as the move from one interval to the next. If the order is filled against the bid when the impatient buyer actually arrives, a limit placed at the interval's starting price misses about half the time. The best fix shades the price by roughly a constant times √Δt, and the cost comes out of order √(Δt |log Δt|), the same order as the paper's latency cost. So he reads most of the effect as coming from not being able to reprice inside a finite interval, not from latency as such.
+In Section 4.3 of Moallemi and Sağlam, the model with discrete decision times only fills the limit order if it sits within a margin of the bid at the start of each interval. Almgren argues this is the wrong way to discretise. The bid keeps moving inside the interval by an amount of order √Δt, the same size as the move from one interval to the next. If the order is filled against the bid when the impatient buyer actually arrives, a limit placed at the interval's starting price misses about half the time. The best fix shades the price by roughly a constant times √Δt, and the cost comes out of order √(Δt |log Δt|), the same order as the paper's latency cost. So Almgren reads most of the effect as coming from not being able to reprice inside a finite interval, not from latency as such.
 
 A side point. Using λΔt in place of 1 − e^(−λΔt) makes the discrete value slightly exceed the continuous one. With the exact probability the two match.
 
@@ -26,4 +26,4 @@ Their main result, a cost of order √Δt log(1/Δt), is robust to choices like 
 [02-cost-of-latency-curve](../02-cost-of-latency-curve/), the literature review and the model check.
 
 ## Open questions
-- How exactly his shaded limit maps onto the matching arm of the model check is still open, and is logged in the 02 integrity log. It has to be settled before that arm is run.
+- How exactly Almgren's shaded limit maps onto the matching arm of the model check is still open, and is logged in the 02 integrity log. It has to be settled before that arm is run.

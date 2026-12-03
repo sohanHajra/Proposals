@@ -6,7 +6,7 @@
 The copy I read is the authors' preprint on SSRN (abstract 3812324), 36 pages, marked as forthcoming in Finance and Stochastics and dated July 8, 2022. I have not read the typeset journal version, so every page number in this note is the preprint's and won't match the journal's pages 1 to 47.
 
 ## Reading depth
-I read the preprint all the way through, every table and both figures included, and the two appendices. I followed the proofs in Appendix A to see how they go and what they rest on, but I did not rederive them. Several of them are only sketched in the paper itself, which I say below. Table values are as printed. Where I give a ratio or a share, I worked it out myself from the tables.
+I read the preprint all the way through, every table and both figures included, and the two appendices. I followed the proofs in Appendix A to see how they go and what they rest on, but I did not rederive them. Several of them are only sketched in the paper itself, which I say below. Table values are as printed. Where I give a ratio or a share, I worked it out myself from the tables. I compared the journal version with it on 2026-12-03, see the section on it near the end.
 
 ## Core idea
 A trader taking liquidity never knows exactly how long an order will take to reach the book. During that time the best quote can flicker, meaning it jumps a few ticks for a moment and comes back. The trader uses marketable limit orders, which take liquidity at once but cancel if the limit can't be met. The paper treats latency as random and asks how the trader should choose when to send each order and what limit to put on it while working a large order (pp. 1 to 3).
@@ -71,4 +71,19 @@ The answer depends on patience. An impatient trader sets limits below the bid so
 - Would the significance of the gains survive a test that treats each day, rather than each run, as the unit?
 - Are the gains near news mostly from avoiding slippage rather than from filled speculative orders? Table 11 suggests slippage is what changes most, while the text credits the speculative fills.
 - Do the flicker laws look the same on a crypto perpetual book like Binance BTCUSDT? I'd need the same spread filter fixed in advance to say.
-- I haven't read the typeset journal version. If anything changed after July 2022, this note doesn't know.
+- Answered 2026-12-03. The journal version changes no number or result (see Journal version above).
+
+## Journal version, read 2026-12-03
+On 2026-12-03 I read the typeset Finance and Stochastics article, 27(1):1 to 47, the open access copy (CC BY 4.0) held on the Oxford repository, which carries the journal's own pages and the line "Published online 1 December 2022". I compared its full text with the July 2022 preprint word by word by computer, main text, Tables 1 to 12, Appendices A and B, the acknowledgements and the reference list, and read every passage where the two differ. I compared every number in the two copies the same way, and I looked at both figures in the journal file itself.
+
+What I found.
+- Every table value is the same in both copies. The only numbers that differ are formatting (209 400 for 209,400, years moved into numbered references) and the axis ticks of Figure 1, which the preprint carries as text and the journal as part of the picture. The ticks I can see on the journal figure are the same.
+- Figures 1 and 2 are the same plots laid out top to bottom instead of side by side. So the preprint's "left", "centre" and "right" panels are the journal's "top", "middle" and "bottom".
+- The preprint's footnotes are folded into the text. That includes the RLOS against DLOS statement (always under $0.5/€M, journal p. 22), the significance example (journal p. 23, p value 2.15 × 10⁻⁵), the note that the finite difference schemes have no convergence result yet (journal p. 19) and the remark under the growth bound (journal p. 36). The wording barely changes.
+- Notation. In the model and Appendix A the journal writes the fee parameter as ρ, where the preprint used c for both the cash variable and the fee. But Section 4 still sets "c = 3 × 10⁻⁶" and Table 4 still heads the column c (journal p. 21), so the rename is incomplete. The urgency parameter ϕ is printed φ. The equations are renumbered by section. The preprint's equation (17), the performance measure, is (4.2). Its (10) and (11) are (3.8) and (3.9). Theorems 1 to 3 are Theorems A.1, A.5 and A.9, Corollaries 1 to 3 are A.2 to A.4, Proposition 1 is A.8 and the growth bound (A.14) is (A.11).
+- The slips I list under Limits are all still there. Flickers at the bid are called mostly negative on journal p. 9 and mostly positive on p. 19. Tables 3, 4, 5 and 12 print the same values as before.
+- Nothing in the model, the theorems, the data or the results changed. For Moallemi and Sağlam's closed form there is nothing new. The paper doesn't cite or test it, the latency is still exponential and random, and the √Δt shape appears nowhere.
+
+Journal pages for what this note cites. Table 1 p. 6, Figure 1 p. 7, Figure 2 p. 9, Tables 2 and 3 pp. 10 to 11, Section 3 pp. 11 to 19, benchmarks p. 18, Section 4 from p. 19, Table 4 p. 21, Table 5 p. 23, Table 6 p. 24, Table 7 p. 25, Tables 8 and 9 p. 26, Tables 10 and 11 p. 27, Table 12 and the conclusions p. 28, Appendix A pp. 29 to 40, Appendix B pp. 41 to 44. The page numbers in the sections above stay the preprint's.
+
+Reading depth now. Full text of the July 2022 preprint, every table, both figures and both appendices, proofs followed but not rederived. The published version compared with it word by word and number by number, every changed passage read, both figures looked at.
