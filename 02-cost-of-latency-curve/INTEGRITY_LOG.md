@@ -43,3 +43,11 @@ What I found when I went back over each piece of work, what I fixed, and what is
 - **Found and fixed:** The note said the Internet Appendix was unread. It now says when and how it was read, and the open questions on it and on the month fixed effects are updated. The month dummy point is stated as shown for the forecasting regression only, and very likely for the main tables.
 - **Checked, bias:** The weak 2005 to 2011 speed results and the falling π^tox could be read as evidence against the race idea for 02. They're OLS without an instrument in FX a decade before my data, so I noted them as a limit of the paper and left the 02 plan as it was.
 - **Open:** Whether the duplicated adjusted R² row in Table IA.3.2 belongs to Panel C or D can't be settled without the authors.
+
+## 2026-12-03 · rerunning Step 0, and another look at the notebook
+
+- **Found and fixed:** Step 0 had no command to rerun it and no environment written next to it, though the front page says every number comes from code with a pinned environment. There's now a Makefile that uses the 01 environment and a section in the README. Two symbols rerun from fresh downloads match the committed table exactly, and both days' summaries rebuild with no difference.
+- **Found and fixed:** The 2026-12-02 afternoon notebook entry said π^tox falls to about 0.5 after 2009. My note reads Figure IA.4.2 as 0.6 to 0.7 in 2010 and 0.3 to 0.55 by late 2011. The line now matches the note.
+- **Checked:** Step 0 uses the full quoted spread for δ. That is the spread in Moallemi and Sağlam's model, where a buyer pays up to δ above the bid, so r and the 0.40 limit are measured on the same footing.
+- **Checked:** The reading depth claims in the notebook for the 2026-12-01 and 2026-12-02 papers agree with what each library note says I read.
+- **Open:** In the model check predictions, D1's limit is written as S(T_i) minus cσ√Δt, and S isn't defined in that file. Read as the bid, a sell limit below the bid would make no sense. The file was committed before any code, so I'm leaving it as it is. Which price S stands for has to be written down here before the first simulation run.

@@ -10,6 +10,7 @@ Does the cost of latency on real order books follow Moallemi and Sağlam (2013)?
 - [Step 0 rules](step0/SPEC.md)
 - [Lab notebook](LAB_NOTEBOOK.md)
 - [Integrity log](INTEGRITY_LOG.md)
+- [Model check predictions](model-check/PREDICTIONS.md), written before any simulation code
 
 ## Step 0. Is there anything to test?
 
@@ -30,6 +31,10 @@ The catch is who those symbols are. Of the 154<!--c:s0.thu.busy.symbols--> busie
 - More than one venue, or more than two days. Both days are now build days and won't be test days.
 - Exact tick sizes. I inferred them from the prices seen that day.
 - The order of events in git. I wrote the rules before running anything, but committed them afterwards.
+
+## Rerunning Step 0
+
+From this folder, `make env` builds the 01 environment (Python 3.12<!--nc-->, pandas 3.1.1<!--nc-->, numpy 2.5.4<!--nc-->, pinned in 01's lock file). `make step0 DAY=2026-10-01` downloads every symbol's free Tardis file for that day and rebuilds the table, which takes a while. `make summary DAY=2026-10-01` rebuilds the summary from the committed per symbol table. Nothing in Step 0 is random, so there's no seed to set. `make verify` checks the numbers on this page against the results files.
 
 ## Next
 
