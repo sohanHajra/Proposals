@@ -60,3 +60,11 @@ What I found when I went back over each piece of work, what I fixed, and what is
 - **Found and fixed:** The Almgren row said the model check tests both readings. Nothing has been run yet, so it now says it will.
 - **Checked, bias:** Scholtus and van Dijk find delay hurts more on calm days, and their loss grows faster than a square root from 100 ms to 1 s. Both are easy to read as evidence against the closed form. They're measured on strategy returns with market orders only, so the review doesn't use them that way.
 - **Open:** Scholtus and van Dijk's Table 3 and their text disagree on whether 50 ms is significant for SPY at 60 seconds on calm days. It's in the note and can't be settled without the authors.
+
+## 2026-12-03 · second pass on the papers
+
+- **Found and fixed:** Five rows said less had been read than now has (Scholtus and van Dijk, both Baldauf and Mollner papers, Kirilenko, Sowers and Meng, Baron et al.), and four rows that rest on a preprint didn't say the published version was unread or had been compared. Each now says what was read and against what.
+- **Found and fixed:** Every new slip in the notes was checked a second time against the PDF. Eight needed rewording or a page fix (a page number in the 2020 Baldauf and Mollner appendix, the SPY spread ratio in the 2022 paper, which is about 2.8 times in the plotted window, two Scholtus and van Dijk lines that read as conflicts but are loose wording, one Budish page, the incomplete fee rename in Cartea and Sánchez-Betancourt, and the page mapping for Moallemi and Sağlam's companion).
+- **Found and fixed:** Some note wording was firmer than the check behind it. "That is false" on a Kirilenko proof step now says it doesn't hold as printed, and the claim about the SSRN file says I couldn't download it to confirm.
+- **Checked:** No new slip changes a result the review leans on.
+- **Open:** Scholtus and van Dijk's 50 ms conflict still needs the 2014 thesis. The published versions listed in the notebook are unread and stated as such.
