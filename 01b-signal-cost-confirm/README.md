@@ -1,10 +1,14 @@
 # 01.b Signal Cost Confirm
 
-A sequel to [01 From Signal to Fill](../01-signal-to-fill/). Two things in 01 looked real but weren't its main tests. A taker acting on top of book imbalance paid more the longer its order took to reach the book, and a fixed price passive order looked costlier at longer delays once the orders marketable on arrival were left out. 01.b checks both once, on twelve days I haven't seen, with the rules written first.
+A sequel to [01 From Signal to Fill](../01-signal-to-fill/). Two things in 01 looked real but weren't its main tests. A taker acting on top of book imbalance paid more the longer its order took to reach the book, and a fixed price passive order looked costlier at longer delays once the orders marketable on arrival were left out. 01.b checks both once, on twelve held out days, with the rules written first.
+
+The twelve days are historical. They run from 2025-12-17 to 2026-11-18, so all of them come before the preregistration of 2026-11-22 and nine come before the 2026-09-01 build day. What held them out is that I bought the files after the rules were committed and committed their checksums before copying any in. The history shows when the files reached me. It can't show that I never saw those days' prices some other way. So this is a held out check on past days, not a forward test, and I should have said that more plainly from the start. A forward test of C1 on days that come after a new preregistration is planned.
 
 ## Status
 
-🟢 Released 2026-11-25, revisited 2026-11-26. C1 and C2 both hold on the twelve test days.
+🟢 Released 2026-11-25, revisited 2026-11-26. C1 holds on all twelve held out days. C2 holds only among the passive orders I kept, with the ones marketable on arrival left out. If I keep every order instead, its cost falls below zero on 11<!--c:exp.lr.front.below--> of 12<!--c:exp.lr.days--> days under front, 12<!--c:exp.lr.random.below--> of 12<!--nc--> under random and 12<!--c:exp.lr.back.below--> of 12<!--nc--> under back, so I don't read C2 as a general effect of delay.
+
+*Updated 2026-12-03. I rewrote the status, the bottom line and the opening after rereading the headlines against the results, and added the section on what could break C1. No number changed.*
 
 - [Preregistration](PREREGISTRATION.md)
 - [Lab notebook](LAB_NOTEBOOK.md)
@@ -21,10 +25,10 @@ So C2's sign rests on which orders are kept. I already said it describes the kep
 
 ## Bottom line
 
-Both leads hold on the twelve CryptoStruct BTCUSDT test days, under the rules I wrote before opening any of them.
+C1 holds on the twelve held out CryptoStruct BTCUSDT days, under the rules I wrote before opening any of them. C2 holds only in a narrow sense.
 
-- **C1 holds.** A taker acting on extreme imbalance pays more the longer its order takes. The slope interval is above zero on 12<!--c:test.c1.above--> of 12<!--nc--> days. Slopes run 0.077<!--c:test.c1.slope.min--> to 0.110<!--c:test.c1.slope.max--> bps per log ms, and the extra cost at 500<!--nc--> ms is 0.48<!--c:test.c1.dS500.min--> to 0.68<!--c:test.c1.dS500.max--> bps. All of it comes from the predicted move happening while the order waits. The book at arrival takes a hair back.
-- **C2 holds, but only just under back.** Among the passive orders kept, with the ones marketable on arrival left out, cost is higher at longer delays. Under front and random every day is above zero. Under back 11<!--c:test.c2.back.above--> days are, and 2026-02-18 covers zero. Back is the smallest effect on every day, and its intervals are probably a little too narrow.
+- **C1 holds.** A taker acting on extreme imbalance pays more the longer its order takes. The slope interval is above zero on 12<!--c:test.c1.above--> of 12<!--nc--> days. Slopes run 0.077<!--c:test.c1.slope.min--> to 0.110<!--c:test.c1.slope.max--> bps per log ms, and the extra cost at 500<!--nc--> ms is 0.48<!--c:test.c1.dS500.min--> to 0.68<!--c:test.c1.dS500.max--> bps. All of it comes from the predicted move happening while the order waits. The book at arrival takes a hair back. So C1 is the cost of waiting on a signal that already knows something about the next move. It isn't a liquidity effect, since the book the order meets doesn't make it worse, and it isn't a trading edge. I haven't tested whether the signal makes money after fees, and the 5<!--nc--> bps base taker fee is several times this cost.
+- **C2 holds only among the orders kept, and only just under back.** Among the passive orders kept, with the ones marketable on arrival left out, cost is higher at longer delays. Keep every order instead and the sign flips on most days, as the revisit above shows. Under front and random every day is above zero. Under back 11<!--c:test.c2.back.above--> days are, and 2026-02-18 covers zero. Back is the smallest effect on every day, and its intervals are probably a little too narrow.
 
 C2 is small. From 1<!--nc--> ms to 500<!--nc--> ms it adds 0.021<!--c:chk.c2.scale.front.min--> to 0.090<!--c:chk.c2.scale.front.max--> bps under front and 0.009<!--c:chk.c2.scale.back.min--> to 0.028<!--c:chk.c2.scale.back.max--> bps under back, next to fees of 2<!--nc--> and 5<!--nc--> bps. Counting fees makes it bigger, not smaller, because a longer wait turns some maker fills into taker crossings. With fees the 1<!--nc--> to 500<!--nc--> ms cost is 0.063<!--c:chk.c2.feescale.front.min--> to 0.281<!--c:chk.c2.feescale.front.max--> bps under front and 0.002<!--c:chk.c2.feescale.back.min--> to 0.045<!--c:chk.c2.feescale.back.max--> bps under back, still well under a bp. It also describes these orders rather than a causal effect of delay, because which orders get left out depends on delay.
 
@@ -67,6 +71,15 @@ The race rule gives my order the touch only if it's still there 1<!--nc--> ms af
 
 The other tie rule gives exactly the main numbers on 10<!--c:chk.c2.tie.same--> of 12<!--nc--> days, because random decisions fall between whole milliseconds and rarely tie with the book. So its row isn't much of a check on C2. The two placebo misses under back sit on opposite sides of zero. On the build day the placebo already missed too often under back, so I can't read much into them. The notebook has a rough, exploratory look at how much that matters. With fees the back day that covers zero is 2026-08-12, not 2026-02-18. So which day slips under back depends on the check, which is another sign back sits right at the edge.
 
+## What could break C1, and what I checked
+
+- Tie order. When a trade and a book update share a millisecond, which one goes first is my choice. Under the other tie rule the extra cost at 500 ms is 0.51<!--c:chk.c1.tie.ds.min--> to 0.71<!--c:chk.c1.tie.ds.max--> bps, above zero on 12<!--c:chk.c1.tie.above--> days.
+- No race for the touch. The race rule gives 0.45<!--c:chk.c1.race.ds.min--> to 0.62<!--c:chk.c1.race.ds.max--> bps, above zero on 12<!--c:chk.c1.race.above--> days. It's still a sensitivity and not a real race.
+- The vendor. On the 2026-09-01 build day the C1 slope is 0.103<!--c:build.cs.c1.slope--> on the CryptoStruct copy and 0.104<!--c:build.tz.c1.slope--> on Tardis, even though CryptoStruct has 20,467<!--c:load.extra.cs--> trades Tardis doesn't, mostly in three bursts of about a second. The Tardis first of month days pass C1 on 12<!--c:sec.tz.c1--> of 12<!--c:sec.tz.days-->.
+- Placebo. Shuffling the delay labels gives a C1 slope interval that covers zero on all 12<!--c:chk.c1.placebo--> days.
+
+What I haven't checked. I compared the vendors on one day and only through the slope, so I don't know how their differences change which signals fire or when. Queue position is modelled under three rules, not observed. That matters little for C1, which is a taker, and a lot for C2.
+
 ## Secondary days
 
 None of these is in the verdict. Each source and each CryptoStruct day is reported on its own. A 1<!--nc--> means the day passes that claim's day rule.
@@ -93,7 +106,9 @@ C1's day rule passes on all 40<!--c:sec.c1.holds--> secondary days. Bybit's slop
 - The replay still has no real race for the touch. The race rule is a sensitivity, not a bound.
 - C1 is the cost of waiting on a signal that already predicts the move. It says nothing about weaker signals.
 - C2 is a description of the orders kept, not a causal effect, and it is small.
-- On the build day check the C2 placebo was off under back on CryptoStruct and under every rule on Bybit, so it can't back C2 there. My guess at the cause is the 5<!--nc--> minute block interval running a little narrow on those arrays.
+- On the build day check the C2 placebo was off under back on CryptoStruct and under every rule on Bybit, so it can't back C2 there. My guess at the cause is the 5<!--nc--> minute block interval running a little narrow on those arrays, which would also make the back intervals on the test days a little too narrow. I haven't fixed that yet.
+- On Bybit, C2 passes on 10<!--c:sec.by.front--> days under front but only 5<!--c:sec.by.random--> under random and 5<!--c:sec.by.back--> under back, out of 12<!--c:sec.by.days-->.
+- The test days are past days held out by when I bought the files, not days after the rules. A forward test of C1 is planned.
 - Bybit's book changes about every 100<!--nc--> ms, so it says little about delays below that.
 - I changed Bybit's threshold after seeing its build day. Both versions ran on every test day.
 
@@ -101,6 +116,8 @@ The preregistration and the notebook list the rest.
 
 ## How to rerun
 
-From this folder, `make env` builds the 01 environment this reuses, `make test` runs the tests and `make verify` checks every number here against its results file. A listed day reruns one step at a time with `make next SRC=cryptostruct SYM=BTCUSDT DAY=2026-01-14`, and `make status` with the same three settings shows where it is. The runner won't overwrite a step that already has a results file, and every listed day's results are committed, so move that day's folder under results/test aside first. The data files aren't in the repo. [data/MANIFEST.md](data/MANIFEST.md) says where each comes from and gives its checksum.
+From this folder, `make env` builds the pinned Python setup from 01 that this reuses, `make test` runs the tests and `make verify` checks every number here against its results file. A listed day reruns one step at a time with `make next SRC=cryptostruct SYM=BTCUSDT DAY=2026-01-14`, and `make status` with the same three settings shows where it is. The runner won't overwrite a step that already has a results file, and every listed day's results are committed, so move that day's folder under results/test aside first. 
+
+**Getting the data:** The raw files aren't redistributed here. [data/MANIFEST.md](data/MANIFEST.md) lists every file with its source and checksum. The CryptoStruct days are bought from CryptoStruct (the twelve test days and the build day cost EUR 13 in total), the Tardis days are Tardis's free first of month CSVs, and the Bybit days are Bybit's free files at public.bybit.com.
 
 Dates in the notes are US Central. Commit times on GitHub are UTC.
