@@ -8,7 +8,7 @@ Authors in the order the title page gives them. My copy is the SSRN working pape
 ## Reading depth
 I read the whole paper on 2026-12-02. That's the text, all 15 footnotes, the appendix on the model and the learning algorithm (pp. 23 to 28), the reference list, Tables 1 to 6 (pp. 33 to 38) and Figures 1 to 8 (pp. 39 to 46).
 
-What I checked. The private value shares from the cumulative distribution on p. 10 (they give 30%, 40% and 30%, as p. 12 says). The 0.38% cancellation fee and the 0.001945 tax per side against the 3.89 average price (both reproduce). Every claim in Observations 1 to 7 against the table it rests on, row by row. The "Average welfare" row of every table against a population weighted average of the group rows. Whether the same setting printed in two tables gives the same numbers. And Figures 2, 4, 6 and 7 against the tables they plot. Script `rz_check.py` in my working folder.
+What I checked. The private value shares from the cumulative distribution on p. 10 (they give 30%, 40% and 30%, as p. 12 says). The 0.38% cancellation fee and the 0.001945 tax per side against the 3.89 average price (both reproduce). Every claim in Observations 1 to 7 against the table it rests on, row by row. The "Average welfare" row of every table against a population weighted average of the group rows. Whether the same setting printed in two tables gives the same numbers. And Figures 2, 4, 6 and 7 against the tables they plot.
 
 What I read off charts, approximately. The book shapes in Figures 3 and 5 and the payoff lines on the right axis of the bottom panels in Figures 2 and 6, which has only two ticks. Values I give from those are rough.
 

@@ -3,7 +3,7 @@
 ## Citation
 Álvaro Cartea and Leandro Sánchez-Betancourt (2023). *Optimal execution with stochastic delay*. Finance and Stochastics 27(1):1-47. [doi:10.1007/s00780-022-00491-w](https://doi.org/10.1007/s00780-022-00491-w). Received June 1, 2022, accepted July 6, 2022, online December 1, 2022. Open access.
 
-The copy I read is the authors' preprint on SSRN (abstract 3812324), 36 pages, marked as forthcoming in Finance and Stochastics and dated July 8, 2022. I have not read the typeset journal version, so every page number in this note is the preprint's and won't match the journal's pages 1 to 47.
+The copy I read is the authors' preprint on SSRN (abstract 3812324), 36 pages, marked as forthcoming in Finance and Stochastics and dated July 8, 2022. Until 2026-12-03 I had not read the typeset journal version, so every page number in the sections above the journal version is the preprint's and won't match the journal's pages 1 to 47. I then read the journal version and compared it with the preprint, and its pages are mapped in the section on it at the end.
 
 ## Reading depth
 I read the preprint all the way through, every table and both figures included, and the two appendices. I followed the proofs in Appendix A to see how they go and what they rest on, but I did not rederive them. Several of them are only sketched in the paper itself, which I say below. Table values are as printed. Where I give a ratio or a share, I worked it out myself from the tables. I compared the journal version with it on 2026-12-03, see the section on it near the end.
@@ -71,10 +71,10 @@ The answer depends on patience. An impatient trader sets limits below the bid so
 - Would the significance of the gains survive a test that treats each day, rather than each run, as the unit?
 - Are the gains near news mostly from avoiding slippage rather than from filled speculative orders? Table 11 suggests slippage is what changes most, while the text credits the speculative fills.
 - Do the flicker laws look the same on a crypto perpetual book like Binance BTCUSDT? I'd need the same spread filter fixed in advance to say.
-- Answered 2026-12-03. The journal version changes no number or result (see Journal version above).
+- Answered 2026-12-03. The journal version changes no number or result (see Journal version below).
 
 ## Journal version, read 2026-12-03
-On 2026-12-03 I read the typeset Finance and Stochastics article, 27(1):1 to 47, the open access copy (CC BY 4.0) held on the Oxford repository, which carries the journal's own pages and the line "Published online 1 December 2022". I compared its full text with the July 2022 preprint word by word by computer, main text, Tables 1 to 12, Appendices A and B, the acknowledgements and the reference list, and read every passage where the two differ. I compared every number in the two copies the same way, and I looked at both figures in the journal file itself.
+On 2026-12-03 I read the typeset Finance and Stochastics article, 27(1):1 to 47, the open access copy (CC BY 4.0) held on the Oxford repository, which carries the journal's own pages and the line "Published online 1 December 2022". I compared its full text with the July 2022 preprint word by word, main text, Tables 1 to 12, Appendices A and B, the acknowledgements and the reference list, and read every passage where the two differ. I compared every number in the two copies the same way, and I looked at both figures in the journal file itself.
 
 What I found.
 - Every table value is the same in both copies. The only numbers that differ are formatting (209 400 for 209,400, years moved into numbered references) and the axis ticks of Figure 1, which the preprint carries as text and the journal as part of the picture. The ticks I can see on the journal figure are the same.

@@ -31,8 +31,8 @@ Latency cost here is the gap between the price a trader saw when deciding to tra
 ## My reading
 - This is not a test of Moallemi and Sağlam. It cites their 2010 working paper as the theory (p. 2) but never uses σ, δ or their ratio. Its latency cost is a slippage measure in cents on real orders at delays of seconds, closer to the shortfall I measured in 01 than to the share of the cost of immediacy that 02 tests. The two numbers should not be compared.
 - Endnote 1 is the reason 02 replays a modelled trader with known decision times instead of looking for real ones. That choice means 02 measures what latency would cost that trader, not what it cost anyone in fact, and the 02 write up should say so.
-- Depth and volume move cost in his regression. That fits why 02's collapse test (H2) checks depth and activity, though his cost isn't normalised by the spread, so it says nothing about whether r absorbs them.
-- Moallemi and Sağlam's trader is uninformed by construction. Garvey's uninformed traders paid more, which fits their model being about the trader for whom latency matters most, but his cost is a different quantity, so this is only my reading.
+- Depth and volume move cost in Garvey's regression. That fits why 02's collapse test (H2) checks depth and activity, though Garvey's cost isn't normalised by the spread, so it says nothing about whether r absorbs them.
+- Moallemi and Sağlam's trader is uninformed by construction. Garvey's uninformed traders paid more, which fits their model being about the trader for whom latency matters most, but Garvey's cost is a different quantity, so this is only my reading.
 - Two controls in Exhibit 5 touch the model's inputs and they point opposite ways. The percentage spread coefficient is negative (−0.20), which matches the model, where cost falls as δ grows against σ√Δt. The volatility coefficient is also negative (−0.02), which goes against it, since the model says more volatility means more cost. Both are controls in a regression on human scale delays with a cost that isn't scaled by the spread, so I read neither as evidence for or against the model.
 
 ## Not yet read
@@ -42,4 +42,4 @@ Latency cost here is the gap between the price a trader saw when deciding to tra
 02-cost-of-latency-curve. Literature review, as an empirical study of latency cost on real orders. It does not change the finding that no direct test of the closed form turned up in my search.
 
 ## Version check, 2026-12-03
-I looked for a free copy of the printed article, Journal of Trading 7(1):62 to 73, doi:10.3905/jot.2012.7.1.062. Unpaywall finds no open copy and the article isn't in Sohan's Drive folder. The printed version stays unread. Reading depth unchanged.
+I looked for a free copy of the printed article, Journal of Trading 7(1):62 to 73, doi:10.3905/jot.2012.7.1.062. Unpaywall finds no open copy, and I have no copy of the printed article. The printed version stays unread. Reading depth unchanged.

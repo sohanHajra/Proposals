@@ -3,7 +3,7 @@
 ## Citation
 Eric Budish, Peter Cramton and John Shim (2015). *The High-Frequency Trading Arms Race: Frequent Batch Auctions as a Market Design Response*. Quarterly Journal of Economics 130(4):1547-1621. [doi:10.1093/qje/qjv027](https://doi.org/10.1093/qje/qjv027).
 
-Which version I read: The copy I have is the authors' manuscript dated February 3, 2015, 84 pages with the appendices. It is not the typeset journal article, so I have not seen the QJE page numbers. The volume, issue and pages above come from the DOI record I checked on 2026-11-14, not from this file. Page numbers in this note are the manuscript's own printed numbers (the title page is unnumbered, so page 1 is the start of the introduction). The manuscript mentions a separate earlier "working paper version" in a footnote (p. 46, footnote 40), which I have not seen.
+Which version I read: The copy I have is the authors' manuscript dated February 3, 2015, 84 pages with the appendices. It is not the typeset journal article. The volume, issue and pages above come from the DOI record I checked on 2026-11-14. On 2026-12-03 I read the published article as well, and the QJE pages are mapped in the journal version section near the end. Page numbers in this note are the manuscript's own printed numbers unless they say QJE (the title page is unnumbered, so page 1 is the start of the introduction). The manuscript mentions a separate earlier "working paper version" in a footnote (p. 46, footnote 40), which I have not seen.
 
 Their short companion piece on how to run the auctions in practice has its own note, [budish-cramton-shim-2014-implementation-details-frequent-batch-auctions.md](budish-cramton-shim-2014-implementation-details-frequent-batch-auctions.md). I read it first for the big picture. Everything below was checked in the main paper itself.
 
@@ -68,7 +68,7 @@ In a continuous limit order book, every public piece of news starts a race. When
 - Answered 2026-12-03. The journal version and its online appendix change no number or result (see Journal version below).
 - How long do stale prices last on BTCUSDT perpetuals, measured the way they measure ES and SPY durations? Their method would need a second, faster leading market.
 - How big is the replay's missing race in jump moments? A rough bound might come from how often the recorded book shows stale liquidity vanishing within a few ms after a large mid move. That is an idea, not something I have done.
-- How do their facts hold up under later direct measurement of races? I have not read that work and do not cite it.
+- How do their facts hold up under later direct measurement of races? Aquilina, Budish and O'Neill (2022) measure races directly in London Stock Exchange message data, see the [Aquilina, Budish and O'Neill note](aquilina-budish-oneill-2022-hft-arms-race.md).
 
 ## Related notes
 - [Their 2014 companion on implementation](budish-cramton-shim-2014-implementation-details-frequent-batch-auctions.md)
@@ -77,7 +77,7 @@ In a continuous limit order book, every public piece of news starts a race. When
 - [Albers et al. (2025)](albers-cucuringu-howison-shestopaloff-2025-good-bad-latency.md), live evidence that orders which would have made money fail more often
 
 ## Journal version, read 2026-12-03
-On 2026-12-03 I got the published QJE article, 130(4):1547 to 1621, the open access copy (CC BY NC ND) on Oxford Academic, Advance Access July 2015, and its online appendix, a 21 page file named QJEC13004_BUDISH_OnlineAppendix that the article page lists under Supplementary data. I compared both with the February 2015 manuscript word by word and number by number by computer, read every passage that is new or changed, and looked at every figure and table in the journal file itself (Figures I to VII, Table I, and the online appendix Figures A.1 and A.2).
+On 2026-12-03 I got the published QJE article, 130(4):1547 to 1621, the open access copy (CC BY NC ND) on Oxford Academic, Advance Access July 2015, and its online appendix, a 21 page file named QJEC13004_BUDISH_OnlineAppendix that the article page lists under Supplementary data. I compared both with the February 2015 manuscript word by word and number by number, read every passage that is new or changed, and looked at every figure and table in the journal file itself (Figures I to VII, Table I, and the online appendix Figures A.1 and A.2).
 
 What I found.
 - No number changed. Table I (QJE p. 1569) prints the same values as the manuscript's Table 1, the online appendix Tables A.1 and A.2 match the manuscript's Tables 2 and 3, and the text numbers I quote above (the $75 million a year, the 7 ms median duration in 2011, the 142 ms and 2.6 s at which correlation reaches 0.5) are unchanged. Figures I to VII are the same plots, now numbered in Roman numerals.
