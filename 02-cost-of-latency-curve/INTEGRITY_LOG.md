@@ -18,6 +18,14 @@ What I found when I went back over each piece of work, what I fixed, and what is
 - **Open:** Garvey (2012) is on loan and unread. The no direct test line stays provisional until it is read.
 - **Checked, bias:** Gao and Wang drop delayed orders whose price moved. I noted it so the replay doesn't inherit a filter that would hide the cost being measured.
 
+## 2026-11-30 · Garvey's manuscript and three more papers (written up 2026-12-03)
+
+- **Closed:** Garvey (2012), open since 2026-11-28, was read on 2026-11-30 in the author's September 2011 manuscript, which the author shared. The printed version is still unread, and the note and the review row say so.
+- **Found and fixed:** Going over what I had read for 02, Gao and Wang's Appendix B proofs and figures and Ende, Uhle and Weber's figures hadn't been checked. I went back for both the same evening, and each note says when.
+- **Found and fixed:** A first draft of the Garvey note called it the only empirical study of latency cost. Garvey and Wu (2010) is one too, so that line came out before the note was committed.
+- **Checked:** Ma, Saggese and Smith's equation 3 against a numerical integration and a simulation of their own setup. The printed sign of its second term is wrong and their charts follow the corrected form. The note says to use the corrected one.
+- **Checked, bias:** Garvey's volatility coefficient runs against the model. It's a control in a regression on delays of seconds, with a cost not scaled by the spread, so I didn't count it against the closed form.
+
 ## 2026-12-01 · Read papers and two appendices
 
 - **Checked:** Each note's numbers were checked against the page they come from, and every figure was looked at a second time in the evening. No note changed.
@@ -25,6 +33,12 @@ What I found when I went back over each piece of work, what I fixed, and what is
 - **Checked, bias:** I didn't drop Manahov because its tables look unreliable. The note says which numbers I won't cite and why, and the cancel probabilities are kept only as a rough sense of order life.
 - **Open:** The Journal of Risk version of the Manahov study is judged from its abstract only. The ES price level in Manahov's data sample is from my memory, not checked; the tick size point stands without it.
 - **Checked:** The Le et al. companion (2019) was read in full in the evening. Every star was tested against its standard error and every N against Table 1 and the large plus small split. The slips are in its note, and the 2020 note now says when the companion was read. Two reference corrections in that note are my belief and are marked as unopened.
+
+## 2026-12-01 · the Google Scholar pass (written up 2026-12-03)
+
+- **Checked:** Google Scholar's citers of the journal record and the 2010 working paper record were matched against the OpenAlex, OpenCitations and Semantic Scholar lists before screening, so each of the 51 new works is counted once. The counts in the review's search section match the raw lists.
+- **Checked, bias:** None of the 51 tests the closed form. The claim stays "no direct test found in my search" and wasn't made any stronger because Scholar turned up nothing.
+- **Open:** The 51 were screened on title and abstract only. The review says so.
 
 ## 2026-12-02 · Wednesday's reading
 
@@ -63,8 +77,24 @@ What I found when I went back over each piece of work, what I fixed, and what is
 
 ## 2026-12-03 · second pass on the papers
 
-- **Found and fixed:** Five rows said less had been read than now has (Scholtus and van Dijk, both Baldauf and Mollner papers, Kirilenko, Sowers and Meng, Baron et al.), and four rows that rest on a preprint didn't say the published version was unread or had been compared. Each now says what was read and against what.
-- **Found and fixed:** Every new slip in the notes was checked a second time against the PDF. Eight needed rewording or a page fix (a page number in the 2020 Baldauf and Mollner appendix, the SPY spread ratio in the 2022 paper, which is about 2.8 times in the plotted window, two Scholtus and van Dijk lines that read as conflicts but are loose wording, one Budish page, the incomplete fee rename in Cartea and Sánchez-Betancourt, and the page mapping for Moallemi and Sağlam's companion).
+- **Found and fixed:** Five rows said less had been read than now has (Scholtus and van Dijk, both Baldauf and Mollner papers, Kirilenko, Sowers and Meng, Baron et al.), and four rows that rest on a preprint didn't say the published version was unread or had been compared. Two more rows (Moallemi and Sağlam, Albers et al.) now say the journal's own supplementary file was compared, and the Almgren row's pronouns were replaced with the name. Each now says what was read and against what.
+- **Found and fixed:** Every new slip in the notes was checked a second time against the PDF. Eight needed rewording or a page fix (a page number in the 2020 Baldauf and Mollner appendix, the SPY spread ratio in the 2022 paper, which is about 2.8 times in the plotted window, two Scholtus and van Dijk lines that read as conflicts but are loose wording, the base for Scholtus and van Dijk's fleeting order shares, one Budish page, the incomplete fee rename in Cartea and Sánchez-Betancourt, and the page mapping for Moallemi and Sağlam's companion).
 - **Found and fixed:** Some note wording was firmer than the check behind it. "That is false" on a Kirilenko proof step now says it doesn't hold as printed, and the claim about the SSRN file says I couldn't download it to confirm.
 - **Checked:** No new slip changes a result the review leans on.
 - **Open:** Scholtus and van Dijk's 50 ms conflict still needs the 2014 thesis. The published versions listed in the notebook are unread and stated as such.
+
+## 2026-12-03 · rereading the review and the notes in the afternoon
+
+- **Found and fixed:** The review's line on the shape against delay said only Stoikov and Waeber and Cartea and Sánchez-Betancourt (2023) report more than one latency. Ende, Uhle and Weber, Scholtus and van Dijk, Cartea and Sánchez-Betancourt (2021), Gao and Wang, Albers et al. and the two Garvey papers do too, each with a different measure. The line now lists them and says what each measures.
+- **Found and fixed:** The Gao and Wang row named Cartea and Sánchez-Betancourt (2021) as the nearest replay of one decision across delays on the taker side, while the Scholtus and van Dijk row called that paper the closest empirical replay. The Gao and Wang row was written before Scholtus and van Dijk was added. It now names both and says what separates them. Scholtus and van Dijk delay the execution of the same rule decisions on a book rebuilt from Nasdaq's feed. Cartea and Sánchez-Betancourt aim clones of one real FX taker's orders at stale quotes, so the delay changes which quote is targeted, not when the order lands.
+- **Checked:** 01's released review names Cartea and Sánchez-Betancourt as the nearest replay on public data. Scholtus and van Dijk used Nasdaq ITCH from 2009, which isn't public, so 01's qualified line still holds and I left the released folder as it is.
+- **Found and fixed:** The Scholtus and van Dijk row read as if delay hurt on volatile days too, only less. On volatile days delays of 50 to 200 ms raise SPY's winning returns slightly and significantly (Table B.2, checked against the paper). The row says so now, and the line on whether price risk makes being late expensive says it runs the other way from the closed form and counts for neither side.
+- **Found and fixed:** The second pass entry above said the Kirilenko, Sowers and Meng note now says the SSRN file couldn't be downloaded. Only one of three places did. Two lines still said I had opened the file and that it is the published article. Both now say I checked SSRN's listing and couldn't download the file.
+- **Found and fixed:** The opening paragraphs of the Budish, Cramton and Shim, Cartea and Sánchez-Betancourt (2023), Baron et al. and Albers et al. notes still said a journal version or supplement was unread, though a section further down says it was read. They now say what was read until 2026-12-03 and point to that section.
+- **Found and fixed:** The notebook said two constants in the Kirilenko appendix were taken from the textbook. The note says the Burkholder and Doob constants were taken on trust, not checked against Karatzas and Shreve. The notebook line now matches the note, and the review row says the same.
+- **Found and fixed:** The notebook had no entries for the reading of 2026-11-30, the Google Scholar pass of 2026-12-01 or the equity data decision of 2026-12-02. Each is now written up under its own date and marked as written up on 2026-12-03, and the same goes for the two backfilled entries in this log.
+- **Found and fixed:** The 02 README said Nasdaq data only, where the plan since 2026-12-02 is Nasdaq and NYSE. The front page said equities come next, where the model check comes next. Both now match the plan. PROPOSAL.md keeps the original Nasdaq only scope, since it is the proposal as written on 2026-11-29.
+- **Found and fixed:** Two notes named where my copies were kept instead of saying I held a copy, and the Garvey note used "his" for the author. Both are reworded. The library index now lists 02 for every paper in its review.
+- **Open:** model-check/PREDICTIONS.md line 7 uses "his" for Almgren. It's a wording slip in a file frozen before any simulation code, so I've left it as committed.
+- **Found and fixed:** Smaller wording. Stoikov and Waeber's trader mostly loses value as latency grows (one cell rises from 1 to 100 ms), the Kirilenko row says no earlier version I could open, the model check will test the repricing question rather than settle it, and the Ogunsakin line says only what I saw when locating it.
+- **Checked:** The Moallemi and Sağlam note gives Theorem 6 as working paper pp. 53 to 54. The statement runs over those two pages and the non Gaussian conjecture follows on p. 55, which the note cites on its own, so the page range stays.

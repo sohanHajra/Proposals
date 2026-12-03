@@ -34,6 +34,15 @@
 - *Limits and gaps*
   - *Fell short:* the proposal was not written before the first look at data, as the diagram on the front page says it should be.
 
+## 2026-11-30 (Mon) · Garvey's manuscript and three more papers (written up 2026-12-03)
+
+- **What:** Professor Garvey shared the September 2011 manuscript of Garvey (2012), since the Journal of Trading is no longer active. I read it all the way through, the text, every endnote and all seven exhibits ([note](../library/garvey-2012-latency-cost-information.md)). The same day I read Lehalle and Mounjid (2017) in arXiv v4, Ma, Saggese and Smith (2025) in arXiv v2, and the BIS working paper of Aquilina, Budish and O'Neill with all six appendices, each in full with every chart and table. Each has a note in the [library](../library/README.md).
+- **Going back:** In the evening I went over what I had read for 02 so far and found two gaps. I hadn't worked through Gao and Wang's Appendix B proofs or read their figures closely, and I had quoted Ende, Uhle and Weber from the text and tables only. I closed both that evening. I followed each step of Gao and Wang's proofs without rederiving every line, and found one slip, the number of quotes in the Figure 4 text doesn't fit its caption. Ende's figures in the proceedings match the same charts reprinted in Ende's 2015 thesis.
+- **What they add:** Garvey (2012) puts the mean latency cost on real broker orders at about one cent per marketable order, higher far from New York and lower for traders who look informed. Delays are seconds and the cost mixes information with delay, so it isn't a test of the closed form. Lehalle and Mounjid price lost control for a trader who can only act every few book events, with no Brownian price, and don't cite the 2013 paper. Ma, Saggese and Smith sit in the same family as the closed form, a Brownian bid and a limit order that goes stale before it lands, with no data. The sign of the second term in their equation 3 is wrong as printed, which I checked numerically, and their charts follow the corrected form. Aquilina, Budish and O'Neill measure races directly. A quote caught in a race lost about 0.3<!--cite--> bp within 1<!--cite--> ms and about 1.2<!--cite--> bp by 10<!--cite--> s for FTSE 100<!--nc--> stocks in 2015, the cost Moallemi and Sağlam leave out, and races finish in microseconds, faster than the shortest 02 delay.
+- **For 02:** None of the four tests the Moallemi and Sağlam closed form, so "no direct test found in my search" stands. From Aquilina, Budish and O'Neill I noted for the preregistration draft that a resting order the market runs through fills at its own limit price.
+- *Limits and gaps*
+  - *Not read:* the printed Garvey article, the journal version of Lehalle and Mounjid, and the published QJE version of Aquilina, Budish and O'Neill, which I read the next day.
+
 ## 2026-12-01 (Tue) · six more papers, then a second look and two appendices
 
 - **What:** Read Garvey and Wu (2010), Ding, Hanna and Hendershott (2014), Le, Le, Liu and Fong (2020), Manahov (2026) and Virgilio (2018), and the published QJE version of Aquilina, Budish and O'Neill. Each has a note in the [library](../library/README.md).
@@ -44,6 +53,14 @@
 - *Limits and gaps*
   - *Fell short:* the Journal of Risk version of the Manahov study is still read from its abstract only. Two references in the Le et al. companion look wrong to me and I haven't opened them to confirm.
   - *More resources:* a library copy of the Journal of Risk article, which sits behind Risk.net's subscription. An interlibrary loan request is in.
+
+## 2026-12-01 (Tue, evening) · Google Scholar's citing lists (written up 2026-12-03)
+
+- **What:** Went through Google Scholar's lists of works citing Moallemi and Sağlam page by page, the journal record (101<!--nc-->) and the 2010 working paper record (34<!--nc-->), and reran Semantic Scholar (66<!--nc-->, nothing new). After matching against OpenAlex, OpenCitations, Semantic Scholar and the titles I already had, 51<!--nc--> works were new. I screened those on title, and on abstract where a title could touch latency cost.
+- **What turned up:** Most are about networking, cloud, blockchain, hardware or HFT theory in general. None tests the closed form. The closest to an empirical replay was Scholtus and van Dijk (2012), which I read in full when closing the review. I also located a 2015 MSc dissertation that checks a model by simulation. I haven't read it, and it sits in the review's Unverified list.
+- **For 02:** "No direct test found in my search" stands.
+- *Limits and gaps*
+  - *Fell short:* the 51<!--nc--> new works were screened on title and abstract, not read.
 
 ## 2026-12-02 (Wed) · the model papers and the Ethereum delay paper
 
@@ -64,6 +81,12 @@
 - *Limits and gaps*
   - *Fell short:* values from Figure IA.4.2 are read off the plot and rough. None of the regressions can be rerun without the Reuters data.
 
+## 2026-12-02 (Wed, evening) · equity data, decided (written up 2026-12-03)
+
+- **Decision:** For the equity arm I'll buy Nasdaq and NYSE full depth order book data from Databento by the request, pricing each pull on the exact list of stocks and days before downloading, instead of taking a monthly plan. This replaces the 2026-11-28 line of Nasdaq only inside a one month window. Nasdaq days from a course data set may join if I get permission to use them.
+- **Why:** paying by the request lets the days be fixed by a written rule rather than by what a one month window happens to cover, and NYSE adds a second US exchange to the deep book end of the range.
+- **What stays the same:** the stocks are chosen by a written rule, and the raw files stay off GitHub under the data licence. The one page [proposal](PROPOSAL.md) still says Nasdaq only. I've left it as written, since it records the plan as it stood on 2026-11-29.
+
 ## 2026-12-03 (Thu) · a command to rerun Step 0
 
 - **What:** Step 0 had no command of its own and no environment written down next to it. I added a Makefile that uses the 01 environment, pinned at the 01 release, and a short section in the README on how to rerun it.
@@ -78,13 +101,13 @@
 - **What they add:** Scholtus and van Dijk is the closest empirical replay I found. They rerun technical trading rules on Nasdaq ETFs at delays from 10<!--cite--> ms to 1<!--cite--> s, but only with market orders, and they measure the loss against a strategy's own return, never against the spread. Almgren's comment matters most for the plan, since a replay at a fixed delay can't separate a decision delay from repricing at fixed times. The model check already has an arm for that. Kirilenko, Sowers and Meng suggest a cheap diagnostic, since a price that moves in ticks only looks like a diffusion over spans that cover many midpoint changes. The two Baldauf and Mollner papers are about speed as a rank in a race, not a delay in time.
 - **Bottom line:** no direct test of the closed form found in my search. The review says how far the search went and lists what I located but didn't open.
 - *Limits and gaps*
-  - *Fell short:* the published versions of both Baldauf and Mollner papers weren't read, only working papers, and only about half of the 2020 appendix. The Kirilenko proofs were followed, not checked line by line. Most citing works were screened on title and abstract only.
+  - *Fell short:* the published versions of both Baldauf and Mollner papers weren't read, only working papers, and only about half of the 2020 appendix. The Kirilenko proofs were followed, not checked line by line (both filled in later the same day, see the next entry). Most citing works were screened on title and abstract only.
   - *Carried forward:* the tick diagnostic from Kirilenko, Sowers and Meng goes on the list for the next prereg draft revision, without changing the plan yet. Which price D1's limit is set from is still open (see the integrity log).
 
 ## 2026-12-03 (Thu, late morning) · going back through the papers properly
 - **What I did:** I reopened the review, because closing it with parts of papers unread could leave a gap or a missed angle. I went back to the five papers from this morning and filled every part I had skipped. I read the whole 2020 Baldauf and Mollner working paper with every proof and appendix, the accepted manuscript of the 2022 paper against the working paper, every Scholtus and van Dijk figure, and Kirilenko, Sowers and Meng's Appendices A to D line by line with Figures 1 to 3. Then I checked every other row that rested on a preprint against the published version or supplement where I could get one free, and checked each slip I'd noted against the PDF a second time.
-- **What changed:** no number or result the review leans on moved. Budish, Cramton and Shim, Cartea and Sánchez-Betancourt, Moallemi and Sağlam's companion and the Albers supplement all match the versions I had read. The notes now carry more slips, mostly typos in proofs, and none of them changes a main result. The two that matter most: footnote 67 of the 2020 Baldauf and Mollner appendix doesn't cover two exchanges, though the claim holds when I check it numerically, and the Baron et al. supplement has a fee adjusted 10th percentile that rises when fees can only lower revenue.
+- **What changed:** no number or result the review leans on moved. Budish, Cramton and Shim, Cartea and Sánchez-Betancourt, Moallemi and Sağlam's companion and the Albers supplement all match the versions I had read. The notes now carry more slips, mostly typos in proofs, and none of them changes a main result. The two that matter most are footnote 67<!--nc--> of the 2020 Baldauf and Mollner appendix doesn't cover two exchanges, though the claim holds when I check it numerically, and the Baron et al. supplement has a fee adjusted 10th percentile that rises when fees can only lower revenue.
 - **Bottom line:** still no direct test of the closed form found in my search.
 - *Limits and gaps*
-  - *Not read:* the published 2020 Baldauf and Mollner paper past its first pages and its Internet Appendix, the typeset 2022 version, Scholtus's 2014 thesis (needed for the 50 ms question), and the published versions of Stoikov and Waeber, Garvey, Gao and Wang, and Lehalle and Mounjid. Each row says so.
-  - *Followed, not rederived:* Moallemi and Sağlam's Appendices A to C. Two constants in the Kirilenko appendix were taken from the textbook, not checked.
+  - *Not read:* the published 2020 Baldauf and Mollner paper past its first pages and its Internet Appendix, the typeset 2022 version, Scholtus's 2014 thesis (to see whether its chapter settles the clash between Table 3 and Figure 9 over whether 50<!--cite--> ms is significant on calm days), and the published versions of Stoikov and Waeber, Garvey, Gao and Wang, and Lehalle and Mounjid. Each row says so.
+  - *Followed, not rederived:* Moallemi and Sağlam's Appendices A to C. In the Kirilenko appendix the Burkholder and Doob constants were taken on trust, not checked against Karatzas and Shreve.
