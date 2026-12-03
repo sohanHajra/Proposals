@@ -51,3 +51,12 @@ What I found when I went back over each piece of work, what I fixed, and what is
 - **Checked:** Step 0 uses the full quoted spread for δ. That is the spread in Moallemi and Sağlam's model, where a buyer pays up to δ above the bid, so r and the 0.40 limit are measured on the same footing.
 - **Checked:** The reading depth claims in the notebook for the 2026-12-01 and 2026-12-02 papers agree with what each library note says I read.
 - **Open:** In the model check predictions, D1's limit is written as S(T_i) minus cσ√Δt, and S isn't defined in that file. Read as the bid, a sell limit below the bid would make no sense. The file was committed before any code, so I'm leaving it as it is. Which price S stands for has to be written down here before the first simulation run.
+
+## 2026-12-03 · closing the literature review
+
+- **Checked:** Every row's reading depth against its library note. Where only part of a paper was read (the 2020 Baldauf and Mollner appendix, the Kirilenko proofs, some Scholtus and van Dijk figures, the published main text of both Baldauf and Mollner papers) the row says so, and the opening line no longer says every work was read in full.
+- **Checked:** The Unverified list holds only works I located but didn't read, and none of them is leaned on anywhere else in the review.
+- **Checked:** The Google Scholar pass of 2026-12-01 is in the search section, and nothing says Scholar wasn't gone through.
+- **Found and fixed:** The Almgren row said the model check tests both readings. Nothing has been run yet, so it now says it will.
+- **Checked, bias:** Scholtus and van Dijk find delay hurts more on calm days, and their loss grows faster than a square root from 100 ms to 1 s. Both are easy to read as evidence against the closed form. They're measured on strategy returns with market orders only, so the review doesn't use them that way.
+- **Open:** Scholtus and van Dijk's Table 3 and their text disagree on whether 50 ms is significant for SPY at 60 seconds on calm days. It's in the note and can't be settled without the authors.

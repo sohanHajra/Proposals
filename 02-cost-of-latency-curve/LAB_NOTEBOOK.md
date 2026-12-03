@@ -71,3 +71,12 @@
 - **A correction:** the 2026-12-02 afternoon entry said π^tox falls to about 0.5<!--nc--> after 2009. My note on the Internet Appendix has it near 0.6<!--cite--> to 0.7<!--cite--> in 2010 and 0.3<!--cite--> to 0.55<!--cite--> by late 2011, so I changed that line to match the note.
 - *Limits and gaps*
   - *Fell short:* I didn't rerun a full day, so the other symbols rest on the original run. I can show that Step 0 reproduces under this environment, not that the original run used it.
+
+## 2026-12-03 (Thu) · the literature review, closed
+
+- **What:** Wrote up the [literature review](LITERATURE_REVIEW.md) for 02 and closed it. Before closing I went back over the citing lists for anything that looked like a replay at several delays and read five more papers in full or close to it: Almgren's comment on Moallemi and Sağlam with their reply, Scholtus and van Dijk, both Baldauf and Mollner papers, and Kirilenko, Sowers and Meng. Each has a library note.
+- **What they add:** Scholtus and van Dijk is the closest empirical replay I found. They rerun technical trading rules on Nasdaq ETFs at delays from 10<!--cite--> ms to 1<!--cite--> s, but only with market orders, and they measure the loss against a strategy's own return, never against the spread. Almgren's comment matters most for the plan, since a replay at a fixed delay can't separate a decision delay from repricing at fixed times. The model check already has an arm for that. Kirilenko, Sowers and Meng suggest a cheap diagnostic, since a price that moves in ticks only looks like a diffusion over spans that cover many midpoint changes. The two Baldauf and Mollner papers are about speed as a rank in a race, not a delay in time.
+- **Bottom line:** no direct test of the closed form found in my search. The review says how far the search went and lists what I located but didn't open.
+- *Limits and gaps*
+  - *Fell short:* the published versions of both Baldauf and Mollner papers weren't read, only working papers, and only about half of the 2020 appendix. The Kirilenko proofs were followed, not checked line by line. Most citing works were screened on title and abstract only.
+  - *Carried forward:* the tick diagnostic from Kirilenko, Sowers and Meng goes on the list for the next prereg draft revision, without changing the plan yet. Which price D1's limit is set from is still open (see the integrity log).
