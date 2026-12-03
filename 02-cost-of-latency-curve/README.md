@@ -7,6 +7,7 @@ Does the cost of latency on real order books follow Moallemi and Sağlam (2013)?
 🟡 In progress. The feasibility check (Step 0) is done. No preregistration yet and no test data opened.
 
 - [Proposal](PROPOSAL.md)
+- [Literature review](LITERATURE_REVIEW.md)
 - [Step 0 rules](step0/SPEC.md)
 - [Lab notebook](LAB_NOTEBOOK.md)
 - [Integrity log](INTEGRITY_LOG.md)
@@ -38,6 +39,6 @@ From this folder, `make env` builds the 01 environment (Python 3.12<!--nc-->, pa
 
 ## Next
 
-Close the literature review (no direct test of the closed form on order books has turned up in my search so far), then check the model inside its own assumptions before testing it on real books (the predictions are in [model-check](model-check/PREDICTIONS.md)), then a preregistration with the symbol rule, the tests and what would count as a failure.
+The literature review is closed, and no direct test of the closed form on order books turned up in my search. Next I check the model inside its own assumptions before testing it on real books (the predictions are in [model-check](model-check/PREDICTIONS.md)), then a preregistration with the symbol rule, the tests and what would count as a failure.
 
 The equity data is chosen. I'm buying Nasdaq and NYSE full depth order book data from Databento by the request, priced before each download, rather than on a monthly plan. More Nasdaq days may come from a course data set if I get permission to use them.
