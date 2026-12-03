@@ -15,7 +15,7 @@ Does the cost of latency on real order books follow Moallemi and Sağlam (2013)?
 
 ## Step 0. Is there anything to test?
 
-The closed form only works when r is below about 0.40<!--nc-->. Bitcoin is far outside that, so before writing anything down I checked how many crypto perpetuals sit inside it. I took every Binance USDT perpetual listed across the day, with no picking, and measured spread and volatility. Nothing about latency cost was computed.
+The closed form only applies when r is below about 0.40<!--nc-->. Bitcoin is far outside that, so before writing anything down I checked how many crypto perpetuals sit inside it. I took every Binance USDT perpetual listed across the day, with no picking, and measured spread and volatility. Nothing about latency cost was computed.
 
 | Day | Perpetuals | Active | Below 0.40<!--nc--> at every delay, 1<!--nc--> to 500<!--nc--> ms | Spread of r |
 |---|---|---|---|---|
@@ -24,7 +24,7 @@ The closed form only works when r is below about 0.40<!--nc-->. Bitcoin is far o
 
 The bar I set beforehand was 15<!--nc--> symbols and a tenfold spread, so both days pass easily.
 
-The catch is who those symbols are. Of the 154<!--c:s0.thu.busy.symbols--> busiest perpetuals on the Thursday, only 20<!--c:s0.thu.busy.below_500ms--> are below 0.40<!--nc--> at 500<!--nc--> ms. Most of the range comes from thin books with wide spreads, and Bitcoin sits at r of 17.0<!--c:s0.thu.btc100--> at 100<!--nc--> ms. A curve fitted on crypto alone could end up tracking how thin a book is rather than r. US stocks have deep books and small r together, so I plan to add Nasdaq full depth data, with the stocks chosen by a written rule.
+The catch is who those symbols are. Of the 154<!--c:s0.thu.busy.symbols--> busiest perpetuals on the Thursday, only 20<!--c:s0.thu.busy.below_500ms--> are below 0.40<!--nc--> at 500<!--nc--> ms. Most of the range comes from thin books with wide spreads, and Bitcoin sits at r of 17.0<!--c:s0.thu.btc100--> at 100<!--nc--> ms. A curve fitted on crypto alone could end up tracking how thin a book is rather than r. US stocks have deep books and small r together, so I plan to add Nasdaq and NYSE full depth data, with the stocks chosen by a written rule.
 
 ## What Step 0 doesn't show
 
