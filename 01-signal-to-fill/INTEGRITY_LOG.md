@@ -442,3 +442,17 @@ I did this check myself. It covers the Danait reread, the Figure 3 change, and e
 - No hypothesis, test, threshold, seed or day changed. PREREGISTRATION.md was not touched.
 
 I did this check myself.
+
+## 2026-12-03 (Thu) · five code questions from rereading without the README
+**Found and fixed**
+- `src/s2f/replay.py` opened with a docstring describing an event driven replay with trades before book updates. The taker doesn't do that. It reads the book row at arrival with one binary search (`book_index_at`) and applies nothing in between, and `merged_events` and `taker_fill` are only used by `tests/test_replay.py`. The docstring now says what the code does. Nothing else in the file changed and the tests pass.
+
+**Open**
+- The docstring fix means `src` now differs from tag `v0.1-signal-to-fill`. The released results were made at the tag and the code that makes them is unchanged. 01.b's runner refuses test days when `src` differs from the tag, so it needs a new reference before it runs again. I've left that for a separate decision.
+- The walk prices the part five levels can't fill at the last level used, with no penalty. Measured in 01.b on 2026-12-03, a few percent of the signal slope. Not changed in the code.
+- No crossed book guard. None found on any day. Not added.
+- Index clamping. Never acts on the top of book index. It does act in RQ3's volatility window and in the walk before the first five level snapshot, for a few signal decisions at the start of a file. Not rerun, not changed.
+- The passive double count happens often and moves fills very little on the dev day. The fixed price order wasn't checked.
+
+**Checked, no issue**
+- No released results file, figure, function that makes a result, or PREREGISTRATION.md line changed. claimcheck agrees and the tests pass.

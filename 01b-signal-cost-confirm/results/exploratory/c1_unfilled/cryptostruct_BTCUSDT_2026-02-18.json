@@ -1,0 +1,219 @@
+{
+ "n_decisions": 23755,
+ "order_size": 0.01,
+ "tick": 0.1,
+ "baseline_matches_walk_px": true,
+ "flag_share_by_delay_ms": {
+  "1": 0.38880235739844243,
+  "2": 0.3754577983582404,
+  "5": 0.33218269837928854,
+  "10": 0.2809092822563671,
+  "25": 0.15129446432330035,
+  "50": 0.06520732477373184,
+  "100": 0.037844664281203956,
+  "250": 0.013386655440959797,
+  "500": 0.01073458219322248
+ },
+ "no_snapshot_share_by_delay_ms": {
+  "1": 0.0,
+  "2": 0.0,
+  "5": 0.0,
+  "10": 0.0,
+  "25": 0.0,
+  "50": 0.0,
+  "100": 0.0,
+  "250": 0.0,
+  "500": 0.0
+ },
+ "five_width_used_bps_of_price_quantiles": {
+  "0.1": 0.0595058780663165,
+  "0.5": 0.10413528661334785,
+  "0.9": 0.19339410371174018
+ },
+ "five_width_used_usdt_quantiles": {
+  "0.1": 0.40000000000873115,
+  "0.5": 0.6999999999970896,
+  "0.9": 1.3000000000029104
+ },
+ "specs": {
+  "baseline": {
+   "slope_bps_per_logms": {
+    "est": 0.10084732837737721,
+    "ci95": [
+     0.09796270245250123,
+     0.10387901566328962
+    ]
+   },
+   "mean_dS_500ms": {
+    "mean": 0.6062267451049739,
+    "ci95": [
+     0.5892696722643563,
+     0.6242018903819316
+    ]
+   },
+   "day_rules": {
+    "slope_interval_above_zero": true,
+    "slope_interval_below_zero": false,
+    "mean_dS_500ms_at_least_0_1": true
+   },
+   "mean_S_by_delay_ms": {
+    "1": 0.0778840799989975,
+    "2": 0.11079933165641463,
+    "5": 0.17254845968092278,
+    "10": 0.22813614051386605,
+    "25": 0.32410339344688527,
+    "50": 0.4007885496796655,
+    "100": 0.4872586742006184,
+    "250": 0.6142441571839696,
+    "500": 0.6841108251039715
+   }
+  },
+  "one_tick": {
+   "slope_bps_per_logms": {
+    "est": 0.10020470816916685,
+    "ci95": [
+     0.09732013574300317,
+     0.10322247950826244
+    ]
+   },
+   "mean_dS_500ms": {
+    "mean": 0.6029160368568182,
+    "ci95": [
+     0.5859246348740318,
+     0.6209091193276401
+    ]
+   },
+   "day_rules": {
+    "slope_interval_above_zero": true,
+    "slope_interval_below_zero": false,
+    "mean_dS_500ms_at_least_0_1": true
+   },
+   "mean_S_by_delay_ms": {
+    "1": 0.08128280028078416,
+    "2": 0.1141377012825653,
+    "5": 0.1755272887743235,
+    "10": 0.23060766381668962,
+    "25": 0.32542075892289457,
+    "50": 0.40134578321276965,
+    "100": 0.48759074409556125,
+    "250": 0.6143529347472051,
+    "500": 0.6841988371376023
+   }
+  },
+  "five_width": {
+   "slope_bps_per_logms": {
+    "est": 0.09573384024724761,
+    "ci95": [
+     0.09293620979397296,
+     0.09867111085314499
+    ]
+   },
+   "mean_dS_500ms": {
+    "mean": 0.5804090959410658,
+    "ci95": [
+     0.5635520922019827,
+     0.5978269902442569
+    ]
+   },
+   "day_rules": {
+    "slope_interval_above_zero": true,
+    "slope_interval_below_zero": false,
+    "mean_dS_500ms_at_least_0_1": true
+   },
+   "mean_S_by_delay_ms": {
+    "1": 0.10439644000007522,
+    "2": 0.13755717875558462,
+    "5": 0.1965497305347774,
+    "10": 0.24802862064787745,
+    "25": 0.33442053040854974,
+    "50": 0.4048731560656711,
+    "100": 0.48977252643709507,
+    "250": 0.6150872761857186,
+    "500": 0.6848055359411411
+   }
+  },
+  "full_fills": {
+   "slope_bps_per_logms": {
+    "est": 0.049601572291722774,
+    "ci95": [
+     0.04687101902956545,
+     0.05228954351066077
+    ]
+   },
+   "mean_dS_500ms": {
+    "mean": 0.32051434981434723,
+    "ci95": [
+     0.30284311136544073,
+     0.3379596489052027
+    ]
+   },
+   "day_rules": {
+    "slope_interval_above_zero": true,
+    "slope_interval_below_zero": false,
+    "mean_dS_500ms_at_least_0_1": true
+   },
+   "n_decisions": 8510,
+   "share_kept": 0.3582403704483267
+  }
+ },
+ "split_dS_500ms": {
+  "total": 0.6062267451049739,
+  "unfilled_part": -0.01572653272976393,
+  "filled_part": 0.621953277834738,
+  "unfilled_share": -0.025941667629726124,
+  "unfilled_part_mean_by_delay_ms": {
+   "1": 0.025725902057710897,
+   "2": 0.03513914025806392,
+   "5": 0.047677380203403466,
+   "10": 0.05319938233988736,
+   "25": 0.046116466337120625,
+   "50": 0.029536818750285923,
+   "100": 0.024306830914893447,
+   "250": 0.01069851677354816,
+   "500": 0.009999369327946971
+  }
+ },
+ "no_book_signal": {
+  "tie_after": {
+   "decision_time": 0,
+   "arrival": 0,
+   "snapshot_at_arrival": 0
+  },
+  "tie_before": {
+   "decision_time": 0,
+   "arrival": 0,
+   "snapshot_at_arrival": 0
+  },
+  "first_decision_minus_first_row_s": 3.434,
+  "first_snapshot_minus_first_row_s": 0.001
+ },
+ "no_book_random": {
+  "tie_after": {
+   "decision_time": 0,
+   "arrival": 0,
+   "snapshot_at_arrival": 0
+  },
+  "tie_before": {
+   "decision_time": 0,
+   "arrival": 0,
+   "snapshot_at_arrival": 0
+  },
+  "first_decision_minus_first_row_s": 14.411017,
+  "first_snapshot_minus_first_row_s": 0.001
+ },
+ "crossed": {
+  "top_of_book_rows": 39090690,
+  "top_of_book_crossed": 0,
+  "top_of_book_locked": 0,
+  "five_level_rows": 1164537,
+  "five_level_crossed": 0,
+  "five_level_locked": 0
+ },
+ "threshold_abs_imbalance": 0.9863019382810347,
+ "step": "c1_unfilled",
+ "source": "cryptostruct",
+ "symbol": "BTCUSDT",
+ "day": "2026-02-18",
+ "role": "test",
+ "seconds": 7.7
+}

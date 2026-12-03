@@ -264,3 +264,68 @@ What I take from it. Taking the stale fill away isn't enough to make these order
 - 10 s is the replay's existing cross time. A faster cross would keep less of the move. I'm not running that.
 - These are the same twelve days that raised the question, not new ones. So this explains what I saw on them. It doesn't confirm anything on its own.
 - Rereading later I changed "holds" to "passes" in this entry. Holds is the word I keep for the verdict.
+
+## 2026-12-03. How much of C1 comes from orders five levels can't fill, written before it runs
+
+Written at 15:44 CST on 2026-12-03, before any of it ran. This is exploratory and comes after release, on days I have already opened. It doesn't touch C1, C2 or the verdict.
+
+When the ticker touch and the five snapshot levels worse than it can't fill the order, the walk prices the rest at the last level it used and sets a flag (`walk_px` in 01's `s2f/taker_followups.py`). Nothing is added for the depth the order would really have eaten. The flag is common on signal decisions at 1 ms and rare at 500 ms, so the 1 ms fill gets more help than the 500 ms one, and that could make the C1 slope steeper than it should be. 01's report already says this flatters the 1 ms baseline. I never measured by how much.
+
+Everything below uses the same signal decisions, the frozen threshold, 0.01<!--nc--> BTC, the primary tie rule, the nine delays, and the 5<!--nc--> minute block bootstrap with the same draws as C1.
+
+1. Baseline. The walk as it is. It has to give the stored C1 slope and ΔS(500 ms) on every day, or I stop and find out why.
+2. Full fills only. Keep only the decisions where the five levels fill the whole order at every delay. This changes which decisions count, so it is a selection and not a correction.
+3. One tick. The unfilled rest is priced one tick (0.1<!--nc--> USDT) beyond the last level used.
+4. Five level width. The unfilled rest is priced beyond the last level used by the width of the snapshot's own five levels on the side being taken at arrival, the fifth level minus the first. If there is no snapshot yet, one tick.
+5. The split. Under the baseline, the cost of the unfilled rest against the mid at decision, per order, is one part of S(d) and what the levels did fill is the other. The change in each from 1 ms to 500 ms adds up to ΔS(500 ms), so I can say what share of ΔS(500 ms) comes from the unfilled rest.
+
+For each day and each of specs 1<!--nc--> to 4<!--nc--> I record the slope with its interval, the mean ΔS(500 ms) with its interval, whether the day passes C1's two day rules (slope interval above zero, mean ΔS(500 ms) at least 0.1 bps), and the flag share at each delay. For spec 2<!--nc--> I also record how many decisions are left.
+
+Days. The two 01 test days on Tardis (2026-10-01 and 2026-11-01), the twelve 01.b test days on CryptoStruct, and 2026-09-01 on both Tardis and CryptoStruct. Each runs once. The CryptoStruct days go through `python -m s2fb.run cryptostruct BTCUSDT DAY explore c1_unfilled` and the Tardis days through `python -m s2fb.explore_unfilled DAY`, which uses 01's own loader. One file per day goes in results/exploratory/c1_unfilled/ and the summary in results/exploratory/unfilled_remainder.json. I try the code on 2026-09-01 first.
+
+How I'll read it. C1 survives this on the test days if, under specs 3<!--nc--> and 4<!--nc-->, the slope interval is above zero on at least 10<!--nc--> of the 12<!--nc--> days and below zero on none, and mean ΔS(500 ms) is at least 0.1 bps on at least 10<!--nc-->, the same rule as the preregistration. I'll call the change material, and add a dated line to the README's bottom line, if C1 fails that under spec 3<!--nc--> or 4<!--nc-->, or if the median slope or the median ΔS(500 ms) over the 12<!--nc--> days falls by more than a quarter under either. Specs 1<!--nc--> to 5<!--nc--> are all I'll run. No other penalty gets tried after I see these.
+
+### Limits and gaps
+- Neither penalty is a bound. A book that is really empty past five levels could cost much more than the width of five levels, and a fresher snapshot could cost less.
+- Every one of these days has been opened before, so whatever this shows is a description, not a test.
+
+## 2026-12-03, later. The unfilled rest of the walk, run once
+
+Exploratory, on days I had already opened, with the specs written above at 15:44 CST. Each day ran once. One Tardis day (2026-10-01) stopped on a disk read error before it wrote anything and I started it again. The spec entry and these results went into the same commit, so the time in the entry above is the only record that the specs came first.
+
+The baseline reproduced the stored C1 slope and ΔS(500 ms) exactly on all 12<!--c:exp.uf.match--> test days. Five levels run out on 27<!--c:exp.uf.flag1.min-->% to 43<!--c:exp.uf.flag1.max-->% of signal decisions at 1<!--nc--> ms and on 0.1<!--c:exp.uf.flag500.min-->% to 2.1<!--c:exp.uf.flag500.max-->% at 500<!--nc--> ms.
+
+C1 survives on the test days under both penalties. With one tick added the slope moves by almost nothing, 0.5<!--c:exp.uf.tick.chg.lo-->% to 0.7<!--c:exp.uf.tick.chg.hi-->% lower, and every day still passes both day rules (12<!--c:exp.uf.tick.above--> and 12<!--c:exp.uf.tick.big-->). With the width of five levels added the slopes run 0.074<!--c:exp.uf.width.slope.min--> to 0.106<!--c:exp.uf.width.slope.max--> bps per log ms against 0.077<!--c:chk.c1.walk.min--> to 0.110<!--c:chk.c1.walk.max--> before, 3.5<!--c:exp.uf.width.chg.lo-->% to 5.6<!--c:exp.uf.width.chg.hi-->% lower on each day and 4.7<!--c:exp.uf.width.chg.med-->% lower at the median. ΔS(500 ms) is 0.47<!--c:exp.uf.width.ds.min--> to 0.65<!--c:exp.uf.width.ds.max--> bps, 3.8<!--c:exp.uf.width.ds.med-->% lower at the median. The slope interval stays above zero on 12<!--c:exp.uf.width.above--> days and ΔS(500 ms) stays at least 0.1 bps on 12<!--c:exp.uf.width.big-->. The lowest interval end on any day is 0.071<!--c:exp.uf.width.cilow-->. By the mark I set this is not a material change, so the README's bottom line stays as it is.
+
+The split says the same thing from the other side. Under the baseline the unfilled rest is priced above the decision mid at every delay, and there is more of it at 1 ms, so its cost falls as the delay grows. It takes 0.2<!--c:exp.uf.split.lo-->% to 6.1<!--c:exp.uf.split.hi-->% off ΔS(500 ms) rather than adding to it. All of ΔS(500 ms) and a bit more comes from what the levels did fill.
+
+Keeping only the decisions that five levels fill at every delay is a different story. That keeps 36<!--c:exp.uf.ff.kept.min-->% to 56<!--c:exp.uf.ff.kept.max-->% of decisions, and on those the slope is 0.042<!--c:exp.uf.ff.slope.min--> to 0.070<!--c:exp.uf.ff.slope.max-->, 36<!--c:exp.uf.ff.chg.lo-->% to 53<!--c:exp.uf.ff.chg.hi-->% lower (45<!--c:exp.uf.ff.chg.med-->% at the median), with ΔS(500 ms) of 0.28<!--c:exp.uf.ff.ds.min--> to 0.45<!--c:exp.uf.ff.ds.max--> bps. Every day still passes both day rules (12<!--c:exp.uf.ff.above--> and 12<!--c:exp.uf.ff.big-->). This is a selection and not a correction. It drops exactly the moments when the side being taken is thinnest, and my reading, which I haven't checked, is that those are the moments the imbalance predicts the biggest move. So C1 is about half as large on the calmer half of the signals. That is worth knowing, and it says the cost is concentrated in the thinnest books, but it doesn't say the walk inflates C1.
+
+On the two 01 test days on Tardis the picture is the same. The slope goes from 0.090<!--c:exp.uf.tz1001.base--> to 0.086<!--c:exp.uf.tz1001.width--> on 2026-10-01 and from 0.070<!--c:exp.uf.tz1101.base--> to 0.068<!--c:exp.uf.tz1101.width--> on 2026-11-01 with the width penalty, and to 0.056<!--c:exp.uf.tz1001.ff--> and 0.037<!--c:exp.uf.tz1101.ff--> on full fills only. On the CryptoStruct build day it goes from 0.103<!--c:exp.uf.cs0901.base--> to 0.098<!--c:exp.uf.cs0901.width-->.
+
+What I take from it. Pricing the rest at the last level was optimistic, but the order is small and the rest is a small part of it, so a fair penalty moves C1 by a few percent. 01's report was right that this flatters the 1 ms fill more than the 500 ms one. I had guessed the effect on the slope could be large, and it isn't. Results are in results/exploratory/unfilled_remainder.json, with one file per day in results/exploratory/c1_unfilled/.
+
+### Limits and gaps
+- Neither penalty is a bound. If the book past five levels was really empty, the rest could cost more than the width of five levels. I didn't try a harsher one and won't, since the stop point was these five specs.
+- The order is 0.01<!--nc--> BTC. A bigger order runs out of levels much more often, and this says nothing about it.
+- Every day here had been opened before, so this is a description, not a test.
+- The width is read from the snapshot at arrival, which can lag the ticker, the same lag the walk already has.
+- The count of cells with no snapshot yet in the per day files counts each cell twice, once for each side's copy of the snapshot clock. The book check entry below has the right count.
+
+## 2026-12-03, later. Three smaller code questions, checked on the data
+
+These came from rereading the code without the README. All exploratory, nothing in a released result changes, and nothing in the code that makes results was edited.
+
+Crossed books. Neither 01 nor 01.b has a guard against a crossed book. I counted rows where the best bid is at or above the best ask on all 22<!--c:exp.bk.days--> days the two projects used for results on Binance BTCUSDT (the nine 01 Tardis days, the twelve 01.b test days and the CryptoStruct build day), about 712<!--c:exp.bk.tob.rows--> million top of book rows and 36<!--c:exp.bk.snap.rows--> million five level rows. None is crossed or locked. The audits already said this for the top of book. The five level rows are new. The Bybit and Tardis ETHUSDT build days rest on their audits only. So the missing guard didn't matter here, but it would be silent on a day where it did.
+
+No book yet. Several places clamp an index of minus one to row 0<!--nc-->, and the passive engines read row minus one through Python's negative index. On every one of those days the top of book index is never below zero for any random or signal decision, at decision time, at any arrival under either tie rule, or 10 s after arrival. The first random decision always comes 14.4<!--c:exp.bk.rand.first--> s after the first row, since the draw uses the same seed each day. Two things do reach before the data starts, both on signal decisions, which can fire in the first second of a file. The realised volatility window in 01's RQ3 reaches back 10 s, and 2<!--c:exp.bk.rv.min--> to 7<!--c:exp.bk.rv.max--> signal decisions a day (33<!--c:exp.bk.rv.total--> of 153,749<!--c:exp.bk.sig.total--> over the nine Tardis days) had part of that window before the first row, which the clamp filled with the first row's mid. And 4<!--c:exp.bk.snap.tz.dec--> signal decisions on the Tardis days, 29<!--c:exp.bk.snap.tz.cells--> cells, plus one on the CryptoStruct day 2026-11-18 (4<!--c:exp.bk.snap.cs.cells--> cells) arrived before the first five level snapshot, so the walk used the ticker touch alone and priced any rest there. I haven't rerun anything for these. Out of tens of thousands of decisions a day they can't move a mean by much, but I can't say exactly how much without rerunning.
+
+The passive double count. If the ticker row that shows my level shrinking because of a trade is stamped before that trade, the walk treats the drop as a cancel and then lets the trade cut the queue ahead again. I checked it on 2026-09-01 only, with 01's random decisions and the repricing passive order. I copied the walk, checked that the copy gives 01's fills exactly on all 8,425<!--c:exp.dc.n--> decisions, and added a corrected version that undoes a drop at my level when a trade at my price follows it within a window. The windows were 1 ms, 10<!--nc--> ms and 100<!--nc--> ms, set before it ran. I looked at the first 100<!--nc--> decisions first to check the code.
+
+It happens a lot. A trade at my price meets an earlier drop within 1 ms in 21<!--c:exp.dc.hit1.min-->% to 30<!--c:exp.dc.hit1.max-->% of cells depending on the rule, 54<!--c:exp.dc.hit10.min-->% to 63<!--c:exp.dc.hit10.max-->% within 10<!--nc--> ms and 86<!--c:exp.dc.hit100.min-->% to 88<!--c:exp.dc.hit100.max-->% within 100 ms. But it barely changes fills. The biggest change in fill probability at any delay under any rule is 0.08<!--c:exp.dc.maxchg1-->, 0.20<!--c:exp.dc.maxchg10--> and 0.18<!--c:exp.dc.maxchg100--> percentage points for the three windows, and at most 1.7<!--c:exp.dc.cells100-->% of cells change at all. Under front, where it should favour fills most, the corrected walk fills 0.10<!--c:exp.dc.front100--> points less over all delays with the widest window. Back doesn't change, since back takes a cancel from behind me first. The H2 slope interval covers zero under every rule and window, as it did. My guess for why it matters so little is that most fills come from trades through my price, which fill me whatever the queue says, but I didn't check that.
+
+### Limits and gaps
+- The corrected walk also undoes real cancels that happen to come just before a trade, so it leans the other way. The two walks bracket the effect loosely, they don't measure it.
+- One day only, and only the repricing order. The fixed price order behind C2 uses the same walk and I didn't run it.
+- The days here were all opened before.
+- Results are in results/exploratory/book_checks/ and results/exploratory/passive_double_count/.

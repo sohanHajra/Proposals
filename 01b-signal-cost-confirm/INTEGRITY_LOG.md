@@ -149,3 +149,21 @@ I didn't write an entry for these two sittings at the time. This is it, from the
 - Both looks were written down and committed before they ran on any test day (faaeec0, 940881f). The fee split only reads released results.
 - Each look ran once per day through the runner. Nothing was tuned after a result, and no second or harsher rule was tried.
 - None of it touches C1, C2, the verdict or PREREGISTRATION.md. claimcheck agrees and the tests pass.
+
+## 2026-12-03 · five code questions from rereading without the README
+**Found and fixed**
+- 01's `replay.py` docstring described an event driven replay with trades before book updates. The taker doesn't do that. It finds the book row at arrival with one binary search, applies nothing between decision and arrival and never reads trades. `merged_events` and `taker_fill` are only used by the tests. The docstring now says what the code does. Only the docstring changed, and 01's tests pass. No README or report sentence said the taker replays trades, so nothing else needed fixing. 01's own log has the details.
+
+**Open**
+- The runner refuses a test day when 01's `src` differs from tag `v0.1-signal-to-fill`. The docstring fix makes it differ, so every runner unit on a day other than 2026-09-01 now refuses, explore steps included. Every exploratory step below ran before the docstring changed. Before any further run on a listed day, the check needs to compare against a new tag or skip docstrings. A new tag changes what the registered runs point at, so I've left that for a separate decision and haven't done it.
+- The walk prices whatever five levels can't fill at the last level used, with no penalty. Measured today (notebook, 2026-12-03). A penalty of one tick or of the five level width moves the C1 slope by under 6% and every test day still passes. What I'd propose, and haven't done, is that any later replay penalises the rest by the five level width, or at least reports the flag share next to every C1 number. Released results stay as they are.
+- Keeping only the decisions five levels fill in full roughly halves C1 on the test days. It is a selection, but it shows the cost sits mostly in the thinnest books. The README doesn't say that yet. I left the README alone because the rule I set before running was about the two penalties, and this one is a different question.
+- No guard against a crossed book. None of the 22 days has a crossed or locked row, top of book or five level. I'd propose the loader stop on a crossed row. Not done.
+- Index clamping. The top of book index never falls below zero for any decision on any day. Two places do reach before the data starts, both for signal decisions in the first seconds of a file. One is 01's RQ3 volatility window, a few decisions a day, which the clamp fills with the first row's mid. The other is the five level walk before the first snapshot, five decisions over all days, priced on the ticker touch alone. Not rerun. I'd propose dropping decisions whose look back window or first arrival comes before the data, and making the clamps fail loudly. Not done.
+- The passive double count happens in a fifth or more of cells on 2026-09-01 but moves fill probability by at most 0.2 points at any delay. Only the repricing order on one day was checked. The fixed price order behind C2 uses the same walk and wasn't run.
+
+**Checked, no issue**
+- Each exploratory step was written down before it ran, in the notebook and in each module's docstring, and ran once per day. One Tardis day stopped on a disk read error before writing anything and was started again. Four book check days stopped on a broken import while I was editing the docstring, and one ran out of memory. None of them had written a file. Each was started again with no change to its code.
+- The spec entry was not committed before the runs. Its time is written in it, and it went in with the results.
+- The baseline walk reproduced every stored C1 slope and ΔS(500 ms) exactly, and the copied passive walk reproduced 01's fills exactly on the dev day.
+- No released results file, no result producing function and nothing in PREREGISTRATION.md changed. claimcheck agrees and the tests pass.

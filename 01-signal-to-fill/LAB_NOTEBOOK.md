@@ -629,3 +629,15 @@ Nothing new was run on any day today. No test, spec, threshold or day was added,
 - **Limits and gaps.**
   - *Old lines:* The 11-20 entry still calls 2026-11-01 a Saturday and counts two weekend days. This entry is the correction.
   - *Released:* After a last read of my own the report is out of draft, tagged v0.1-signal-to-fill. Anything I find from here goes in a new dated entry.
+
+## 2026-12-03 (Thu) · the taker docstring, and four code questions checked on the data
+I reread the replay code on its own, without the README, and wrote down five things that looked wrong or could be. The measurements were done in 01.b, since they reuse its loader and runner, and the full write up with every number is in 01.b's notebook entries dated 2026-12-03. This entry says what they mean for 01. All of it is exploratory and comes after release. No result here changed.
+
+- **The taker isn't an event replay:** `replay.py` opened with "Event driven replay of top of book updates and trades". The taker never steps through events. It finds the last top of book row at or before arrival with one binary search, applies nothing between decision and arrival, and never reads trades. `merged_events` and `taker_fill`, which do step through events, are only used by the tests. The passive leg is the part that walks trades and book rows in order. I rewrote the docstring to say this. Only the docstring changed and the tests pass. I didn't find a sentence in the README or the report that says the taker replays trades.
+- **The rest of the walk:** When five levels can't fill the order, the walk prices the rest at the last level used. The report already says this flatters the 1 ms fill. On the 01 test days a penalty of the five level width takes the signal slope from 0.090<!--c:x1203.uf.tz1001.base--> to 0.086<!--c:x1203.uf.tz1001.width--> on 2026-10-01 and from 0.070<!--c:x1203.uf.tz1101.base--> to 0.068<!--c:x1203.uf.tz1101.width--> on 2026-11-01. So the bias is real and small.
+- **Crossed books:** No guard in the code, and no crossed or locked row, top of book or five level, on any of the nine 01 days.
+- **No book yet:** The top of book index is never below zero for any decision. RQ3's volatility window reaches before the first row for a few signal decisions a day, and a handful of signal decisions arrive before the first five level snapshot. Neither was rerun.
+- **Passive double count:** A trade at my price follows a drop already counted as a cancel within 1 ms in 21<!--c:x1203.dc.hit1.min-->% to 30<!--c:x1203.dc.hit1.max-->% of cells on the dev day, but undoing it changes fill probability by at most 0.20<!--c:x1203.dc.maxchg--> points at any delay. H2 doesn't move.
+- **Limits and gaps.**
+  - *Description only:* Every day here was opened before, so none of this tests anything.
+  - *Not fixed:* Apart from the docstring, these are logged as open, not fixed in the code, so the released numbers stay as they are.

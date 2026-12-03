@@ -273,7 +273,7 @@ def store_bybit_threshold():
     return d
 
 
-EXPLORE = ("c2_lose_race", "c2_lose_race_split")
+EXPLORE = ("c2_lose_race", "c2_lose_race_split", "c1_unfilled")
 
 
 def run_explore(source, sym, day, name):
@@ -293,9 +293,20 @@ def run_explore(source, sym, day, name):
         raise Refused(f"{out} exists, not overwriting it")
     t0 = time.time()
     with runner():
-        r = dict(np.load(array_file(source, sym, day, "c2_after")))
-        book = load.prep(source, day, sym)[0]
-        res = getattr(explore, name)(r, book)
+        if name == "c1_unfilled":
+            # written 2026-12-03, reads the day's book only (s2fb.explore_unfilled)
+            from . import explore_unfilled, analysis
+            from s2f.taker import make_decisions
+            thr, qty = threshold_and_size(sym, source, "c1", day)
+            prepped = load.prep(source, day, sym)
+            t, side, _ = analysis.signal_decisions(prepped[0], thr)
+            res = explore_unfilled.c1_unfilled(prepped, t, side, qty, make_decisions(prepped[0])[0])
+            res["threshold_abs_imbalance"] = thr
+            name = "c1_unfilled"
+        else:
+            r = dict(np.load(array_file(source, sym, day, "c2_after")))
+            book = load.prep(source, day, sym)[0]
+            res = getattr(explore, name)(r, book)
     res = {**res, **dict(step=name, source=source, symbol=sym, day=day, role=role, seconds=round(time.time() - t0, 1))}
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(res, indent=1, default=float))

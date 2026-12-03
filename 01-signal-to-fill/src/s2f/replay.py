@@ -1,10 +1,13 @@
-"""Event driven replay of top of book updates and trades on exchange time.
+"""Top of book rows and trades on exchange time, and the lookups the taker uses.
 
 Times are integer microseconds (Tardis exchange timestamps, whole ms in practice).
-Order inside one timestamp: trades first, then book updates (preregistered).
-My order is processed after every event stamped at or before t + d (primary tie rule),
-or before events stamped exactly t + d when tie_after=False (robustness).
+The taker does not replay events. For an order arriving at t + d, book_index_at finds the last top of
+book row stamped at or before t + d (primary tie rule), or strictly before it when tie_after=False,
+with one binary search. Nothing between t and t + d is applied, and the taker never reads trades.
 The order never changes the book.
+merged_events and taker_fill step through trades and book rows in time order, trades first at equal
+stamps, as the preregistration describes. Only the tests use them. The passive leg (s2f.passive) is
+where trades and book rows are walked in order.
 """
 from dataclasses import dataclass
 import numpy as np

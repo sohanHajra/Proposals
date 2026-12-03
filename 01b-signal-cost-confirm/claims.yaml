@@ -1167,3 +1167,345 @@ exp.lrs.mk500.min.abs:
   scale: -1
   value: 1.54
   tol: 0.005
+
+# Exploratory 2026-12-03: unfilled rest of the five level walk, book checks, passive double count
+exp.uf.flag1.min:
+  file: results/exploratory/unfilled_remainder.json
+  path: test_days.flag_pct_1ms.0
+  value: 27
+  tol: 0.5
+exp.uf.flag1.max:
+  file: results/exploratory/unfilled_remainder.json
+  path: test_days.flag_pct_1ms.1
+  value: 43
+  tol: 0.5
+exp.uf.flag500.min:
+  file: results/exploratory/unfilled_remainder.json
+  path: test_days.flag_pct_500ms.0
+  value: 0.1
+  tol: 0.05
+exp.uf.flag500.max:
+  file: results/exploratory/unfilled_remainder.json
+  path: test_days.flag_pct_500ms.1
+  value: 2.1
+  tol: 0.05
+exp.uf.match:
+  file: results/exploratory/unfilled_remainder.json
+  path: test_days.n_days
+  value: 12
+  tol: 0
+exp.uf.tick.above:
+  file: results/exploratory/unfilled_remainder.json
+  path: test_days.one_tick.days_slope_above
+  value: 12
+  tol: 0
+exp.uf.tick.big:
+  file: results/exploratory/unfilled_remainder.json
+  path: test_days.one_tick.days_dS500_at_least_0_1
+  value: 12
+  tol: 0
+exp.uf.tick.chg.lo:
+  file: results/exploratory/unfilled_remainder.json
+  path: test_days.one_tick.slope_change_pct.1
+  scale: -1
+  value: 0.5
+  tol: 0.05
+exp.uf.tick.chg.hi:
+  file: results/exploratory/unfilled_remainder.json
+  path: test_days.one_tick.slope_change_pct.0
+  scale: -1
+  value: 0.7
+  tol: 0.05
+exp.uf.width.above:
+  file: results/exploratory/unfilled_remainder.json
+  path: test_days.five_width.days_slope_above
+  value: 12
+  tol: 0
+exp.uf.width.big:
+  file: results/exploratory/unfilled_remainder.json
+  path: test_days.five_width.days_dS500_at_least_0_1
+  value: 12
+  tol: 0
+exp.uf.width.slope.min:
+  file: results/exploratory/unfilled_remainder.json
+  path: test_days.five_width.slope.0
+  value: 0.074
+  tol: 0.0005
+exp.uf.width.slope.max:
+  file: results/exploratory/unfilled_remainder.json
+  path: test_days.five_width.slope.1
+  value: 0.106
+  tol: 0.0005
+exp.uf.width.chg.lo:
+  file: results/exploratory/unfilled_remainder.json
+  path: test_days.five_width.slope_change_pct.1
+  scale: -1
+  value: 3.5
+  tol: 0.05
+exp.uf.width.chg.hi:
+  file: results/exploratory/unfilled_remainder.json
+  path: test_days.five_width.slope_change_pct.0
+  scale: -1
+  value: 5.6
+  tol: 0.05
+exp.uf.width.chg.med:
+  file: results/exploratory/unfilled_remainder.json
+  path: test_days.five_width.slope_median_change_pct
+  scale: -1
+  value: 4.7
+  tol: 0.05
+exp.uf.width.ds.min:
+  file: results/exploratory/unfilled_remainder.json
+  path: test_days.five_width.dS500.0
+  value: 0.47
+  tol: 0.005
+exp.uf.width.ds.max:
+  file: results/exploratory/unfilled_remainder.json
+  path: test_days.five_width.dS500.1
+  value: 0.65
+  tol: 0.005
+exp.uf.width.ds.med:
+  file: results/exploratory/unfilled_remainder.json
+  path: test_days.five_width.dS500_median_change_pct
+  scale: -1
+  value: 3.8
+  tol: 0.05
+exp.uf.width.cilow:
+  file: results/exploratory/unfilled_remainder.json
+  path: test_days.five_width.slope_ci_low_min
+  value: 0.071
+  tol: 0.0005
+exp.uf.ff.kept.min:
+  file: results/exploratory/unfilled_remainder.json
+  path: test_days.full_fills.pct_kept.0
+  value: 36
+  tol: 0.5
+exp.uf.ff.kept.max:
+  file: results/exploratory/unfilled_remainder.json
+  path: test_days.full_fills.pct_kept.1
+  value: 56
+  tol: 0.5
+exp.uf.ff.slope.min:
+  file: results/exploratory/unfilled_remainder.json
+  path: test_days.full_fills.slope.0
+  value: 0.042
+  tol: 0.0005
+exp.uf.ff.slope.max:
+  file: results/exploratory/unfilled_remainder.json
+  path: test_days.full_fills.slope.1
+  value: 0.070
+  tol: 0.0005
+exp.uf.ff.chg.lo:
+  file: results/exploratory/unfilled_remainder.json
+  path: test_days.full_fills.slope_change_pct.1
+  scale: -1
+  value: 36
+  tol: 0.5
+exp.uf.ff.chg.hi:
+  file: results/exploratory/unfilled_remainder.json
+  path: test_days.full_fills.slope_change_pct.0
+  scale: -1
+  value: 53
+  tol: 0.5
+exp.uf.ff.chg.med:
+  file: results/exploratory/unfilled_remainder.json
+  path: test_days.full_fills.slope_median_change_pct
+  scale: -1
+  value: 45
+  tol: 0.5
+exp.uf.ff.ds.min:
+  file: results/exploratory/unfilled_remainder.json
+  path: test_days.full_fills.dS500.0
+  value: 0.28
+  tol: 0.005
+exp.uf.ff.ds.max:
+  file: results/exploratory/unfilled_remainder.json
+  path: test_days.full_fills.dS500.1
+  value: 0.45
+  tol: 0.005
+exp.uf.ff.above:
+  file: results/exploratory/unfilled_remainder.json
+  path: test_days.full_fills.days_slope_above
+  value: 12
+  tol: 0
+exp.uf.ff.big:
+  file: results/exploratory/unfilled_remainder.json
+  path: test_days.full_fills.days_dS500_at_least_0_1
+  value: 12
+  tol: 0
+exp.uf.split.lo:
+  file: results/exploratory/unfilled_remainder.json
+  path: test_days.split.unfilled_pct_of_dS500.1
+  scale: -1
+  value: 0.2
+  tol: 0.05
+exp.uf.split.hi:
+  file: results/exploratory/unfilled_remainder.json
+  path: test_days.split.unfilled_pct_of_dS500.0
+  scale: -1
+  value: 6.1
+  tol: 0.05
+exp.uf.tz1001.base:
+  file: results/exploratory/unfilled_remainder.json
+  path: other_days.tardis 2026-10-01.baseline.slope
+  value: 0.090
+  tol: 0.0005
+exp.uf.tz1001.width:
+  file: results/exploratory/unfilled_remainder.json
+  path: other_days.tardis 2026-10-01.five_width.slope
+  value: 0.086
+  tol: 0.0005
+exp.uf.tz1001.ff:
+  file: results/exploratory/unfilled_remainder.json
+  path: other_days.tardis 2026-10-01.full_fills.slope
+  value: 0.056
+  tol: 0.0005
+exp.uf.tz1101.base:
+  file: results/exploratory/unfilled_remainder.json
+  path: other_days.tardis 2026-11-01.baseline.slope
+  value: 0.070
+  tol: 0.0005
+exp.uf.tz1101.width:
+  file: results/exploratory/unfilled_remainder.json
+  path: other_days.tardis 2026-11-01.five_width.slope
+  value: 0.068
+  tol: 0.0005
+exp.uf.tz1101.ff:
+  file: results/exploratory/unfilled_remainder.json
+  path: other_days.tardis 2026-11-01.full_fills.slope
+  value: 0.037
+  tol: 0.0005
+exp.uf.cs0901.base:
+  file: results/exploratory/unfilled_remainder.json
+  path: other_days.cryptostruct 2026-09-01.baseline.slope
+  value: 0.103
+  tol: 0.0005
+exp.uf.cs0901.width:
+  file: results/exploratory/unfilled_remainder.json
+  path: other_days.cryptostruct 2026-09-01.five_width.slope
+  value: 0.098
+  tol: 0.0005
+exp.bk.days:
+  file: results/exploratory/book_checks/summary.json
+  path: n_days
+  value: 22
+  tol: 0
+exp.bk.tob.rows:
+  file: results/exploratory/book_checks/summary.json
+  path: top_of_book_rows
+  scale: 0.000001
+  value: 712
+  tol: 0.5
+exp.bk.snap.rows:
+  file: results/exploratory/book_checks/summary.json
+  path: five_level_rows
+  scale: 0.000001
+  value: 36
+  tol: 0.5
+exp.bk.rv.min:
+  file: results/exploratory/book_checks/summary.json
+  path: rv_grid_signal_decisions.0
+  value: 2
+  tol: 0
+exp.bk.rv.max:
+  file: results/exploratory/book_checks/summary.json
+  path: rv_grid_signal_decisions.1
+  value: 7
+  tol: 0
+exp.bk.rv.total:
+  file: results/exploratory/book_checks/summary.json
+  path: rv_grid_signal_decisions_total
+  value: 33
+  tol: 0
+exp.bk.sig.total:
+  file: results/exploratory/book_checks/summary.json
+  path: signal_decisions_tardis_total
+  value: 153749
+  tol: 0
+exp.bk.rand.first:
+  file: results/exploratory/book_checks/summary.json
+  path: random_first_decision_after_first_row_s
+  value: 14.4
+  tol: 0.05
+exp.bk.snap.tz.dec:
+  file: results/exploratory/book_checks/summary.json
+  path: snapshot_miss_tardis_decisions
+  value: 4
+  tol: 0
+exp.bk.snap.tz.cells:
+  file: results/exploratory/book_checks/summary.json
+  path: snapshot_miss_tardis_cells
+  value: 29
+  tol: 0
+exp.bk.snap.cs.cells:
+  file: results/exploratory/book_checks/summary.json
+  path: snapshot_miss_cryptostruct_cells
+  value: 4
+  tol: 0
+exp.dc.n:
+  file: results/exploratory/passive_double_count/summary.json
+  path: n_decisions
+  value: 8425
+  tol: 0
+exp.dc.hit1.min:
+  file: results/exploratory/passive_double_count/summary.json
+  path: corrected_1ms.share_cells_with_a_hit.0
+  scale: 100
+  value: 21
+  tol: 0.5
+exp.dc.hit1.max:
+  file: results/exploratory/passive_double_count/summary.json
+  path: corrected_1ms.share_cells_with_a_hit.1
+  scale: 100
+  value: 30
+  tol: 0.5
+exp.dc.hit10.min:
+  file: results/exploratory/passive_double_count/summary.json
+  path: corrected_10ms.share_cells_with_a_hit.0
+  scale: 100
+  value: 54
+  tol: 0.5
+exp.dc.hit10.max:
+  file: results/exploratory/passive_double_count/summary.json
+  path: corrected_10ms.share_cells_with_a_hit.1
+  scale: 100
+  value: 63
+  tol: 0.5
+exp.dc.hit100.min:
+  file: results/exploratory/passive_double_count/summary.json
+  path: corrected_100ms.share_cells_with_a_hit.0
+  scale: 100
+  value: 86
+  tol: 0.5
+exp.dc.hit100.max:
+  file: results/exploratory/passive_double_count/summary.json
+  path: corrected_100ms.share_cells_with_a_hit.1
+  scale: 100
+  value: 88
+  tol: 0.5
+exp.dc.maxchg1:
+  file: results/exploratory/passive_double_count/summary.json
+  path: corrected_1ms.max_abs_fill_change_pts_any_rule
+  value: 0.08
+  tol: 0.005
+exp.dc.maxchg10:
+  file: results/exploratory/passive_double_count/summary.json
+  path: corrected_10ms.max_abs_fill_change_pts_any_rule
+  value: 0.20
+  tol: 0.005
+exp.dc.maxchg100:
+  file: results/exploratory/passive_double_count/summary.json
+  path: corrected_100ms.max_abs_fill_change_pts_any_rule
+  value: 0.18
+  tol: 0.005
+exp.dc.front100:
+  file: results/exploratory/passive_double_count/summary.json
+  path: corrected_100ms.front.fill_change_pts_all_delays
+  scale: -1
+  value: 0.10
+  tol: 0.005
+exp.dc.cells100:
+  file: results/exploratory/passive_double_count/summary.json
+  path: corrected_100ms.max_cells_changed_pct_any_rule
+  value: 1.7
+  tol: 0.05

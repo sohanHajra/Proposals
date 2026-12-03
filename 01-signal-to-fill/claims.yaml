@@ -3430,3 +3430,41 @@ td1101.fpfill.back.hi:
   path: random_decisions.by_rule.back.fill_slope_per_logms.ci95.1
   value: 0.00078
   tol: 0.000005
+# Exploratory 2026-12-03, run in 01.b on the 01 test days
+x1203.uf.tz1001.width:
+  file: ../01b-signal-cost-confirm/results/exploratory/unfilled_remainder.json
+  path: other_days.tardis 2026-10-01.five_width.slope
+  value: 0.086
+  tol: 0.0005
+x1203.uf.tz1001.base:
+  file: ../01b-signal-cost-confirm/results/exploratory/unfilled_remainder.json
+  path: other_days.tardis 2026-10-01.baseline.slope
+  value: 0.090
+  tol: 0.0005
+x1203.uf.tz1101.width:
+  file: ../01b-signal-cost-confirm/results/exploratory/unfilled_remainder.json
+  path: other_days.tardis 2026-11-01.five_width.slope
+  value: 0.068
+  tol: 0.0005
+x1203.uf.tz1101.base:
+  file: ../01b-signal-cost-confirm/results/exploratory/unfilled_remainder.json
+  path: other_days.tardis 2026-11-01.baseline.slope
+  value: 0.070
+  tol: 0.0005
+x1203.dc.maxchg:
+  file: ../01b-signal-cost-confirm/results/exploratory/passive_double_count/summary.json
+  path: corrected_10ms.max_abs_fill_change_pts_any_rule
+  value: 0.20
+  tol: 0.005
+x1203.dc.hit1.min:
+  file: ../01b-signal-cost-confirm/results/exploratory/passive_double_count/summary.json
+  path: corrected_1ms.share_cells_with_a_hit.0
+  scale: 100
+  value: 21
+  tol: 0.5
+x1203.dc.hit1.max:
+  file: ../01b-signal-cost-confirm/results/exploratory/passive_double_count/summary.json
+  path: corrected_1ms.share_cells_with_a_hit.1
+  scale: 100
+  value: 30
+  tol: 0.5
