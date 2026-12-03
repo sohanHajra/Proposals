@@ -1,4 +1,4 @@
-# Run from the proposal folder. The 01 environment and code are reused as they are at tag v0.1-signal-to-fill.
+# Run from the proposal folder. The 01 Python setup and code are reused with the same logic as tag v0.1-signal-to-fill (the runner records which version check passed).
 PY := ../01-signal-to-fill/.venv/bin/python
 export PYTHONPATH := src
 
