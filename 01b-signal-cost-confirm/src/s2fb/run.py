@@ -25,7 +25,9 @@ process, because the machine I run on stops any job after 20 minutes.
   c2           C2 and its secondary checks from the two replays
 
 ETHUSDT days are refused until every BTCUSDT test day has finished or been left out by the gap rule.
-Any day other than 2026-09-01 is refused if the 01 code differs from tag v0.1-signal-to-fill.
+Any day other than 2026-09-01 is refused if the 01 code differs from tag v0.1-signal-to-fill. The
+byte for byte check runs first. Only if it fails, a second check compares the parse trees without
+docstrings (s2fb.logic_check, added 2026-12-03). Every result file says which check passed.
 """
 import hashlib
 import json
@@ -41,6 +43,7 @@ import numpy as np
 from .paths import RESULTS, DERIVED, REPO, S2F_TAG
 from .days import BUILD_DAY, TEST_DAYS
 from .guard import check_day_allowed, Refused, runner
+from . import logic_check
 
 QTY_BTC = 0.01
 TICK = {"BTCUSDT": 0.1, "ETHUSDT": 0.01}
@@ -82,6 +85,22 @@ def array_file(source, sym, day, unit):
 def s2f_unchanged():
     r = subprocess.run(["git", "diff", "--quiet", S2F_TAG, "--", "01-signal-to-fill/src"], cwd=REPO)
     return r.returncode == 0
+
+
+def s2f_check(day):
+    """Which version check 01's code passes, as fields for the result file. s2f_unchanged runs first
+    and is unchanged. Only if it fails does the logic check run. A test day is refused when both fail.
+    The build day was never checked and still isn't refused, but its files now say what was found."""
+    if s2f_unchanged():
+        return dict(s2f_check=logic_check.BYTES_MATCH.format(tag=S2F_TAG))
+    ok, reason, files, commit = logic_check.compare(REPO, S2F_TAG)
+    if ok:
+        return dict(s2f_check=logic_check.LOGIC_MATCH.format(tag=S2F_TAG), s2f_commit=commit,
+                    s2f_files_differing=files)
+    if day != BUILD_DAY:
+        raise Refused(f"the 01 code differs from {S2F_TAG}. {reason}")
+    return dict(s2f_check=f"differs from {S2F_TAG}, not required on the build day. {reason}",
+                s2f_commit=commit, s2f_files_differing=files)
 
 
 def btc_tests_done():
@@ -170,8 +189,7 @@ def state(source, sym, day):
 
 def run_next(source, sym, day):
     role, us, done = state(source, sym, day)
-    if day != BUILD_DAY and not s2f_unchanged():
-        raise Refused(f"the 01 code differs from {S2F_TAG}")
+    check = s2f_check(day)
     if day != BUILD_DAY and (os.environ.get("S2FB_DATA") or os.environ.get("S2FB_RESULTS")):
         raise Refused("S2FB_DATA or S2FB_RESULTS is set. Test days run only on the project folders")
     if sym == "ETHUSDT" and day != BUILD_DAY:
@@ -194,7 +212,7 @@ def run_next(source, sym, day):
     with runner():
         res = do_unit(source, sym, day, unit)
     res = {**res, **dict(unit=unit, source=source, symbol=sym, day=day, role=role, seconds=round(time.time() - t0, 1),
-                        peak_memory_mb=round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024))}
+                        peak_memory_mb=round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024)), **check}
     out.parent.mkdir(parents=True, exist_ok=True)
     if out.exists():
         raise Refused(f"{out} appeared during the run, not overwriting it")
@@ -284,8 +302,7 @@ def run_explore(source, sym, day, name):
     role, us, done = state(source, sym, day)
     if "c2" not in done:
         raise Refused(f"c2 has not run for {source} {sym} {day}")
-    if day != BUILD_DAY and not s2f_unchanged():
-        raise Refused(f"the 01 code differs from {S2F_TAG}")
+    check = s2f_check(day)
     if day != BUILD_DAY and (os.environ.get("S2FB_DATA") or os.environ.get("S2FB_RESULTS")):
         raise Refused("S2FB_DATA or S2FB_RESULTS is set. Test days run only on the project folders")
     out = RESULTS / "exploratory" / name / f"{source}_{sym}_{day}.json"
@@ -307,7 +324,7 @@ def run_explore(source, sym, day, name):
             r = dict(np.load(array_file(source, sym, day, "c2_after")))
             book = load.prep(source, day, sym)[0]
             res = getattr(explore, name)(r, book)
-    res = {**res, **dict(step=name, source=source, symbol=sym, day=day, role=role, seconds=round(time.time() - t0, 1))}
+    res = {**res, **dict(step=name, source=source, symbol=sym, day=day, role=role, seconds=round(time.time() - t0, 1)), **check}
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(res, indent=1, default=float))
     print("wrote", out, flush=True)
