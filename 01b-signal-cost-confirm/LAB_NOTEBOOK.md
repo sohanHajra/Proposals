@@ -352,4 +352,4 @@ Checking against stored results. I reran two units through the runner into a tem
 - A docstring that some code read while running could change results without this check noticing. Nothing does today and a test looks for it, but the test is a scan of the code, not a proof.
 - Spacing and line breaks inside code also pass. They can't change what runs, but it is a little more than docstrings and comments, so I'm saying it.
 - PREREGISTRATION.md says the 01 code at tag `v0.1-signal-to-fill`. I left it alone. The tag still holds that code byte for byte, and the second check only lets a run through when the logic is the same.
-- 01's own log still lists the refusal as left for a separate decision. This entry is where it was decided.
+- 01's own log first listed the refusal as left for a separate decision. It now points here, where it was decided.
