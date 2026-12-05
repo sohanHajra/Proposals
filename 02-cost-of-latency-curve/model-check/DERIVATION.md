@@ -52,7 +52,29 @@ $$
 
 equation (6). **S3, matches.**
 
-Lemma 2 (p. 1079), discrete time with no latency. Pegging at $S_{T_i}+\delta$ gives $h_i = \mu\Delta t\,\delta + (1-\mu\Delta t)h_{i+1}$ over $n$ slots, so $h^{\mathsf D}_0 = \delta\big(1-(1-\mu\Delta t)^n\big)$. **S4, matches.** Since $\log(1-x) \le -x$, $(1-\mu\Delta t)^{T/\Delta t} \le e^{-\mu T}$, the upper side of the bound after Lemma 2. **S5, matches.** I haven't written up the lower side of that bound here yet.
+Lemma 2 (p. 1079), discrete time with no latency. Pegging at $S_{T_i}+\delta$ gives $h_i = \mu\Delta t\,\delta + (1-\mu\Delta t)h_{i+1}$ over $n$ slots, so $h^{\mathsf D}_0 = \delta\big(1-(1-\mu\Delta t)^n\big)$. **S4, matches.** Since $\log(1-x) \le -x$, $(1-\mu\Delta t)^{T/\Delta t} \le e^{-\mu T}$, the upper side of the bound after Lemma 2. **S5, matches.**
+
+The lower side is the one place my rederivation differs from the paper. The paper states that for $0<\Delta t<1/\mu$
+
+$$
+e^{-\mu T-\frac12\mu^2T\Delta t} \le (1-\mu\Delta t)^{T/\Delta t}.
+$$
+
+Taking logs and writing $x=\mu\Delta t$, this needs $\log(1-x) \ge -x-\tfrac12x^2$. I get the opposite. The function $f(x)=\log(1-x)+x+\tfrac12x^2$ is zero at $x=0$ and has $f'(x)=-x^2/(1-x)<0$, so $f(x)<0$ for every $x$ in $(0,1)$ and
+
+$$
+(1-\mu\Delta t)^{T/\Delta t} < e^{-\mu T-\frac12\mu^2T\Delta t}.
+$$
+
+**S5b.** The terms the expansion leaves out, $-x^3/3-x^4/4-\dots$, all have the same sign, so the gap is third order and very small at short delays. With the Goldman Sachs parameters it shows at 500 ms, where the stated lower side is 0.121785<!--nc--> and the value is 0.120903<!--nc-->. At 5 ms the two agree to six decimals. The bound on $|h^{\mathsf D}_0-\bar h_0|$ that follows from it is exceeded at 500 ms too, 0.01376<!--nc-->$\,\delta$ against 0.01353<!--nc-->$\,\delta$.
+
+The conclusion of Section 4.3 doesn't depend on the constant. Using $\log(1-x)\ge -x/(1-x)$ instead gives
+
+$$
+e^{-\mu T/(1-\mu\Delta t)} \le (1-\mu\Delta t)^{T/\Delta t}, \qquad \big|h^{\mathsf D}_0-\bar h_0\big| \le \frac{\delta\mu^2Te^{-\mu T}\Delta t}{1-\mu\Delta t},
+$$
+
+**S5c**, which is still $O(\Delta t)$. So the grid on its own still costs far less than latency, as the paper says. The same line is printed in the working paper and on p. 1079 of the published article. I've read it several times and checked it at 50 digit precision over a range of $\mu$, $T$ and $\Delta t$, and I'd welcome being shown what I've missed.
 
 So with $\mu\Delta t$ as the chance of a buyer per slot, the discrete model without latency is worth slightly more than the continuous one, by $O(\Delta t)$. That is the side point in Almgren's comment.
 
@@ -113,4 +135,4 @@ $$
 
 ## What this leaves open
 
-The algebra checks out at every step I redid. What it can't say is how big the $o(\sqrt{\Delta t})$ part is at a given $\Delta t$. That is what the exact dynamic program and the simulation are for.
+The algebra checks out at every step I redid except the lower side of the bound after Lemma 2, where the constant needs adjusting and the conclusion stands. What it can't say is how big the $o(\sqrt{\Delta t})$ part is at a given $\Delta t$. That is what the exact dynamic program and the simulation are for.

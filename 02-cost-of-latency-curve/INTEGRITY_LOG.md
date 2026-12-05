@@ -112,7 +112,7 @@ What I found when I went back over each piece of work, what I fixed, and what is
 
 ## 2026-12-04 · rederiving the closed form
 
-- **Checked, logic:** Each step in model-check/DERIVATION.md was done by hand first and then checked in sympy. All eighteen checks agree. The small delay argument is a heuristic version of Theorems 2 and 3. The file says so, and that their Appendices A to C were followed, not redone.
+- **Checked, logic:** Each step in model-check/DERIVATION.md was done by hand first and then checked in sympy. All eighteen checks agree. Two more were added the same night for the bound after Lemma 2 (see the entry below). The small delay argument is a heuristic version of Theorems 2 and 3. The file says so, and that their Appendices A to C were followed, not redone.
 - **Checked, source fidelity:** Equation, lemma and page numbers checked against the published article. The working paper and the published version print the same statements.
 - **Checked, bias:** The rederivation was written before any simulation code existed, so nothing in it was shaped by a simulated number.
 - **Checked, bias:** Every setting the predictions left open (the grid of delays, the number of paths, the grid for D1's shading, how each prediction is read) is in model-check/DEVIATIONS.md and was committed with the simulation code before any simulation was run. D1's shading is chosen on separate paths from the ones its cost is reported on.
@@ -124,4 +124,5 @@ What I found when I went back over each piece of work, what I fixed, and what is
 - **Open, logic:** The two D0 arms have known values. D0 with μΔt misses its exact gap by more than two standard errors at four of thirteen delays, and D0 with the exact chance misses zero at three, with mixed signs. That's more often than chance would give. Either it's chance across many intervals or the error bars on near zero differences are a little narrow. Said in the model check README, not yet chased.
 - **Checked, bias:** Every run is reported, the second million at four delays came from a rule written before the first run, and D1's shading was picked on separate paths. P1 is reported as in between on the rerun rather than rounded to a pass.
 - **Checked, source fidelity:** Figure 7 and Figure 5 values are read off the charts and marked as quoted. The README says the slot count that reproduces Figure 7 differs from Section 3's count, without calling either wrong.
-- **Open:** One step of my rederivation (the bound after Lemma 2) isn't written up in DERIVATION.md yet.
+- **Found and fixed:** The bound after Lemma 2 is now written up. My rederivation differs from the paper on its lower side and gets the same $O(\Delta t)$ conclusion with a slightly larger constant. Checked by hand, in sympy (steps S5b and S5c) and numerically at 50 digits over 944<!--nc--> settings of $\mu$, $T$ and $\Delta t$, none of which met the printed lower side. The published page (p. 1079) was viewed as an image to make sure it isn't a text extraction slip.
+- **Checked, bias:** Worded as where my rederivation differs, not as a verdict on the paper, and the conclusion it supports is stated as unchanged.

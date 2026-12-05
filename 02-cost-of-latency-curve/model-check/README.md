@@ -4,7 +4,7 @@ Before testing Moallemi and Sağlam's closed form on real order books, I checked
 
 ## Bottom line
 
-Inside the model the closed form holds up. Every step of the algebra I redid matches the paper. A simulation of their latency model agrees with the exact dynamic program at all thirteen delays I ran, from 0.05 to 500 ms. The closed form sits a little above the exact cost at short delays, 1.95%<!--c:mc.cor1.1ms--> against 1.87%<!--c:mc.dp.1ms--> at 1 ms, and below it at 500 ms, 21.2%<!--c:mc.cor1.500ms--> against 24.1%<!--c:mc.dp.500ms-->.
+Inside the model the closed form holds up. Every step of the algebra I redid matches the paper but one, the lower side of a bound in Section 4.3, where my rederivation gives a slightly larger constant and the same conclusion. A simulation of their latency model agrees with the exact dynamic program at all thirteen delays I ran, from 0.05 to 500 ms. The closed form sits a little above the exact cost at short delays, 1.95%<!--c:mc.cor1.1ms--> against 1.87%<!--c:mc.dp.1ms--> at 1 ms, and below it at 500 ms, 21.2%<!--c:mc.cor1.500ms--> against 24.1%<!--c:mc.dp.500ms-->.
 
 Almgren's question gets a split answer. Their own discrete model without latency costs nothing I can measure, as they say. Almgren's version of it, where a buyer trades against the bid at the moment it arrives, costs about 0.84<!--c:mc.d1l.0_05ms--> of the latency cost at the shortest delays, and that ratio has stopped moving there. So a delay of Δt and repricing only every Δt cost about the same order, as Almgren says. What the model can't tell me is which one a real replay measures, which is the point I carry into 02.
 

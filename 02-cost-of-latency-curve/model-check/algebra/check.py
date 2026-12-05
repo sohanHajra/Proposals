@@ -52,6 +52,17 @@ x = sp.symbols("x", positive=True)
 gap = sp.diff(sp.log(1 - x) + x, x)
 step("S5 (1 - mu dt)^(T/dt) <= exp(-mu T)", zero(gap - (-x / (1 - x))) and (sp.log(1 - x) + x).subs(x, 0) == 0)
 
+# S5b, lower side. f = log(1 - x) + x + x^2/2 starts at 0 and falls, so the printed lower bound
+# exp(-mu T - mu^2 T dt / 2) sits above (1 - mu dt)^(T/dt) for every 0 < dt < 1/mu.
+f = sp.log(1 - x) + x + x**2 / 2
+step("S5b (1 - mu dt)^(T/dt) < exp(-mu T - mu^2 T dt / 2)",
+     zero(sp.diff(f, x) - (-x**2 / (1 - x))) and f.subs(x, 0) == 0)
+
+# S5c, a lower side that holds: log(1 - x) >= -x/(1 - x), still O(dt) away from exp(-mu T).
+f2 = sp.log(1 - x) + x / (1 - x)
+step("S5c (1 - mu dt)^(T/dt) >= exp(-mu T / (1 - mu dt))",
+     zero(sp.diff(f2, x) - x / (1 - x) ** 2) and f2.subs(x, 0) == 0)
+
 # S6, small dt. Write u = delta - s y. As s -> 0 with y fixed, u/s -> oo, so Phi(a) -> 1, phi(a) -> 0.
 red = rhs10.subs(u, d - s * y)
 red = red.subs({Phi((d - s * y) / s): 1, phi((d - s * y) / s): 0})

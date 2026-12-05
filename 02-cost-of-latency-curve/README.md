@@ -39,7 +39,7 @@ From this folder, `make env` builds the 01 environment (Python 3.12<!--nc-->, pa
 
 ## Checking the model before testing it
 
-Before taking the closed form to real books I rederived it and simulated the model it comes from, with the paper's Goldman Sachs parameters. The algebra matches the paper at every step I redid, and the closed form tracks the exact cost of their model well at short delays, 1.95%<!--c:mc.cor1.1ms--> against 1.87%<!--c:mc.dp.1ms--> at 1 ms. I also simulated Almgren's objection, that repricing only at fixed times costs about as much as latency. In his version it costs about 0.84<!--c:mc.d1l.0_05ms--> of the latency cost at the shortest delays. A replay with a fixed delay can't tell those two apart, so the preregistration has to say which one it measures. Details in [model-check](model-check/README.md).
+Before taking the closed form to real books I rederived it and simulated the model it comes from, with the paper's Goldman Sachs parameters. The algebra matches the paper at every step I redid but one small bound in Section 4.3 whose conclusion still holds, and the closed form tracks the exact cost of their model well at short delays, 1.95%<!--c:mc.cor1.1ms--> against 1.87%<!--c:mc.dp.1ms--> at 1 ms. I also simulated Almgren's objection, that repricing only at fixed times costs about as much as latency. In his version it costs about 0.84<!--c:mc.d1l.0_05ms--> of the latency cost at the shortest delays. A replay with a fixed delay can't tell those two apart, so the preregistration has to say which one it measures. Details in [model-check](model-check/README.md).
 
 ## Next
 
