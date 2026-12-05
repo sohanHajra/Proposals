@@ -133,8 +133,8 @@
 
 ## 2026-12-04 (Fri, late night) · the bound after Lemma 2
 
-- **What:** Wrote up the one step of the rederivation I'd left open, the lower side of the bound in Section 4.3. Rechecked it by hand, added two sympy steps, and ran it at 50 digit precision over a range of settings.
-- **What I found:** My rederivation differs from the paper there. The printed lower side needs $\log(1-x) \ge -x-x^2/2$, and that goes the other way for every $x$ between 0 and 1. The gap is third order, so it only shows at long delays, 0.121785<!--nc--> printed against 0.120903<!--nc--> at 500 ms with the Goldman Sachs parameters. A slightly larger constant fixes it, and the point of Section 4.3, that the grid alone costs $O(\Delta t)$, stands. The published article prints the same line as the working paper.
+- **What:** Wrote up the one step of the rederivation I'd left open, the lower side of the bound in Section 4.3. Rechecked it by hand, added two sympy steps, and ran it at 50<!--nc--> digit precision over a range of settings.
+- **What I found:** My rederivation differs from the paper there. The printed lower side needs $\log(1-x) \ge -x-x^2/2$, and that goes the other way for every $x$ between 0<!--nc--> and 1<!--nc-->. The gap is third order, so it only shows at long delays, 0.121785<!--nc--> printed against 0.120903<!--nc--> at 500 ms with the Goldman Sachs parameters. A slightly larger constant fixes it, and the point of Section 4.3, that the grid alone costs $O(\Delta t)$, stands. The published article prints the same line as the working paper.
 - *Limits and gaps*
   - *Fell short:* this is my own reading of one inequality. If I've misread the statement I'd like to know.
   - *Carried forward:* I'll mention it, with thanks for the paper, when I write to the authors after 02.
