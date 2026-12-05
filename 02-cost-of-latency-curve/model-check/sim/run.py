@@ -27,7 +27,7 @@ from model import corollary1, dp, load_config  # noqa: E402
 RESULTS = HERE.parent / "results"
 BATCHES = RESULTS / "batches"
 ARMS = ["C", "D0e", "D0b", "L"]
-KINDS = {"eval": 0, "select": 1}
+KINDS = {"eval": 0, "select": 1, "rerun": 2}
 
 
 def c_grid(cfg):
@@ -81,6 +81,11 @@ def units(cfg):
             out.append(("select", i, ms, b))
         for b in range(nb):
             out.append(("eval", i, ms, b))
+    # a second million with new seeds where a reading sat on the edge of an interval
+    for i, ms in enumerate(cfg["dt_ms"]):
+        if ms in cfg.get("rerun_dt_ms", []):
+            for b in range(nb):
+                out.append(("rerun", i, ms, b))
     return out
 
 
@@ -133,8 +138,10 @@ def cmd_aggregate(cfg, p):
     for ms in cfg["dt_ms"]:
         point = {}
         for kind in KINDS:
+            if kind == "rerun" and ms not in cfg.get("rerun_dt_ms", []):
+                continue
             files = sorted((BATCHES / kind / f"dt{ms:g}ms").glob("b*.json"))
-            want = (cfg["paths"] if kind == "eval" else cfg["selection_paths"]) // cfg["batch"]
+            want = (cfg["selection_paths"] if kind == "select" else cfg["paths"]) // cfg["batch"]
             if len(files) != want:
                 raise SystemExit(f"{kind} {ms} ms has {len(files)} of {want} batches")
             for f in files:
@@ -173,6 +180,15 @@ def cmd_aggregate(cfg, p):
         res["corollary1"] = float(corollary1(dt, p["delta"], p["sigma"]))
         n = n_slots(p["T"], dt)
         res["D0b_minus_C_exact"] = p["delta"] * (math.exp(-p["mu"] * p["T"]) - (1 - p["mu"] * dt) ** n)
+        if "rerun" in point:
+            rr = point["rerun"]
+            res["rerun"] = {"paths": rr["paths"]}
+            for nm, i in (("L", 3), ("D1", a), ("D0e", 1), ("D0b", 2)):
+                res["rerun"][nm] = {"cost": rr["cost"][i], "cost_se": rr["cost_se"][i]}
+            gm, gv, cv = rr["_gm"], rr["_gvar"], rr["_cov"]
+            r = gm[a] / gm[3]
+            var = (gv[a] - 2 * r * cv[a] + r * r * gv[3]) / (rr["paths"] * gm[3] ** 2)
+            res["rerun"]["D1_over_L"] = {"ratio": r, "se": math.sqrt(max(var, 0.0))}
         out["points"][f"{ms:g}"] = res
     out["names"] = names
     (RESULTS / "mc.json").write_text(json.dumps(out, indent=1))

@@ -43,3 +43,7 @@ How I'll read each prediction, all at the three smallest $\Delta t$ unless said.
 - The line on L against the best D1 is reported at every $\Delta t$.
 
 If a reading rests on two intervals that only just overlap or only just miss, I'll double the paths at those points with new seeds and report both runs.
+
+## 2026-12-04, a second million paths at four delays
+
+Written after the first runs, following the last line of the entry above. At 0.1 and 0.2 ms the intervals for D1 against the closed form's shape overlap by less than a hundredth, and at 5 and 10 ms the interval for D0 with the exact chance just misses zero. I rerun those four delays with a million new paths each, seeds changed only in the run label, and report both runs. Nothing else changes.
