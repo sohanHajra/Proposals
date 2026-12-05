@@ -50,7 +50,8 @@ def commit():
 def cmd_dp(cfg, p):
     out = {"literal": {}, "one_more_slot": {}, "corollary1": {}, "shading_last": {}}
     g = cfg["fig7_dt_ms"]
-    grid = list(range(g["start"], g["stop"] + 1, g["step"]))
+    # only delays that split T into whole slots
+    grid = [ms for ms in range(g["start"], g["stop"] + 1, g["step"]) if (p["T"] * 1000) % ms == 0]
     for ms in sorted(set(grid) | set(cfg["dt_ms"])):
         dt = ms / 1000.0
         n = n_slots(p["T"], dt)
