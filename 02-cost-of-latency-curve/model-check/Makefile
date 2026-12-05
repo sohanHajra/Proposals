@@ -10,7 +10,7 @@ algebra:
 dp:
 	$(PY) sim/run.py dp
 
-# about an hour on two cores; two workers share the batches
+# two workers share the batches
 mc:
 	$(PY) sim/run.py mc --worker 0 --workers 2 & $(PY) sim/run.py mc --worker 1 --workers 2; wait
 

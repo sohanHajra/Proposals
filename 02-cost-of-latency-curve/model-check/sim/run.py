@@ -180,6 +180,8 @@ def cmd_aggregate(cfg, p):
         res["corollary1"] = float(corollary1(dt, p["delta"], p["sigma"]))
         n = n_slots(p["T"], dt)
         res["D0b_minus_C_exact"] = p["delta"] * (math.exp(-p["mu"] * p["T"]) - (1 - p["mu"] * dt) ** n)
+        res["D0b_cost_exact"] = -res["D0b_minus_C_exact"] / hbar
+        res["D1_over_shape"] = res["D1"]["cost"] / res["corollary1"]
         if "rerun" in point:
             rr = point["rerun"]
             res["rerun"] = {"paths": rr["paths"]}
@@ -189,6 +191,7 @@ def cmd_aggregate(cfg, p):
             r = gm[a] / gm[3]
             var = (gv[a] - 2 * r * cv[a] + r * r * gv[3]) / (rr["paths"] * gm[3] ** 2)
             res["rerun"]["D1_over_L"] = {"ratio": r, "se": math.sqrt(max(var, 0.0))}
+            res["rerun"]["D1_over_shape"] = rr["cost"][a] / res["corollary1"]
         out["points"][f"{ms:g}"] = res
     out["names"] = names
     (RESULTS / "mc.json").write_text(json.dumps(out, indent=1))
