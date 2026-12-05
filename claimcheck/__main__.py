@@ -8,6 +8,7 @@ from . import __version__
 from .claims import ClaimsFileError, check_data, load_claims
 from .scan import printed_matches, scan_dir
 from .prereg import PREREG_FILE, GitError, check_prereg
+from .predictions import check_predictions
 from .sources import REVIEW_FILE, check_sources
 from .untagged import scan_untagged
 
@@ -118,6 +119,45 @@ def report_prereg(root, out=print):
     return True, rep.failures
 
 
+def report_predictions(root, out=print):
+    """Each PREDICTIONS.md committed before the files in its sibling results/."""
+    try:
+        reps = check_predictions(root)
+    except GitError as exc:
+        out("")
+        out(f"Predictions: {exc}")
+        return True, 1
+    if not reps:
+        return False, 0
+    failures = 0
+    for rep in reps:
+        out("")
+        out(f"Predictions in {rep.path}")
+        for p in rep.problems:
+            out(f"  FAIL  {p}")
+        failures += rep.failures
+        if rep.commit is None:
+            if not rep.problems:
+                out("  WARN  not committed yet")
+            continue
+        out(f"  PASS  first committed in {rep.commit.short} on {rep.commit.date[:10]}")
+        if not rep.results:
+            out("  PASS  no results next to it yet")
+            continue
+        early = {t.path for t in rep.early}
+        for t in rep.results:
+            if t.path in early:
+                when = "in the same commit as" if t.commit.sha == rep.commit.sha else "before"
+                out(f"  FAIL  {t.path} first committed in {t.commit.short} {when} the predictions")
+            elif t.commit is None:
+                out(f"  PASS  {t.path} not committed yet, predictions already are")
+            else:
+                out(f"  PASS  {t.path} first committed in {t.commit.short}, after the predictions")
+        for e in rep.edits:
+            out(f"  FAIL  {e.where}  {rep.path}:{e.line} {e.kind} after results arrived, outside Deviations: {e.text.strip()[:70]}")
+    return True, failures
+
+
 def check_numbers(root, out=print):
     """Claims against results files and tags in markdown. Returns (checked, failures)."""
     claims_file = root / "claims.yaml"
@@ -200,6 +240,9 @@ def verify(root, out=print, untagged=True, sources=True, prereg=True):
         p_checked, p_failures = report_prereg(root, out)
         checked = checked or p_checked
         failures += p_failures
+        q_checked, q_failures = report_predictions(root, out)
+        checked = checked or q_checked
+        failures += q_failures
     if untagged:
         report_untagged(root, out)
 
