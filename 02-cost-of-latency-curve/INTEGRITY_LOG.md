@@ -109,3 +109,9 @@ What I found when I went back over each piece of work, what I fixed, and what is
 - **Found and fixed:** The Scholtus and van Dijk note's open question on how the news paper frames the 1 s figure is answered. It quotes 2.03% bare, which matches the calm days cell of the 2012 Table 3, not the all days figure.
 - **Checked, bias:** The news paper's loss is larger on high VIX days, which is easy to read as support for the closed form. It's a missed drift on market orders, so the review doesn't use it that way.
 - **Open:** Scholtus's 2014 thesis is still needed for the 50 ms clash. The news paper's Internet Appendix, and whether its exit moves with the delay, are unread. Garvey (2012) stays read in the author's manuscript.
+
+## 2026-12-04 · rederiving the closed form
+
+- **Checked, logic:** Each step in model-check/DERIVATION.md was done by hand first and then checked in sympy. All eighteen checks agree. The small delay argument is a heuristic version of Theorems 2 and 3. The file says so, and that their Appendices A to C were followed, not redone.
+- **Checked, source fidelity:** Equation, lemma and page numbers checked against the published article. The working paper and the published version print the same statements.
+- **Checked, bias:** The rederivation was written before any simulation code existed, so nothing in it was shaped by a simulated number.
