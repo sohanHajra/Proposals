@@ -4,7 +4,8 @@ These are warnings, not failures. Many numbers in prose are not results (a delay
 data levels, a page number), so the list is something to work down by hand, either by tagging the
 number, marking it, or adding a phrase to the proposal's ignore file.
 
-Read: README.md, LAB_NOTEBOOK.md and FINAL_REPORT.md at the top of the proposal folder.
+Read: README.md, LAB_NOTEBOOK.md and FINAL_REPORT.md at the top of the proposal folder, and README.md in
+any subfolder (a model check, a sub study), skipping hidden folders.
 
 Skipped without a warning
 - fenced code blocks, inline code, HTML comments, link targets and bare URLs
@@ -120,12 +121,21 @@ def scan_untagged_text(text, fname="<text>", ignore=()):
     return found
 
 
+def public_files(root):
+    root = Path(root)
+    files = [root / name for name in PUBLIC_FILES if (root / name).is_file()]
+    for p in sorted(root.rglob("README.md")):
+        rel = p.relative_to(root)
+        if len(rel.parts) > 1 and not any(part.startswith(".") or part == "__pycache__" for part in rel.parts):
+            files.append(p)
+    return files
+
+
 def scan_untagged(proposal_dir):
     root = Path(proposal_dir)
     ignore = load_ignore(root)
     found = []
-    for name in PUBLIC_FILES:
-        p = root / name
-        if p.is_file():
-            found.extend(scan_untagged_text(p.read_text(encoding="utf-8"), name, ignore))
+    for p in public_files(root):
+        name = p.relative_to(root).as_posix()
+        found.extend(scan_untagged_text(p.read_text(encoding="utf-8"), name, ignore))
     return found

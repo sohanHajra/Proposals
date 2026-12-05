@@ -118,3 +118,19 @@ class TestRules(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestSubfolderReadme(unittest.TestCase):
+    def test_subfolder_readme_is_read_and_hidden_folders_are_not(self):
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "README.md").write_text("Top line, cost 0.5 bps.\n", encoding="utf-8")
+            (root / "model-check").mkdir()
+            (root / "model-check" / "README.md").write_text("The cost came out at 21.2%.\n", encoding="utf-8")
+            (root / "model-check" / "DERIVATION.md").write_text("Not a public file, 3.5 here.\n", encoding="utf-8")
+            (root / ".venv" / "pkg").mkdir(parents=True)
+            (root / ".venv" / "pkg" / "README.md").write_text("Version 9.9 of something.\n", encoding="utf-8")
+            got = [(u.file, u.number) for u in scan_untagged(root)]
+        self.assertEqual(got, [("README.md", "0.5"), ("model-check/README.md", "21.2%")])
