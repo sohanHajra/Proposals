@@ -99,3 +99,81 @@ s0.thu.btc500:
   path: majors.btcusdt.r_500ms
   value: 38.1
   tol: 0.05
+# model check: dp.json is the exact dynamic program, mc.json the simulation
+mc.dp.1ms:
+  file: model-check/results/dp.json
+  path: literal.[1]
+  value: 1.87
+  tol: 0.005
+  scale: 100
+mc.cor1.1ms:
+  file: model-check/results/dp.json
+  path: corollary1.[1]
+  value: 1.95
+  tol: 0.005
+  scale: 100
+mc.dp.500ms:
+  file: model-check/results/dp.json
+  path: literal.[500]
+  value: 24.1
+  tol: 0.05
+  scale: 100
+mc.cor1.500ms:
+  file: model-check/results/dp.json
+  path: corollary1.[500]
+  value: 21.2
+  tol: 0.05
+  scale: 100
+mc.dp1.500ms:
+  file: model-check/results/dp.json
+  path: one_more_slot.[500]
+  value: 22.6
+  tol: 0.05
+  scale: 100
+mc.shade.50ms:
+  file: model-check/results/dp.json
+  path: shading_last.[50]
+  value: 2.06
+  tol: 0.005
+mc.shade.250ms:
+  file: model-check/results/dp.json
+  path: shading_last.[250]
+  value: 1.65
+  tol: 0.005
+mc.shade.500ms:
+  file: model-check/results/dp.json
+  path: shading_last.[500]
+  value: 1.44
+  tol: 0.005
+mc.d1l.0_05ms:
+  file: model-check/results/mc.json
+  path: points.[0.05].D1_over_L.ratio
+  value: 0.84
+  tol: 0.005
+mc.d1l.500ms:
+  file: model-check/results/mc.json
+  path: points.[500].D1_over_L.ratio
+  value: 0.75
+  tol: 0.005
+mc.p1.low:
+  file: model-check/results/mc.json
+  path: points.[0.2].rerun.D1_over_shape
+  value: 0.80
+  tol: 0.005
+mc.p1.high:
+  file: model-check/results/mc.json
+  path: points.[0.1].rerun.D1_over_shape
+  value: 0.82
+  tol: 0.005
+mc.d0b.500ms:
+  file: model-check/results/mc.json
+  path: points.[500].D0b.cost
+  value: 1.64
+  tol: 0.005
+  scale: -100
+mc.d0bx.500ms:
+  file: model-check/results/mc.json
+  path: points.[500].D0b_cost_exact
+  value: 1.59
+  tol: 0.005
+  scale: -100
