@@ -119,3 +119,14 @@
 - **Bottom line:** still no direct test of the closed form found in my search.
 - *Limits and gaps*
   - *Not read:* Scholtus's 2014 thesis, still the only way to settle the 50<!--cite--> ms clash in the technical trading paper, and the news paper's Internet Appendix. Garvey (2012) stays read in the author's manuscript, since the printed version isn't reachable.
+
+## 2026-12-04 (Fri, night) · checking the model before testing it
+
+- **What:** Rederived the steps behind Moallemi and Sağlam's closed form by hand and checked each in sympy. Built a simulation with five arms on shared paths and buyers, the continuous benchmark, their discrete model both ways, Almgren's version and their latency model, plus the exact dynamic program. The details the predictions file left open went into model-check/DEVIATIONS.md before the first run. Everything is in [model-check](model-check/README.md).
+- **What I found:** The algebra matches. The simulated latency model agrees with the dynamic program at every delay. The closed form is a few percent above the exact cost at short delays and below it at 500 ms. Almgren's version costs about 0.84<!--c:mc.d1l.0_05ms--> of the latency cost at the shortest delays and the ratio has stopped moving. The paper's own discrete model costs nothing measurable. So both sides of the 2013 exchange are right about what they each claim, and the question for 02 is which of the two a replay measures.
+- **Runs:** One full run, a million paths at each of thirteen delays, and then a second million at four delays where a reading sat on the edge of an interval, as the deviations file said I would. Both are in the results. Before those, short test runs during the build, which aren't reported as results. The first dynamic program sweep crashed on delays that don't split 10<!--nc--> s into whole slots, and nothing was written.
+- **Figure 7:** I only reproduce it with one more slot than Section 3's count. With Section 3's count the exact cost at 500 ms is 24.1%<!--c:mc.dp.500ms-->.
+- *Limits and gaps*
+  - *Fell short:* one parameter set. Almgren's version is limited to one fixed shading, so its cost is an upper bound. Appendices A to C followed, not redone.
+  - *More resources:* none needed for this step. A time varying shading for D1 would tighten the bound and costs only compute.
+  - *Carried forward:* the preregistration has to say whether the replay's delay is a decision delay or a repricing interval, or vary both.

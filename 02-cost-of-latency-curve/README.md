@@ -11,7 +11,7 @@ Does the cost of latency on real order books follow Moallemi and Sağlam (2013)?
 - [Step 0 rules](step0/SPEC.md)
 - [Lab notebook](LAB_NOTEBOOK.md)
 - [Integrity log](INTEGRITY_LOG.md)
-- [Model check predictions](model-check/PREDICTIONS.md), written before any simulation code
+- [Model check](model-check/README.md), with its [predictions](model-check/PREDICTIONS.md) written before any simulation code
 
 ## Step 0. Is there anything to test?
 
@@ -37,8 +37,12 @@ The catch is who those symbols are. Of the 154<!--c:s0.thu.busy.symbols--> busie
 
 From this folder, `make env` builds the 01 environment (Python 3.12<!--nc-->, pandas 3.1.1<!--nc-->, numpy 2.5.4<!--nc-->, pinned in 01's lock file). `make step0 DAY=2026-10-01` downloads every symbol's free Tardis file for that day and rebuilds the table, which takes a while. `make summary DAY=2026-10-01` rebuilds the summary from the committed per symbol table. Nothing in Step 0 is random, so there's no seed to set. `make verify` checks the numbers on this page against the results files.
 
+## Checking the model before testing it
+
+Before taking the closed form to real books I rederived it and simulated the model it comes from, with the paper's Goldman Sachs parameters. The algebra matches the paper at every step I redid, and the closed form tracks the exact cost of their model well at short delays, 1.95%<!--c:mc.cor1.1ms--> against 1.87%<!--c:mc.dp.1ms--> at 1 ms. I also simulated Almgren's objection, that repricing only at fixed times costs about as much as latency. In his version it costs about 0.84<!--c:mc.d1l.0_05ms--> of the latency cost at the shortest delays. A replay with a fixed delay can't tell those two apart, so the preregistration has to say which one it measures. Details in [model-check](model-check/README.md).
+
 ## Next
 
-The literature review is closed, and no direct test of the closed form on order books turned up in my search. Next I check the model inside its own assumptions before testing it on real books (the predictions are in [model-check](model-check/PREDICTIONS.md)), then a preregistration with the symbol rule, the tests and what would count as a failure.
+The literature review is closed, and no direct test of the closed form on order books turned up in my search. The model check is done (above). Next is a preregistration with the symbol rule, the tests and what would count as a failure.
 
 The equity data is chosen. I'm buying Nasdaq and NYSE full depth order book data from Databento by the request, priced before each download, rather than on a monthly plan. More Nasdaq days may come from a course data set if I get permission to use them.

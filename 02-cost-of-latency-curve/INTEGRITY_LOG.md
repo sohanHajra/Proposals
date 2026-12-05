@@ -117,3 +117,11 @@ What I found when I went back over each piece of work, what I fixed, and what is
 - **Checked, bias:** The rederivation was written before any simulation code existed, so nothing in it was shaped by a simulated number.
 - **Checked, bias:** Every setting the predictions left open (the grid of delays, the number of paths, the grid for D1's shading, how each prediction is read) is in model-check/DEVIATIONS.md and was committed with the simulation code before any simulation was run. D1's shading is chosen on separate paths from the ones its cost is reported on.
 - **Open, logic:** PREDICTIONS.md says L can't cost less than the best D1 policy because any L policy is open to D1. On a second look that isn't airtight. A buyer in L fills against the bid at the start of its interval and a buyer in D1 against the bid when it arrives, so D1 can't copy an L policy exactly. I'll report the comparison at every delay as a comparison, not as a check on the code.
+
+## 2026-12-04 (night) · the model check results
+
+- **Checked, logic:** The simulated latency model sits within two standard errors of the exact dynamic program at all thirteen delays, a check on both pieces of code.
+- **Open, logic:** The two D0 arms have known values. D0 with μΔt misses its exact gap by more than two standard errors at four of thirteen delays, and D0 with the exact chance misses zero at three, with mixed signs. That's more often than chance would give. Either it's chance across many intervals or the error bars on near zero differences are a little narrow. Said in the model check README, not yet chased.
+- **Checked, bias:** Every run is reported, the second million at four delays came from a rule written before the first run, and D1's shading was picked on separate paths. P1 is reported as in between on the rerun rather than rounded to a pass.
+- **Checked, source fidelity:** Figure 7 and Figure 5 values are read off the charts and marked as quoted. The README says the slot count that reproduces Figure 7 differs from Section 3's count, without calling either wrong.
+- **Open:** One step of my rederivation (the bound after Lemma 2) isn't written up in DERIVATION.md yet.
