@@ -152,10 +152,10 @@ the leading term of Theorem 3 (p. 1078).
 
 What got dropped, and why each piece is $o(\sqrt{\Delta t})$.
 
-- The $s^2/D$ term is $O(\Delta t)$ $$ (S11a)
-- Using $\delta$ for $D_i$ inside the log moves $y^{\ast}$ by $O(1/y^{\ast})$, so the price by $O(s/y^{\ast})$ $$ (S11b)
-- Buyers missed because the bid fell more than $s y^{\ast}$ cost about $D\thinspace (1-\Phi(y^{\ast})) \approx D\thinspace \phi(y^{\ast})/y^{\ast} = s/y^{\ast}$ per buyer $$ (S11c)
-- Discrete slots, $(1-\mu\Delta t)^{T/\Delta t}$ against $e^{-\mu T}$, is $O(\Delta t)$ $$ (S11d)
+- The $s^2/D$ term is $O(\Delta t)$  (S11a)
+- Using $\delta$ for $D_i$ inside the log moves $y^{\ast}$ by $O(1/y^{\ast})$, so the price by $O(s/y^{\ast})$  (S11b)
+- Buyers missed because the bid fell more than $s y^{\ast}$ cost about $D\thinspace (1-\Phi(y^{\ast})) \approx D\thinspace \phi(y^{\ast})/y^{\ast} = s/y^{\ast}$ per buyer  (S11c)
+- Discrete slots, $(1-\mu\Delta t)^{T/\Delta t}$ against $e^{-\mu T}$, is $O(\Delta t)$  (S11d)
 
 The biggest of these is $s/y^{\ast}$, of order $\sqrt{\Delta t/\log(1/\Delta t)}$. That matches the error rate their Appendix C proves, and it is only smaller than the main term by a factor of $\log(1/\Delta t)$. So at realistic latencies I'd expect the exact cost to sit visibly off the closed form, and how far is a number the simulation should show. I followed the Appendix C proof but didn't redo it.
 
