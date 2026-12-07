@@ -12,6 +12,7 @@
 | Reproduce | `make reproduce` for the dev day work, see [below](#reproducing) for the test days |
 | Test day run | `make run_day DAY=2026-10-01` |
 | Figures | `make figures` |
+| Follow ups | [01.b Signal Cost Confirm](../01b-signal-cost-confirm/) checked C1 and C2 on twelve held out past days. [01.c Signal Cost Forward](../01c-signal-cost-forward/) checks C1 on days after its rules were written |
 
 *Updated 2026-12-03. I rewrote the status line and the start of the results after rereading the headlines against the results, so the signal result comes first and the random decision tests read as what they turned out to be. No number changed.*
 

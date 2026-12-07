@@ -2,7 +2,7 @@
 
 A sequel to [01 From Signal to Fill](../01-signal-to-fill/). Two things in 01 looked real but weren't its main tests. A taker acting on top of book imbalance paid more the longer its order took to reach the book, and a fixed price passive order looked costlier at longer delays once the orders marketable on arrival were left out. 01.b checks both once, on twelve held out days, with the rules written first.
 
-The twelve days are historical. They run from 2025-12-17 to 2026-11-18, so all of them come before the preregistration of 2026-11-22 and nine come before the 2026-09-01 build day. What held them out is that I bought the files after the rules were committed and committed their checksums before copying any in. The history shows when the files reached me. It can't show that I never saw those days' prices some other way. So this is a held out check on past days, not a forward test, and I should have said that more plainly from the start. A forward test of C1 on days that come after a new preregistration is planned.
+The twelve days are historical. They run from 2025-12-17 to 2026-11-18, so all of them come before the preregistration of 2026-11-22 and nine come before the 2026-09-01 build day. What held them out is that I bought the files after the rules were committed and committed their checksums before copying any in. The history shows when the files reached me. It can't show that I never saw those days' prices some other way. So this is a held out check on past days, not a forward test, and I should have said that more plainly from the start. A forward test of C1 on days that come after a new preregistration is [01.c Signal Cost Forward](../01c-signal-cost-forward/).
 
 ## Status
 
@@ -108,7 +108,7 @@ C1's day rule passes on all 40<!--c:sec.c1.holds--> secondary days. Bybit's slop
 - C2 is a description of the orders kept, not a causal effect, and it is small.
 - On the build day check the C2 placebo was off under back on CryptoStruct and under every rule on Bybit, so it can't back C2 there. My guess at the cause is the 5<!--nc--> minute block interval running a little narrow on those arrays, which would also make the back intervals on the test days a little too narrow. I haven't fixed that yet.
 - On Bybit, C2 passes on 10<!--c:sec.by.front--> days under front but only 5<!--c:sec.by.random--> under random and 5<!--c:sec.by.back--> under back, out of 12<!--c:sec.by.days-->.
-- The test days are past days held out by when I bought the files, not days after the rules. A forward test of C1 is planned.
+- The test days are past days held out by when I bought the files, not days after the rules. The forward test of C1 is [01.c](../01c-signal-cost-forward/).
 - Bybit's book changes about every 100<!--nc--> ms, so it says little about delays below that.
 - I changed Bybit's threshold after seeing its build day. Both versions ran on every test day.
 
