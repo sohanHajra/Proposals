@@ -14,7 +14,7 @@ from datetime import datetime, timedelta, timezone
 
 BUILD_DAY = "2026-09-01"
 
-LOCK_UTC = None            # e.g. "2026-12-07T23:10:00Z", filled in once the lock exists
+LOCK_UTC = "2026-12-07T06:34:58Z"   # OSF registration 06:34:57.6, the last of the three, rounded up
 
 N_TEST = 8
 N_RESERVE = 2
@@ -59,8 +59,7 @@ def vendor_days(lock_utc):
     return tuple(out)
 
 
-# The lists for a lock no later than 2026-12-08 00:00 UTC. The lock commit replaces them with
-# forward_days(LOCK_UTC) if the lock lands later.
+# The lists that follow from LOCK_UTC (any lock up to 2026-12-08 00:00 UTC gives the same ones).
 TEST_DAYS = ("2026-12-09", "2026-12-16", "2027-01-06", "2027-01-13",
              "2027-01-20", "2027-01-27", "2027-02-03", "2027-02-10")
 RESERVE_DAYS = ("2027-02-17", "2027-02-24")

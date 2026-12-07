@@ -8,7 +8,7 @@ It has its own folder only so the released 01.b stays exactly as it was. It isn'
 
 ## Status
 
-🟡 Preregistration committed, not yet registered on OSF or Zenodo. No test day exists yet and no data has been bought. The code is built and checked on the dev day 2026-09-01, where C1 through the new runner gives 01.b's build result to every digit.
+🟡 Preregistered and locked. The lock is 2026-12-07 06:34:58 UTC, the latest of the commit, the [Zenodo record](https://doi.org/10.5281/zenodo.24917388) and the [OSF registration](https://doi.org/10.17605/OSF.IO/9MHTU), which both hold the same `PREREGISTRATION.md` (SHA256 `f9e12115cc0252b2aa0b0e614e93daf90691c68589774ff0f50a4f3930fa660a`). No test day has happened yet and no data has been bought. The code is built and checked on the dev day 2026-09-01, where C1 through the new runner gives 01.b's build result to every digit.
 
 - [Preregistration](PREREGISTRATION.md)
 - [Build day checks](BUILD_CHECKS.md)
@@ -27,7 +27,7 @@ Four secondary results ride along on the same files. One keeps only the decision
 
 ## Test days
 
-The first eight Wednesdays starting at least 24 hours after the lock, skipping the two year end holiday Wednesdays. If the lock lands by 2026-12-07 evening US Central, that is 2026-12-09 to 2027-02-10, with two reserve Wednesdays after that. The lock time written into `days.py` fixes the actual dates.
+The first eight Wednesdays starting at least 24 hours after the lock, skipping the two year end holiday Wednesdays. With the lock written into `days.py`, those are 2026-12-09, 2026-12-16, 2027-01-06, 2027-01-13, 2027-01-20, 2027-01-27, 2027-02-03 and 2027-02-10, with reserves 2027-02-17 and 2027-02-24. The Tardis vendor days are 2027-02-01 and 2027-03-01.
 
 ## Getting the data
 
