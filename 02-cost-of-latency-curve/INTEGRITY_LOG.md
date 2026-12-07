@@ -126,3 +126,9 @@ What I found when I went back over each piece of work, what I fixed, and what is
 - **Checked, source fidelity:** Figure 7 and Figure 5 values are read off the charts and marked as quoted. The README says the slot count that reproduces Figure 7 differs from Section 3's count, without calling either wrong.
 - **Found and fixed:** The bound after Lemma 2 is now written up. My rederivation differs from the paper on its lower side and gets the same $O(\Delta t)$ conclusion with a slightly larger constant. Checked by hand, in sympy (steps S5b and S5c) and numerically at 50 digits over 944<!--nc--> settings of $\mu$, $T$ and $\Delta t$, none of which met the printed lower side. The published page (p. 1079) was viewed as an image to make sure it isn't a misprint in my copy.
 - **Checked, bias:** Worded as where my rederivation differs, not as a verdict on the paper, and the conclusion it supports is stated as unchanged.
+
+## 2026-12-07 · following up the D0 arms
+
+- **Checked, logic:** The open item from the model check results. Batch means from the batches on disk give error bars about 0.96<!--c:d0.se_ratio--> as wide as the per path ones, so they weren't too narrow. A fresh run of 20<!--nc--> million paths at 10<!--nc-->, 100<!--nc--> and 500<!--nc--> ms, rule written first, shows no z score past 1.25<!--c:d0.maxz--> (p = 0.72<!--c:d0.p--> for the six together). Read as chance in the main run, not a bias. The P1 reading on the rerun stays in between and no prediction or reported number changes.
+- **Open, logic:** Only three delays were rerun, so a small bias at the shortest delays isn't ruled out. Found and checked after the main results, so it's a follow up, not part of the registered check.
+

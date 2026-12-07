@@ -138,3 +138,12 @@
 - *Limits and gaps*
   - *Fell short:* this is my own reading of one inequality. If I've misread the statement I'd like to know.
   - *Carried forward:* I'll mention it, with thanks for the paper, when I write to the authors after 02.
+
+## 2026-12-07 (Mon) · the D0 arms again
+
+- **What:** The two D0 arms have known values, so they're a built in control, and in the main run they missed by more than two standard errors more often than they should. I checked whether my error bars were too narrow, using batch means from the batches already on disk, and then ran 20<!--nc--> million fresh paths each at 10<!--nc-->, 100<!--nc--> and 500<!--nc--> ms with new seeds. I wrote the pass rule before the run. The script is model-check/sim/d0_check.py.
+- **What I found:** The batch means error bars are about 0.96<!--c:d0.se_ratio--> as wide as the ones I used, so the error bars were fine. In the fresh run no z score went past 1.25<!--c:d0.maxz-->, and the six together give p = 0.72<!--c:d0.p-->. I read the D0 code again line by line too and found nothing. So the misses look like an unlucky draw, and the P1 reading on the rerun stays in between.
+- *Limits and gaps*
+  - *Fell short:* three delays rerun, not thirteen. A bias too small to see at 1<!--nc--> million paths could still sit at the shortest delays.
+  - *More resources:* none needed. Rerunning every delay at 20<!--nc--> million paths costs only compute if I ever need it.
+

@@ -20,6 +20,10 @@ aggregate:
 figures:
 	$(PY) sim/figures.py
 
-all: algebra dp mc aggregate figures
+# the follow up on the D0 arms, about two minutes
+d0check:
+	$(PY) sim/d0_check.py
 
-.PHONY: env algebra dp mc aggregate figures all
+all: algebra dp mc aggregate figures d0check
+
+.PHONY: env algebra dp mc aggregate figures d0check all
