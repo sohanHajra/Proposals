@@ -31,7 +31,7 @@ The first eight Wednesdays starting at least 24 hours after the lock, skipping t
 
 ## Getting the data
 
-The raw files aren't redistributed here. Each test day is one CryptoStruct Binance USDT-M BTCUSDT day at 1 EUR, bought after the day closes, and `data/MANIFEST.md` lists each file with its checksum and purchase date. The whole check costs 8<!--nc--> to 10<!--nc--> EUR. The two Tardis days are Tardis's free first of month files, listed the same way.
+The raw files aren't redistributed here. Each test day is one CryptoStruct Binance USDT-M BTCUSDT day at 1<!--nc--> EUR, bought after the day closes, and `data/MANIFEST.md` lists each file with its checksum and purchase date. The whole check costs 8<!--nc--> to 10<!--nc--> EUR. The two Tardis days are Tardis's free first of month files, listed the same way.
 
 ## How to rerun
 
