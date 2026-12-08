@@ -27,7 +27,7 @@ Four secondary results ride along on the same files. One keeps only the decision
 
 ## Test days
 
-The first eight Wednesdays starting at least 24 hours after the lock, skipping the two year end holiday Wednesdays. With the lock written into `days.py`, those are 2026-12-09, 2026-12-16, 2027-01-06, 2027-01-13, 2027-01-20, 2027-01-27, 2027-02-03 and 2027-02-10, with reserves 2027-02-17 and 2027-02-24. The Tardis vendor days are 2027-02-01 and 2027-03-01.
+The first eight Wednesdays starting at least 24<!--nc--> hours after the lock, skipping the two year end holiday Wednesdays. With the lock written into `days.py`, those are 2026-12-09, 2026-12-16, 2027-01-06, 2027-01-13, 2027-01-20, 2027-01-27, 2027-02-03 and 2027-02-10, with reserves 2027-02-17 and 2027-02-24. The Tardis vendor days are 2027-02-01 and 2027-03-01.
 
 ## Getting the data
 
