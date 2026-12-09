@@ -17,7 +17,7 @@ It has its own folder only so the released 01.b stays exactly as it was. It isn'
 
 ## What is tested
 
-C1 from 01.b, unchanged. On Binance USDT-M BTCUSDT perpetual, a taker acting on extreme imbalance pays more the longer its order takes. It holds forward if the slope interval is above zero on at least 7 of 8 days and below zero on none, the extra cost at 500 ms is at least 0.1 bps on at least 7 of 8 days, and the mean slope is at least half the 01.b mean. If only 7 days survive, all 7 have to pass. With 6 or fewer there is no verdict. The preregistration has the full rule and why it's a little stricter than 01.b.
+C1 from 01.b, unchanged. On Binance USDT-M BTCUSDT perpetual, a taker acting on extreme imbalance pays more the longer its order takes. It holds forward if the slope interval is above zero on at least 7 of 8 days and below zero on none, the extra cost at 500 ms is at least 0.1 bps on at least 7 of 8 days, and the mean slope is at least half the 01.b mean. If only 7 days survive, all 7 have to pass. With 6<!--nc--> or fewer there is no verdict. The preregistration has the full rule and why it's a little stricter than 01.b.
 
 The fill is a lookup of the recorded book at arrival. For an order that arrives at t plus d, the code takes the last top of book row at or before that time and the five level snapshot behind it. Nothing in between is applied and the order never moves the book.
 
