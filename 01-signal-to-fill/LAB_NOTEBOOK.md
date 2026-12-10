@@ -641,3 +641,12 @@ I reread the replay code on its own, without the README, and wrote down five thi
 - **Limits and gaps.**
   - *Description only:* Every day here was opened before, so none of this tests anything.
   - *Not fixed:* Apart from the docstring, these are logged as open, not fixed in the code, so the released numbers stay as they are.
+
+## 2026-12-09 (Wed) · Ley on replay fills against real killed orders
+- Read Ley (2026), a working paper that checks replay fills against the author's own fill and kill orders on Polymarket's five minute crypto markets. Note in [library/ley-2026-phantom-fills.md](../library/ley-2026-phantom-fills.md).
+- Orders a lookup replay credited but the exchange killed were more often winners than real fills, and the replay's profit error changes size with the delay and, in the holdout, sign at 2<!--nc--> s. That backs the no race limit in the README in direction. It doesn't size it for Binance.
+- The part that matters for 01 is the second one. Signal ΔS is a difference across delays, and a missing race need not cancel in it. I've written that down as a hypothesis in the note.
+- **What this changes:** Nothing. No code, result or registered text moved.
+- **Limits and gaps.**
+  - *Unchecked:* The order data aren't public, so I took every number from the paper as printed.
+  - *Missing:* Real fills of my own. Only small live IOC orders on Binance would let me calibrate the race, and that costs money.

@@ -456,3 +456,11 @@ I did this check myself.
 
 **Checked, no issue**
 - No released results file, figure, function that makes a result, or PREREGISTRATION.md line changed. claimcheck agrees and the tests pass.
+
+## 2026-12-09 (Wed) · Ley (2026) note
+**Checked**
+- Every number in the note was read against Tables 1 to 3 and the text on pp. 2 to 4. The paper gives 3.9 to 12.6 cents for delays up to 1 s, but Table 3 has no 250 ms or 1 s row, so the note says the low end can't be placed.
+- The note marks the development sample as exploratory and says the holdout plan was committed after the join, as the paper does.
+- The link to 01 is marked as my own inference. Nothing in 01 changed.
+
+I did this check myself.
