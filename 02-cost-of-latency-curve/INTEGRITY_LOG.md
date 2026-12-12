@@ -132,3 +132,8 @@ What I found when I went back over each piece of work, what I fixed, and what is
 - **Checked, logic:** The open item from the model check results. Batch means from the batches on disk give error bars about 0.96<!--c:d0.se_ratio--> as wide as the per path ones, so they weren't too narrow. A fresh run of 20<!--nc--> million paths at 10<!--nc-->, 100<!--nc--> and 500<!--nc--> ms, rule written first, shows no z score past 1.25<!--c:d0.maxz--> (p = 0.72<!--c:d0.p--> for the six together). Read as chance in the main run, not a bias. The P1 reading on the rerun stays in between and no prediction or reported number changes.
 - **Open, logic:** Only three delays were rerun, so a small bias at the shortest delays isn't ruled out. Found and checked after the main results, so it's a follow up, not part of the registered check.
 
+
+## 2026-12-12 · closing the undefined S in the predictions
+
+- **Checked, logic:** The 2026-12-03 open item on D1's limit in the model check predictions is settled. DEVIATIONS.md takes S as the best bid, as in Moallemi and Sağlam Section 2, and writes the limit as the bid plus δ minus cσ√Δt. It was committed in 4a18321 before any simulation code (55c6006), so the definition came first. PREDICTIONS.md stays as committed.
+- **Open, kept as is:** PREDICTIONS.md line 7 still uses "his" for Almgren, and line 19 shows the shading term as "c,σ" on GitHub. Both are wording only, in a file frozen before any code, so I'm leaving them as committed.
