@@ -1,0 +1,40 @@
+{
+ "source": "cryptostruct",
+ "symbol": "BTCUSDT",
+ "day": "2026-12-09",
+ "top_of_book_rows": 80018770,
+ "gap_rule": {
+  "rows_in_day": 80018770,
+  "gaps_over_1s": 0,
+  "longest_gap_s": 0.0,
+  "head_s": 0.001158,
+  "tail_s": 0.002691,
+  "total_gap_s": 0.0,
+  "rule": "left out if total gap over 3600 s",
+  "left_out": false,
+  "reason": "kept"
+ },
+ "crossed_or_locked_rows": 0,
+ "spread_1tick_share": 0.9158333975890907,
+ "capture_minus_exchange_ms_quantiles": {
+  "0.01": 0.783,
+  "0.5": 1.44,
+  "0.99": 2.4010000000000002
+ },
+ "mid_open_close": [
+  47306.55,
+  50403.850000000006
+ ],
+ "mid_median": 49659.149999999994,
+ "unit": "audit",
+ "role": "test",
+ "seconds": 15.8,
+ "peak_memory_mb": 5578,
+ "frozen_code_checks": {
+  "s2f_ok": true,
+  "s2f_text_differs_code_same": [
+   "s2f/replay.py"
+  ],
+  "copy_ok": true
+ }
+}
