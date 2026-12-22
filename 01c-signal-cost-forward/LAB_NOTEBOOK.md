@@ -32,3 +32,12 @@ Secondary. Full fills only roughly halve the slope (0.068 and 0.069). The bucket
 
 ### Limits and gaps
 Two days of eight, so nothing here is a result yet. The two days ran on a different machine from the build day, with the same code and the same checks. Peak memory of about 7 GB means the remaining days will likely need the bigger machine too.
+
+## 2026-12-21, side check on 2026-12-16 trades against Crypto LOB Stream
+
+This is a side check and not part of any verdict. Crypto LOB Stream (Kalu 2026, Hugging Face, DOI 10.57967/hf/12530) is a free recording of Binance USDT-M BTCUSDT among other markets. Its book comes in 100 ms batches with no top of book stream, so it can't stand in for the CryptoStruct file below 100 ms, and it has no perp file for 2026-12-09. Its trades for 2026-12-16 are a second, independent recording of the same day, so I compared them with mine. Before running anything I wrote down how. I'd join on trade id within the UTC day by exchange time and call it good agreement if every matched share was at least 99.9%.
+
+Every one of the 8,114,335 CryptoStruct trades has a match by id, and every match agrees exactly on exchange time, price, size and side. Crypto LOB Stream has 760 more rows, and their ids are exactly the 760 missing from the CryptoStruct id sequence. All 760 have price 0 and size 0, so they are placeholder messages with no trade in them. They aren't in the raw CryptoStruct file either. Crypto LOB Stream receives each trade 114.9 ms after CryptoStruct's capture time at the median (351.2 ms at p99), which fits a recorder further from the exchange.
+
+### Limits and gaps
+Trades only and one day. The book wasn't compared, since the 100 ms batches can't be matched against a stream that sends every change. The data stays out of the repo under its CC BY-NC-SA licence.
