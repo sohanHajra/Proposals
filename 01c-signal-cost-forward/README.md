@@ -8,11 +8,11 @@ It has its own folder only so the released 01.b stays exactly as it was. It isn'
 
 ## Status
 
-🟡 Preregistered and locked. The lock is 2026-12-07 06:34:58 UTC, the latest of the commit, the [Zenodo record](https://doi.org/10.5281/zenodo.24917388) and the [OSF registration](https://doi.org/10.17605/OSF.IO/9MHTU), which both hold the same `PREREGISTRATION.md` (SHA256 `f9e12115cc0252b2aa0b0e614e93daf90691c68589774ff0f50a4f3930fa660a`). No test day has happened yet and no data has been bought. The code is built and checked on the dev day 2026-09-01, where C1 through the new runner gives 01.b's build result to every digit.
+🟡 Preregistered and locked. The lock is 2026-12-07 06:34:58 UTC, the latest of the commit, the [Zenodo record](https://doi.org/10.5281/zenodo.24917388) and the [OSF registration](https://doi.org/10.17605/OSF.IO/9MHTU), which both hold the same `PREREGISTRATION.md` (SHA256 `f9e12115cc0252b2aa0b0e614e93daf90691c68589774ff0f50a4f3930fa660a`). Two of eight test days are in, 2026-12-09 and 2026-12-16, and C1 holds on both by the per day rule. No verdict until all eight are run. Updated 2026-12-21. The code is built and checked on the dev day 2026-09-01, where C1 through the new runner gives 01.b's build result to every digit.
 
 - [Preregistration](PREREGISTRATION.md)
 - [Build day checks](BUILD_CHECKS.md)
-- Lab notebook, from the first entry
+- [Lab notebook](LAB_NOTEBOOK.md)
 - Integrity log, from the first entry
 
 ## What is tested
