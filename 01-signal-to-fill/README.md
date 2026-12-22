@@ -14,6 +14,8 @@
 | Figures | `make figures` |
 | Follow ups | [01.b Signal Cost Confirm](../01b-signal-cost-confirm/) checked C1 and C2 on twelve held out past days. [01.c Signal Cost Forward](../01c-signal-cost-forward/) checks C1 on days after its rules were written |
 
+*Updated 2026-12-21. I added Osiecki (2026) next to Albers et al. and to the limits, since it measures the cost of a late signal on a venue that follows Binance. No number changed.*
+
 *Updated 2026-12-03. I rewrote the status line and the start of the results after rereading the headlines against the results, so the signal result comes first and the random decision tests read as what they turned out to be. No number changed.*
 
 ## From proposal to experiment
@@ -21,7 +23,7 @@ This part isn't in the proposal, which I've kept as written. Public data has no 
 1. **Counterfactual replay (simulated):** Take a decision moment from real Binance USD-M BTCUSDT data and replay *the same* decision at several injected delays. Market conditions are identical across delays by construction.
 2. **Real order lifecycles (observational):** LOBSTER's Nasdaq message files carry order IDs, so the third stage (acknowledgement to fill or cancel) is observable for real orders, though decision time is not.
 
-Almost all of this is delay I impose on historical data. The only real timing I have is one path from my machine to a broker's paper venue, and nothing for decision to send. That latency costs takers is already known from live trading on Binance and Bybit (Albers et al. 2025, in the [literature review](LITERATURE_REVIEW.md)). What 01 adds, at most, is a paired replay on public data that anyone can rerun, of the shortfall a signal driven taker pays across a delay grid, with the queue uncertainty for passive orders shown as a range over three cancellation rules.
+Almost all of this is delay I impose on historical data. The only real timing I have is one path from my machine to a broker's paper venue, and nothing for decision to send. That latency costs takers is already known from live trading on Binance and Bybit (Albers et al. 2025, in the [literature review](LITERATURE_REVIEW.md)). What a late Binance signal costs a maker resting on Kraken Futures, a venue that follows Binance, is measured by Osiecki (2026, [library note](../library/osiecki-2026-latency-cliff.md)). What 01 adds, at most, is a paired replay on public data that anyone can rerun, of the shortfall a signal driven taker pays across a delay grid, with the queue uncertainty for passive orders shown as a range over three cancellation rules.
 
 The full design and its pass and fail rules are in [PREREGISTRATION.md](PREREGISTRATION.md). Each test day and breadth day runs once with `python -m s2f.run_test_day DATE`. It takes the date and nothing else, refuses any date that isn't registered, and won't run a day whose outputs already exist. Everything that went wrong is in [LAB_NOTEBOOK.md](LAB_NOTEBOOK.md).
 
@@ -56,7 +58,7 @@ sequenceDiagram
 - The simulated order never races other traders for the same liquidity in the same millisecond. For signal decisions that makes the 1 ms baseline too kind, so their delay cost is an upper end.
 - Nine crypto days (one dev, two test, six breadth) and one 2012 equity day. Enough to knock a claim down, not to show it holds generally.
 - The free crypto days are all the first of a month, three of them weekends, so any month start effect is baked in and news days are not covered.
-- One venue and one instrument. Nothing here says how another exchange or another queue would behave.
+- One venue and one instrument. Nothing here says how another exchange or another queue would behave. On Kraken Futures the value of a Binance signal falls off a cliff at about 65 ms, set by one transmission path from Tokyo (Osiecki 2026). So the smooth curve here is for Binance, which that paper finds leads, and shouldn't be read as the shape on other venues.
 - The first start on 2026-10-01 hit the 20<!--nc--> minute job limit on the remote worker I run it on, so I reran the day from scratch in fixed stages split by step. Only the dev day dry run checks that stages and one process agree.
 - Fees are the base tier read on 2026-11-19 and frozen in the code for the test day runs, not read again on the day. An active trader pays less.
 - The decision to acknowledgement time was measured on a broker's paper venue over the internet, not on Binance and not colocated.
