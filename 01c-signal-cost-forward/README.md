@@ -33,6 +33,8 @@ The first eight Wednesdays starting at least 24<!--nc--> hours after the lock, s
 
 The raw files aren't redistributed here. Each test day is one CryptoStruct Binance USDT-M BTCUSDT day at 1<!--nc--> EUR, bought after the day closes, and `data/MANIFEST.md` lists each file with its checksum and purchase date. The whole check costs 8<!--nc--> to 10<!--nc--> EUR. The two Tardis days are Tardis's free first of month files, listed the same way.
 
+A side check outside any verdict compares the 2026-12-16 trades with Crypto LOB Stream (Kalu 2026, Hugging Face, https://doi.org/10.57967/hf/12530, CC BY-NC-SA 4.0, market data from Binance). The file and revision used are in the lab notebook.
+
 ## How to rerun
 
 From this folder, `make env` builds the pinned Python setup from 01 and `make test` runs the tests. `make build_day` and `make identity` redo the dev day check against 01.b. `make next DAY=...` runs one step of one listed day. The 01.b code is copied into `src/s2fc`, and a test lists exactly which of its files differ from the 01.b tag. The runner refuses a day that hasn't finished, a day whose checksum isn't in the manifest, and any day if the 01 code differs from its tag in anything but docstrings and comments.

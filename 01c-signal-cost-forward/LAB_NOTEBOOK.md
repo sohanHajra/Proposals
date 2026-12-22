@@ -41,3 +41,5 @@ Every one of the 8,114,335 CryptoStruct trades has a match by id, and every matc
 
 ### Limits and gaps
 Trades only and one day. The book wasn't compared, since the 100 ms batches can't be matched against a stream that sends every change. The data stays out of the repo under its CC BY-NC-SA licence.
+
+Source. Kalu, Goodness Chibueze (2026). Crypto LOB Stream: daily multi-exchange order-book and trade data. Hugging Face. https://doi.org/10.57967/hf/12530. File v2/trades/binance_futures/BTCUSDT/2026-12-16.parquet at revision 767b5b403bcf5dac898a976ecc59ff4818eb79d6, SHA256 b741a62b65478223a4b6bf38ba74be31c3ef4b84d0204df6e2a3d7b0690008cd. Licence CC BY-NC-SA 4.0. Market data from Binance.
