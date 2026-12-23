@@ -752,12 +752,20 @@ def unit_G():
         for cnt in COUNTINGS:
             tab.lc(GS["sigma"], GS["delta"], GS["mu"], dt, 10.0, cnt)
     per_cell_table = time.perf_counter() - t0
-    secs = [float(f.read_text()) for f in ROWS.glob("seconds_w*.txt")] if ROWS.exists() else []
+    # the table was built in pieces, so its build time is estimated from timed nodes
+    node_s = {}
+    for n in NS:
+        x, y = table.grid(n)
+        t0 = time.perf_counter()
+        for i, j in ((0, 0), (len(x) // 2, len(y) // 2), (-1, -1), (len(x) // 4, -1), (-1, 0)):
+            table._node((x[i], y[j], n))
+        node_s[n] = (time.perf_counter() - t0) / 5
+    build_cpu = sum(v * table.NX * table.NY for v in node_s.values())
     return {"per_cell_direct_s": per_cell_direct, "per_cell_table_s": per_cell_table,
             "sweep_direct_one_day_60_symbols_s": one_day_direct,
             "sweep_direct_60x15x6_s_extrapolated": one_day_direct * 15,
             "sweep_table_60x15x6_both_countings_s": sweep_table,
-            "table_build_s_per_worker": secs, "table_build_wall_s": max(secs) if secs else None,
+            "table_node_s_by_n": {str(k): v for k, v in node_s.items()}, "table_build_cpu_s_estimate": build_cpu,
             "cores": 2, "note": "direct sweep timed on one day of 60 symbols and multiplied by 15"}
 
 
