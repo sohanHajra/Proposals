@@ -60,27 +60,36 @@ def _paths(rng, n_paths, u, dt, delta, mu, sigma, k_a, k_b):
     return acc, acc2
 
 
-def simulate(seed, n_paths, u, dt, delta, mu, sigma, hbar, k_a=0.0, k_b=0.0, batch=100_000):
+def simulate_batch(seed, b, n_paths, u, dt, delta, mu, sigma, k_a=0.0, k_b=0.0):
+    """Sums and sums of squares for one batch; seed is a list of ints, the batch number is added to it."""
+    rng = np.random.default_rng(np.random.SeedSequence(list(seed) + [b]))
+    a1, a2 = _paths(rng, n_paths, np.ascontiguousarray(u, dtype=float), float(dt), float(delta), float(mu),
+                    float(sigma), float(k_a), float(k_b))
+    return a1, a2
+
+
+def summarize(acc, acc2, n_paths, hbar):
     """LC of policy a two ways, the same for b, and b minus a in LC units, each with its standard error."""
-    u = np.ascontiguousarray(u, dtype=float)
-    acc = np.zeros(5)
-    acc2 = np.zeros(5)
-    done = 0
-    b = 0
-    while done < n_paths:
-        k = min(batch, n_paths - done)
-        rng = np.random.default_rng(np.random.SeedSequence([seed, b]))
-        a1, a2 = _paths(rng, k, u, float(dt), float(delta), float(mu), float(sigma), float(k_a), float(k_b))
-        acc += a1
-        acc2 += a2
-        done += k
-        b += 1
-    mean = acc / n_paths
-    se = np.sqrt(np.maximum(acc2 / n_paths - mean**2, 0.0) / n_paths)
+    mean = np.asarray(acc) / n_paths
+    se = np.sqrt(np.maximum(np.asarray(acc2) / n_paths - mean**2, 0.0) / n_paths)
     lc = 1.0 - mean / hbar
-    out = {"paths": n_paths,
+    out = {"paths": int(n_paths),
            "a_plain": (lc[0], se[0] / hbar), "a_cv": (lc[1], se[1] / hbar),
            "b_plain": (lc[2], se[2] / hbar), "b_cv": (lc[3], se[3] / hbar),
            # value of b over a, as a share of hbar; positive means b did better
            "b_minus_a": (mean[4] / hbar, se[4] / hbar)}
     return {k: (float(v[0]), float(v[1])) if isinstance(v, tuple) else v for k, v in out.items()}
+
+
+def simulate(seed, n_paths, u, dt, delta, mu, sigma, hbar, k_a=0.0, k_b=0.0, batch=100_000):
+    seed = [seed] if np.isscalar(seed) else list(seed)
+    acc, acc2 = np.zeros(5), np.zeros(5)
+    done, b = 0, 0
+    while done < n_paths:
+        k = min(batch, n_paths - done)
+        a1, a2 = simulate_batch(seed, b, k, u, dt, delta, mu, sigma, k_a, k_b)
+        acc += a1
+        acc2 += a2
+        done += k
+        b += 1
+    return summarize(acc, acc2, n_paths, hbar)
