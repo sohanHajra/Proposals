@@ -25,6 +25,10 @@ repeat:
 	-$(PY) run_checks.py report
 	cmp results/checks.json .cache/checks_first.json && echo "same results twice"
 
-all: test table checks
+# where the two failing checks fail, and whether a simulation agrees with the solver there
+followup:
+	$(PY) followup.py
 
-.PHONY: env test table checks repeat all
+all: test table checks followup
+
+.PHONY: env test table checks repeat followup all
