@@ -40,6 +40,17 @@ Every number I plan to write about should exist in a results file inside the pro
 
 A number worked out by hand from two other numbers (a difference, a ratio) is the one most likely to be wrong, so it is better to have the code write it to the file too. 01 learned this the hard way, see the last section.
 
+If the run reads data, have it stamp the results file with the commit the code was at and the hash of each file it read, and keep the hashes in `data/MANIFEST.md`, committed before the results. 01.c already writes a manifest row for each bought day before copying the file in, so its stamp would look like this.
+
+```json
+"provenance": {
+  "code_commit": "44da1a2",
+  "inputs": [{"file": "binance_swap-BTCUSDT-2026-12-09.txt.zst", "md5": "f5da0e3719cb5a2fb71b97ed5caa3790"}]
+}
+```
+
+claimcheck then fails if a hash isn't in the manifest, or the row came in with or after the results. Older results with no stamp only warn. Once the code writes stamps, `results/*` in `claimcheck_provenance.txt` makes a missing stamp fail too.
+
 ### 4. One claims.yaml entry per number
 
 The entry says where the number lives, what I wrote, and how far apart the two may be. I set `tol` to half a unit of the last printed digit, so a value printed to four decimals gets `0.00005`.

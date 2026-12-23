@@ -10,6 +10,7 @@ It lives at the top of the repo, outside any one proposal, so each proposal can 
 2. **Untagged numbers:** Numbers in README, LAB_NOTEBOOK and FINAL_REPORT that carry no tag are listed as warnings, and so are those in a README inside any subfolder of the proposal, such as a model check. Dates, clock times, years, ids, DOIs, arXiv ids, links, file names, quotes and code are skipped, and so are numbers right after words like Table, Section or page. It can't tell a result from a setting I chose, so 500 ms of injected delay gets listed just like a measured shortfall. That is why these are warnings and not failures.
 3. **Sources:** Every row of the literature review table states how deeply I read the work (full text, abstract, or listing only). Nothing on the Unverified list is cited anywhere else in the proposal. A citation here means the first author's surname with the year after it on the same line, so `Perold (1988)` counts and a bare `Perold` does not. If I mention an unread work for context, `<!--unread-->` right after the citation says I don't lean on it. INTEGRITY_LOG.md is not searched, since saying what I have and haven't read is its job. A work listed both as read and as unverified fails too.
 4. **Preregistration order:** Using git history, PREREGISTRATION.md was first committed in an earlier commit than any test day results file. A test day results file is one under `results/` whose path holds a date from the Test row of the preregistration's data table, plus anything matched by `claimcheck_tests.txt`. A results file that is not committed yet counts as arriving now, so the preregistration has to be committed already. Once the first test day result is in, every changed or removed line in PREREGISTRATION.md (committed or not) has to sit under a Deviations heading, or the check fails and names the commit and line.
+5. **Provenance:** A results file can carry a stamp with the commit its code was at and the hash of every data file it read. For each stamped file the check looks for every hash in the proposal's `data/MANIFEST.md`, makes sure the manifest row holding it was committed before the results file was, and makes sure the code commit came no later than the results file. Data files are never opened, so a private file that is never published only needs its hash in the manifest. Results files with no stamp are warnings, unless the proposal lists them in `claimcheck_provenance.txt`.
 
 The claim format is written out in [SPEC.md](SPEC.md).
 
@@ -17,9 +18,11 @@ The claim format is written out in [SPEC.md](SPEC.md).
 
 It checks that a number matches a file. It does not check that the code which wrote the file is right, that the test is the right test, or that my reading of a result is fair. Logic, framing and bias still need a careful reread, and what that reread finds goes in each proposal's INTEGRITY_LOG.md. A green run means the prose and the results agree. It does not mean the results are true.
 
+Provenance leans on git history and on hashes and dates I write down myself. Someone who doesn't trust me has no reason to trust those either. It is there to catch my own slips, like a result made from a file I never logged or a manifest row added after the fact, and not to prove anything to a sceptic.
+
 ## Status
 
-The checks above are being built one at a time, and this table says which ones run. All four do now.
+The checks above are being built one at a time, and this table says which ones run. All five do now, though no results file in the repo carries a provenance stamp yet.
 
 | Check | Runs |
 |---|---|
@@ -27,6 +30,7 @@ The checks above are being built one at a time, and this table says which ones r
 | Untagged numbers | yes, as warnings |
 | Sources | yes |
 | Preregistration order | yes |
+| Provenance | yes, on stamped results files, with unstamped ones as warnings |
 
 ## How to run
 
@@ -46,6 +50,8 @@ After that come the source checks, one line per work in the review and one per c
 
 Next is the preregistration check. It names the commit that first added PREREGISTRATION.md, the test dates it read, and one line per test day results file with the commit that brought it in. Then it says whether anything outside Deviations changed after that. It needs the full git history, so a shallow clone will date things wrong. Add `--no-prereg` to skip it.
 
+After that comes provenance, one line per stamped results file with its code commit and how many inputs it found in the manifest, then a count of results files with no stamp. A proposal where nothing is stamped gets one line saying so and isn't counted as checked. Add `--no-provenance` to skip it.
+
 Then comes the list of numbers with no tag, each with its file, line and a bit of the sentence around it. Add `--no-untagged` to leave that list out. To clear a warning, do one of three things.
 
 - Tag the number if it reports a result.
@@ -60,7 +66,7 @@ The checker has its own tests, also run from the repo root.
 python -m unittest discover claimcheck/tests
 ```
 
-Each folder in `claimcheck/tests/fixtures/` is a tiny proposal built to pass or to fail one way (a wrong number in the prose, a results file that changed after a rerun, a missing field, a missing file, a tag with no entry, a broken tag). The `untagged` one mixes four plain untagged results in with every kind of number that should be skipped. The three `sources_` ones hold small literature reviews, one clean, one with missing depths and unread works cited as evidence, and one with no depth column and no Unverified list. The tests check that each one gives the right exit code and names the right problem. `test_starter.py` copies [`starter/`](starter/) into a temporary git repository and checks that it passes clean, then that a changed number in the prose or a rerun that moves a result makes it fail. The preregistration tests build small git repositories in a temporary folder instead, one per case (results committed before the preregistration, both in one commit, a preregistration never committed, a threshold changed after a test day, a new entry under Deviations, an edit still sitting uncommitted, a section renamed to look like a deviation).
+Each folder in `claimcheck/tests/fixtures/` is a tiny proposal built to pass or to fail one way (a wrong number in the prose, a results file that changed after a rerun, a missing field, a missing file, a tag with no entry, a broken tag). The `untagged` one mixes four plain untagged results in with every kind of number that should be skipped. The three `sources_` ones hold small literature reviews, one clean, one with missing depths and unread works cited as evidence, and one with no depth column and no Unverified list. The tests check that each one gives the right exit code and names the right problem. `test_starter.py` copies [`starter/`](starter/) into a temporary git repository and checks that it passes clean, then that a changed number in the prose or a rerun that moves a result makes it fail. The preregistration tests build small git repositories in a temporary folder instead, one per case (results committed before the preregistration, both in one commit, a preregistration never committed, a threshold changed after a test day, a new entry under Deviations, an edit still sitting uncommitted, a section renamed to look like a deviation). `test_provenance.py` does the same for stamps (a clean pass, a hash missing from the manifest, a row committed after the results or in the same commit, results not committed yet, a code commit that doesn't exist or came later, a file with no stamp, and the same file under strict mode).
 
 ## How a new proposal adopts it
 
@@ -69,6 +75,7 @@ The full walk through, with examples from 01 and a starter folder that passes as
 1. Write results to JSON files inside the proposal folder, for example under `results/`.
 2. Keep a LITERATURE_REVIEW.md with a `Read at` column and an Unverified section, even an empty one.
 3. Name the test days in the Test row of the data table in PREREGISTRATION.md, give it a Deviations heading, and commit it before any test day result. If some test results don't carry a test date in their path, list globs for them in `claimcheck_tests.txt`.
-4. Add a `claims.yaml` in the proposal folder with one entry per number you report.
-5. Put the tag right after each number in the markdown, for example `0.0040 bps<!--c:taker.dS500-->`. The tag is an HTML comment, so GitHub does not show it.
-6. Add a `verify` target to the proposal's Makefile that runs the command above from the repo root, and run it before every push.
+4. If the proposal reads data, keep `data/MANIFEST.md` with a hash for each file, committed before the results it feeds, and have the code write a `provenance` stamp into each results file.
+5. Add a `claims.yaml` in the proposal folder with one entry per number you report.
+6. Put the tag right after each number in the markdown, for example `0.0040 bps<!--c:taker.dS500-->`. The tag is an HTML comment, so GitHub does not show it.
+7. Add a `verify` target to the proposal's Makefile that runs the command above from the repo root, and run it before every push.

@@ -127,3 +127,45 @@ Order: The commit that first added PREREGISTRATION.md must be a strict ancestor 
 Edits after the lock: The lock is the first commit that brings in a test day result, or the working tree when the only results are uncommitted. Every line added, changed or removed in PREREGISTRATION.md from the lock on, in commits and in the working tree, must sit under a heading containing the word Deviations, at any depth below it. For a removed line that means where it sat before the change. Renaming a heading to start a Deviations section fails on the old heading line. When the order check already fails, edits are not listed, since the whole file came after the results.
 
 What this can't catch: It reads commit order, so a rewritten history can fool it. A results file is dated by the first commit at its current path, so a rename resets the date. A test day that was looked at but whose results never reached the folder leaves no trace here.
+
+## Provenance
+
+A results file can say what it was made from. The stamp is a top level `provenance` object in the results JSON.
+
+```json
+{
+  "mean_dS_bps": 0.0040,
+  "provenance": {
+    "code_commit": "44da1a2",
+    "inputs": [
+      {"file": "binance_swap-BTCUSDT-2026-12-09.txt.zst", "md5": "f5da0e3719cb5a2fb71b97ed5caa3790"},
+      {"file": "BTCUSDT2026-09-01.csv.gz", "sha256": "a321d10b...", "manifest": "../01b-signal-cost-confirm/data/MANIFEST.md"}
+    ]
+  }
+}
+```
+
+| Field | Meaning |
+|---|---|
+| `code_commit` | The commit the code was at when it wrote the file, short or full. `<sha>+changes` means the code had uncommitted edits, and the report warns. |
+| `inputs` | One entry per data file the run read. An empty list is fine for a run that read no data. |
+| `file` | The data file's name, for the report. |
+| `sha256`, `md5` | Its hash. At least one, and every one given is checked. |
+| `manifest` | Optional. The manifest to look in, relative to the proposal folder. Default `data/MANIFEST.md`. |
+
+Every JSON file under a folder named `results` anywhere in the proposal is read, apart from hidden folders and files git ignores. For each one with a stamp, all three must hold.
+
+1. Every input hash appears somewhere in the manifest. Case doesn't matter, and the hash can sit in a table row or in a note below it, so a private file that is never published only needs its hash written down.
+2. The commit that first added that hash to the manifest is a strict ancestor of the commit that first added the results file. The same commit fails. A results file that isn't committed yet counts as now, so the manifest row only has to be committed.
+3. `code_commit` is in the repository and is the results file's first commit or an ancestor of it. For a results file that isn't committed yet it has to be an ancestor of HEAD.
+
+The data files themselves are never opened. The check only reads the manifest, the results JSON and git history.
+
+Strict mode: A results file with no stamp is a warning. A proposal that wants stamps everywhere keeps `claimcheck_provenance.txt` next to its `claims.yaml`, one glob per line relative to the proposal folder, and any results file matching a line fails when it has no stamp. `results/*` covers the whole results folder. Lines starting with `#` are comments.
+
+```text
+# everything from the forward days on
+results/test/*
+```
+
+What this can't catch: A hash in the manifest says I wrote it down before the results, not that the file I hashed is the file I bought, or that the run really read the file the stamp names. Commit times and fetch dates are mine, so this catches my own slips (a result made from a file I never logged, a manifest row filled in afterwards) and proves nothing to someone who doesn't trust the history. A results file is dated by its first commit at its current path, so a rename resets it.
