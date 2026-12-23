@@ -178,6 +178,67 @@ class TestProvenance(unittest.TestCase):
         self.assertEqual(rep.results, 1)
         self.assertEqual(rep.failures, 1)
 
+    def test_md5_inside_a_longer_hash_fails(self):
+        sha = "0123456789abcdef" * 4
+        self.r.write("data/MANIFEST.md", manifest(("day1.zst", sha)))
+        self.r.commit("manifest")
+        self.results("results/run.json", [{"file": "day2.zst", "md5": sha[16:48]}])
+        self.r.commit("results")
+        rep = self.check()
+        self.assertEqual(rep.failures, 1)
+        self.assertIn("is not in data/MANIFEST.md", self.problems(rep)[0])
+
+    def test_row_dated_by_its_own_line_not_an_older_longer_hash(self):
+        sha = "0123456789abcdef" * 4
+        self.r.write("data/MANIFEST.md", manifest(("day1.zst", sha)))
+        self.r.commit("manifest")
+        self.results("results/run.json", [{"file": "day2.zst", "md5": sha[:32]}])
+        self.r.commit("results")
+        self.r.append("data/MANIFEST.md", f"| day2.zst | {sha[:32]} |\n")
+        self.r.commit("late row")
+        rep = self.check()
+        self.assertEqual(rep.failures, 1)
+        self.assertIn("came after the results", self.problems(rep)[0])
+
+    def test_manifest_must_be_a_manifest(self):
+        self.r.write("NOTES.md", f"hash of day1 {SHA_A}\n")
+        self.r.commit("notes")
+        self.results("results/run.json", [{"file": "day1.zst", "sha256": SHA_A, "manifest": "NOTES.md"}])
+        self.r.commit("results")
+        rep = self.check()
+        self.assertEqual(rep.failures, 1)
+        self.assertIn("not a MANIFEST.md", self.problems(rep)[0])
+
+    def test_rename_keeps_the_first_commit(self):
+        self.r.write("data/MANIFEST.md", manifest(("day1.zst", SHA_A)))
+        self.r.commit("manifest")
+        self.results("results/run.json", [{"file": "day2.zst", "sha256": SHA_B}])
+        self.r.commit("results")
+        self.r.append("data/MANIFEST.md", f"| day2.zst | {SHA_B} |\n")
+        self.r.commit("late row")
+        self.r.git("mv", "01-demo/results/run.json", "01-demo/results/run2.json")
+        self.r.commit("rename")
+        rep = self.check()
+        self.assertEqual(rep.failures, 1)
+        self.assertIn("came after the results", self.problems(rep)[0])
+
+    def test_honest_rename_still_passes(self):
+        self.r.write("data/MANIFEST.md", manifest(("day1.zst", SHA_A)))
+        self.r.commit("manifest")
+        self.results("results/run.json", [{"file": "day1.zst", "sha256": SHA_A}])
+        self.r.commit("results")
+        self.r.git("mv", "01-demo/results/run.json", "01-demo/results/run2.json")
+        self.r.commit("rename")
+        rep = self.check()
+        self.assertEqual(rep.failures, 0, self.problems(rep))
+
+    def test_strict_json_outside_a_results_folder_is_read(self):
+        self.r.write("claimcheck_provenance.txt", "solver/out/*\n")
+        self.r.write("solver/out/run.json", json.dumps({"mean": 1.5}))
+        self.r.commit("out")
+        rep = self.check()
+        self.assertEqual(rep.required, ["solver/out/run.json"])
+
 
 class TestProvenanceReport(unittest.TestCase):
     def setUp(self):

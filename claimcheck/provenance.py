@@ -3,10 +3,10 @@
 A results JSON may carry a top level "provenance" object with the code commit it was made at and
 the hash of every data file it read. For each stamped file:
 
-1. every input hash appears in the manifest (the proposal's data/MANIFEST.md unless the input
-   names another one),
+1. every input hash appears whole in the manifest (the proposal's data/MANIFEST.md unless the
+   input names another MANIFEST.md),
 2. the commit that first added that hash to the manifest is a strict ancestor of the commit that
-   first added the results file (a results file not committed yet counts as now),
+   first added the results file, through renames (a results file not committed yet counts as now),
 3. code_commit is in the history and is the results file's first commit or an ancestor of it.
 
 Data files are never opened. Files with no stamp only warn, unless claimcheck_provenance.txt
@@ -19,7 +19,7 @@ import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from .prereg import _git, candidate_files, first_commit, is_ancestor, repo_top
+from .prereg import Commit, _git, candidate_files, is_ancestor, repo_top
 
 STAMP_KEY = "provenance"
 MANIFEST = "data/MANIFEST.md"
@@ -76,6 +76,17 @@ def resolve_commit(top, ref):
     return p.stdout.strip() if p.returncode == 0 else None
 
 
+def first_added(top, relpath):
+    """The commit that first added relpath, through any renames, or None if it was never committed."""
+    # --follow ignores --reverse, so the oldest add is the last line
+    out = [l for l in _git(top, "log", "--follow", "--diff-filter=A", "--format=%H %cI", "--", relpath).stdout.split("\n")
+           if l.strip()]
+    if not out:
+        return None
+    sha, date = out[-1].split(" ", 1)
+    return Commit(sha, date)
+
+
 class Manifests:
     """Manifest text and the commit that first brought in each hash, cached per run."""
 
@@ -92,13 +103,15 @@ class Manifests:
         text = self.text[path]
         if text is None:
             raise FileNotFoundError(path)
-        i = text.lower().find(digest.lower())
-        if i < 0:
+        # a whole hash only, so an md5 can't match a slice of some longer sha256 in the file
+        m = re.search(rf"(?<![0-9a-fA-F]){re.escape(digest)}(?![0-9a-fA-F])", text, re.IGNORECASE)
+        if m is None:
             return None, None
-        written = text[i:i + len(digest)]
+        written = m.group(0)
         key = (path, written)
         if key not in self.added:
-            shas = _git(self.top, "log", "--reverse", "--format=%H", "-S", written, "--", path).stdout.split()
+            pat = f"(^|[^0-9a-fA-F]){written}([^0-9a-fA-F]|$)"
+            shas = _git(self.top, "log", "--reverse", "--format=%H", "-E", "-G", pat, "--", path).stdout.split()
             self.added[key] = shas[0] if shas else None
         return written, self.added[key]
 
@@ -141,6 +154,9 @@ def check_stamp(top, root, rel, stamp, commit, manifests):
             s.problems.append(f"{name} has no sha256 or md5")
             continue
         mrel = inp.get("manifest", MANIFEST)
+        if Path(mrel).name != Path(MANIFEST).name:
+            s.problems.append(f"{name} names {mrel} as its manifest, which is not a {Path(MANIFEST).name}")
+            continue
         try:
             mpath = (root / mrel).resolve().relative_to(top).as_posix()
         except ValueError:
@@ -182,7 +198,8 @@ def check_provenance(root):
     prefix, files = candidate_files(top, root)
     manifests = Manifests(top)
     for rel in sorted(files):
-        if not is_results_json(rel):
+        strict = any(fnmatch.fnmatch(rel, p) for p in rep.patterns)
+        if not (is_results_json(rel) or (strict and rel.endswith(".json"))):
             continue
         rep.results += 1
         try:
@@ -191,11 +208,11 @@ def check_provenance(root):
             data = None
         stamp = data.get(STAMP_KEY) if isinstance(data, dict) else None
         if stamp is None:
-            if any(fnmatch.fnmatch(rel, p) for p in rep.patterns):
+            if strict:
                 rep.required.append(rel)
             else:
                 rep.unstamped.append(rel)
             continue
-        commit = first_commit(top, prefix + rel) if files[rel] else None
+        commit = first_added(top, prefix + rel) if files[rel] else None
         rep.stamped.append(check_stamp(top, root, rel, stamp, commit, manifests))
     return rep
