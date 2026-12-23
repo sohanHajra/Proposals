@@ -172,7 +172,11 @@ def check_provenance(root):
     rep = ProvenanceReport()
     top = repo_top(root)
     if top is None:
-        rep.problems.append(f"{root} is not inside a git repository, so provenance can't be checked")
+        for f in sorted(root.rglob("*.json")):
+            rel = f.relative_to(root).as_posix()
+            if is_results_json(rel) and STAMP_KEY in f.read_text(encoding="utf-8"):
+                rep.problems.append(f"{root} is not inside a git repository, so provenance can't be checked")
+                break
         return rep
     rep.patterns = load_strict(root)
     prefix, files = candidate_files(top, root)

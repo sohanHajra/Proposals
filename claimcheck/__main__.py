@@ -9,6 +9,7 @@ from .claims import ClaimsFileError, check_data, load_claims
 from .scan import printed_matches, scan_dir
 from .prereg import PREREG_FILE, GitError, check_prereg
 from .predictions import check_predictions
+from .provenance import MANIFEST, STRICT_FILE, check_provenance
 from .sources import REVIEW_FILE, check_sources
 from .untagged import scan_untagged
 
@@ -158,6 +159,38 @@ def report_predictions(root, out=print):
     return True, failures
 
 
+def report_provenance(root, out=print):
+    """Stamped results files against data/MANIFEST.md and git history."""
+    out("")
+    try:
+        rep = check_provenance(root)
+    except GitError as exc:
+        out(f"Provenance: {exc}")
+        return True, 1
+    for p in rep.problems:
+        out(f"Provenance: {p}")
+    if rep.problems:
+        return True, rep.failures
+    if not rep.stamped and not rep.patterns:
+        if rep.unstamped:
+            out(f"Provenance: none of {rep.results} results files carry a stamp, not checked")
+        return False, 0
+    out(f"Provenance of results files (inputs checked against {MANIFEST})")
+    for s in rep.stamped:
+        for w in s.warnings:
+            out(f"  WARN  {s.path}  {w}")
+        for p in s.problems:
+            out(f"  FAIL  {s.path}  {p}")
+        if not s.problems:
+            when = f"first committed in {s.commit.short}" if s.commit else "not committed yet"
+            out(f"  PASS  {s.path}  code {s.code}, {s.inputs} input(s) in the manifest before it, {when}")
+    for rel in rep.required:
+        out(f"  FAIL  {rel}  no stamp, and {STRICT_FILE} says it needs one")
+    if rep.unstamped:
+        out(f"  WARN  {len(rep.unstamped)} results file(s) carry no stamp, first {rep.unstamped[0]}")
+    return True, rep.failures
+
+
 def check_numbers(root, out=print):
     """Claims against results files and tags in markdown. Returns (checked, failures)."""
     claims_file = root / "claims.yaml"
@@ -227,7 +260,7 @@ def check_numbers(root, out=print):
     return True, failures
 
 
-def verify(root, out=print, untagged=True, sources=True, prereg=True):
+def verify(root, out=print, untagged=True, sources=True, prereg=True, provenance=True):
     """Run every check on one proposal folder. Returns an exit code."""
     root = Path(root)
     out(f"claimcheck {__version__}: {root}")
@@ -243,6 +276,10 @@ def verify(root, out=print, untagged=True, sources=True, prereg=True):
         q_checked, q_failures = report_predictions(root, out)
         checked = checked or q_checked
         failures += q_failures
+    if provenance:
+        v_checked, v_failures = report_provenance(root, out)
+        checked = checked or v_checked
+        failures += v_failures
     if untagged:
         report_untagged(root, out)
 
@@ -266,6 +303,7 @@ def main(argv=None):
     parser.add_argument("--no-untagged", action="store_true", help="skip the list of numbers with no tag")
     parser.add_argument("--no-sources", action="store_true", help="skip the reading depth and Unverified checks")
     parser.add_argument("--no-prereg", action="store_true", help="skip the preregistration order check")
+    parser.add_argument("--no-provenance", action="store_true", help="skip the data hash and commit order check on results files")
     parser.add_argument("--version", action="version", version=f"claimcheck {__version__}")
     args = parser.parse_args(argv)
 
@@ -273,7 +311,8 @@ def main(argv=None):
     if not root.is_dir():
         print(f"claimcheck: {root} is not a folder", file=sys.stderr)
         return EXIT_NOTHING_CHECKED
-    return verify(root, untagged=not args.no_untagged, sources=not args.no_sources, prereg=not args.no_prereg)
+    return verify(root, untagged=not args.no_untagged, sources=not args.no_sources, prereg=not args.no_prereg,
+                  provenance=not args.no_provenance)
 
 
 if __name__ == "__main__":

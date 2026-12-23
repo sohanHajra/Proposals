@@ -1,9 +1,12 @@
 """Tests for the provenance check. Run from the repo root with `python -m unittest discover claimcheck/tests`."""
 
+import io
 import json
 import subprocess
 import unittest
+from contextlib import redirect_stdout
 
+from claimcheck.__main__ import EXIT_FAIL, EXIT_NOTHING_CHECKED, EXIT_PASS, main
 from claimcheck.provenance import check_provenance
 from claimcheck.tests.test_prereg import Repo
 
@@ -174,6 +177,53 @@ class TestProvenance(unittest.TestCase):
         rep = self.check()
         self.assertEqual(rep.results, 1)
         self.assertEqual(rep.failures, 1)
+
+
+class TestProvenanceReport(unittest.TestCase):
+    def setUp(self):
+        self.r = Repo()
+        self.r.write(".gitignore", GITIGNORE)
+        self.r.write("data/MANIFEST.md", manifest(("day1.zst", SHA_A)))
+        self.r.commit("manifest")
+        self.code = subprocess.run(["git", "-C", str(self.r.top), "rev-parse", "--short=7", "HEAD"],
+                                   capture_output=True, text=True, check=True).stdout.strip()
+
+    def tearDown(self):
+        self.r.close()
+
+    def stamp(self, digest):
+        return json.dumps({"provenance": {"code_commit": self.code,
+                                          "inputs": [{"file": "day1.zst", "sha256": digest}]}})
+
+    def test_pass_exits_zero(self):
+        self.r.write("results/run.json", self.stamp(SHA_A))
+        self.r.commit("results")
+        code, out = self.r.run()
+        self.assertEqual(code, EXIT_PASS, out)
+        self.assertIn("PASS  results/run.json", out)
+
+    def test_missing_hash_exits_one(self):
+        self.r.write("results/run.json", self.stamp(SHA_B))
+        self.r.commit("results")
+        code, out = self.r.run()
+        self.assertEqual(code, EXIT_FAIL, out)
+        self.assertIn("FAIL  results/run.json", out)
+
+    def test_only_unstamped_results_is_nothing_checked(self):
+        self.r.write("results/run.json", json.dumps({"mean": 1}))
+        self.r.commit("results")
+        code, out = self.r.run()
+        self.assertEqual(code, EXIT_NOTHING_CHECKED, out)
+        self.assertIn("none of 1 results files carry a stamp", out)
+
+    def test_no_provenance_flag_skips(self):
+        self.r.write("results/run.json", self.stamp(SHA_B))
+        self.r.commit("results")
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            code = main([str(self.r.root), "--no-provenance", "--no-sources", "--no-untagged"])
+        self.assertEqual(code, EXIT_NOTHING_CHECKED, buf.getvalue())
+        self.assertNotIn("Provenance", buf.getvalue())
 
 
 if __name__ == "__main__":
