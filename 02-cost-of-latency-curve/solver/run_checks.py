@@ -1,6 +1,6 @@
 """Every check in PREDICTIONS.md, in units that can be run a few at a time.
 
-    python run_checks.py table [--budget S]    build the cache rows, then the table once all are there
+    python run_checks.py table [--budget S] [--worker K --workers M]   cache rows, then the table once all exist
     python run_checks.py units [--budget S] [--only PREFIX]
     python run_checks.py report                results/checks.json and results/perf.json, exit 1 on a failure
 
@@ -752,11 +752,12 @@ def unit_G():
         for cnt in COUNTINGS:
             tab.lc(GS["sigma"], GS["delta"], GS["mu"], dt, 10.0, cnt)
     per_cell_table = time.perf_counter() - t0
-    build = sum(float(f.read_text()) for f in ROWS.rglob("seconds.txt")) if ROWS.exists() else None
+    secs = [float(f.read_text()) for f in ROWS.glob("seconds_w*.txt")] if ROWS.exists() else []
     return {"per_cell_direct_s": per_cell_direct, "per_cell_table_s": per_cell_table,
             "sweep_direct_one_day_60_symbols_s": one_day_direct,
             "sweep_direct_60x15x6_s_extrapolated": one_day_direct * 15,
-            "sweep_table_60x15x6_both_countings_s": sweep_table, "table_build_wall_s": build,
+            "sweep_table_60x15x6_both_countings_s": sweep_table,
+            "table_build_s_per_worker": secs, "table_build_wall_s": max(secs) if secs else None,
             "cores": 2, "note": "direct sweep timed on one day of 60 symbols and multiplied by 15"}
 
 
@@ -807,10 +808,10 @@ def cmd_units(budget, only):
         print(f"{name}: {time.time() - t1:.1f} s" + ("" if "pass" not in out else f", pass {out['pass']}"))
 
 
-def cmd_table(budget):
-    left, sec = table.build_rows(ROWS, NS, budget=budget)
-    (ROWS / "seconds.txt").write_text(str(float((ROWS / "seconds.txt").read_text()) + sec
-                                          if (ROWS / "seconds.txt").exists() else sec))
+def cmd_table(budget, worker, workers):
+    left, sec = table.build_rows(ROWS, NS, budget=budget, worker=worker, workers=workers)
+    f = ROWS / f"seconds_w{worker}.txt"
+    f.write_text(str(float(f.read_text()) + sec if f.exists() else sec))
     print(f"{left} rows left")
     if left == 0:
         table.assemble(ROWS, TABLE, NS, meta_extra={"provenance": {"code_commit": commit(), "inputs": []}})
@@ -856,9 +857,11 @@ def main():
     ap.add_argument("what", choices=["table", "units", "report"])
     ap.add_argument("--budget", type=float, default=float("inf"))
     ap.add_argument("--only", default="")
+    ap.add_argument("--worker", type=int, default=0)
+    ap.add_argument("--workers", type=int, default=1)
     a = ap.parse_args()
     if a.what == "table":
-        cmd_table(a.budget)
+        cmd_table(a.budget, a.worker, a.workers)
     elif a.what == "units":
         cmd_units(a.budget, a.only)
     else:

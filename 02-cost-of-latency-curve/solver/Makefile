@@ -7,8 +7,9 @@ env:
 test:
 	$(PY) -m pytest -q tests
 
-# the cache, about a quarter of an hour on two cores
+# the cache, two workers share the rows
 table:
+	$(PY) run_checks.py table --worker 0 --workers 2 & $(PY) run_checks.py table --worker 1 --workers 2; wait
 	$(PY) run_checks.py table
 
 # every check in PREDICTIONS.md, then results/checks.json and results/perf.json; exits 1 if any check fails

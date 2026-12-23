@@ -8,7 +8,6 @@ import hashlib
 import json
 import math
 import time
-from multiprocessing import Pool
 from pathlib import Path
 
 import numpy as np
@@ -52,27 +51,25 @@ def grid(n, r_range=R_RANGE, muT_min=MUT_MIN, nx=NX, ny=NY):
     return x, y
 
 
-def _row(args):
-    n, x, y = args
-    return np.array([_node((x, b, n)) for b in y])
+def build_rows(cache, ns, budget=float("inf"), worker=0, workers=1, **g):
+    """Fills cache/<n>/<row>.npy, skipping rows already there. Worker k of m takes every m-th missing row.
 
-
-def build_rows(cache, ns, budget=float("inf"), workers=2, **g):
-    """Fills cache/<n>/<row>.npy, skipping rows already there. Stops starting rows after budget seconds."""
+    Stops starting rows after budget seconds and returns how many rows are still missing.
+    """
     cache = Path(cache)
     t0 = time.time()
-    todo = []
+    k = 0
     for n in ns:
         x, y = grid(n, **g)
         (cache / str(n)).mkdir(parents=True, exist_ok=True)
-        todo += [(n, i, x[i], y) for i in range(len(x)) if not (cache / str(n) / f"{i:03d}.npy").exists()]
-    with Pool(workers) as pool:
-        for k in range(0, len(todo), workers):
-            if time.time() - t0 > budget:
-                break
-            part = todo[k:k + workers]
-            for (n, i, _, _), vals in zip(part, pool.map(_row, [(n, x, y) for n, _, x, y in part])):
-                np.save(cache / str(n) / f"{i:03d}.npy", vals)
+        for i in range(len(x)):
+            f = cache / str(n) / f"{i:03d}.npy"
+            if f.exists():
+                continue
+            k += 1
+            if (k - 1) % workers != worker or time.time() - t0 > budget:
+                continue
+            np.save(f, np.array([_node((x[i], b, n)) for b in y]))
     left = sum(1 for n in ns for i in range(len(grid(n, **g)[0]))
                if not (cache / str(n) / f"{i:03d}.npy").exists())
     return left, time.time() - t0
@@ -100,9 +97,9 @@ def assemble(cache, path, ns, meta_extra=None, **g):
     return meta
 
 
-def build(path, ns, workers=2, meta_extra=None, cache=None, **g):
+def build(path, ns, meta_extra=None, cache=None, **g):
     cache = Path(cache) if cache else Path(path).parent / ".rows"
-    build_rows(cache, ns, workers=workers, **g)
+    build_rows(cache, ns, **g)
     return assemble(cache, path, ns, meta_extra, **g)
 
 
