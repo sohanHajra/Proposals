@@ -54,4 +54,4 @@ On two shared cores, so read these as rough. Solving one symbol day directly at 
 
 ## Rerunning
 
-`make env` sets up the pinned packages in requirements.txt. `make test` runs the unit tests, `make table` builds the cache, `make checks` runs every check and writes results/checks.json and results/perf.json (it exits with an error, since two checks fail), and `make followup` redoes the follow up. `make repeat` runs every check a second time from scratch and compares the two results files. Everything is seeded.
+`make env` sets up the pinned packages in requirements.txt. `make test` runs the unit tests, `make table` builds the cache, `make checks` runs every check and writes results/checks.json and results/perf.json (it exits with an error, since two checks fail), and `make followup` redoes the follow up. `make repeat` clears the check cache, runs every check a second time on the same table and compares the two results files. Everything is seeded.
