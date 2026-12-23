@@ -147,3 +147,21 @@
   - *Fell short:* three delays rerun, not thirteen. A bias too small to see at 1<!--nc--> million paths could still sit at the shortest delays.
   - *More resources:* none needed. Rerunning every delay at 20<!--nc--> million paths costs only compute if I ever need it.
 
+
+## 2026-12-23 (Wed) · a solver for the whole model
+
+- **What:** Moved the dynamic programme out of the model check into its own [solver](solver/README.md), so 02 can get the exact LC for any σ, δ, μ, Δt and T under both slot countings, plus a simulator of the trader and a cache for sweeps. I wrote every check it had to pass in [solver/PREDICTIONS.md](solver/PREDICTIONS.md) before any of the code, with rules and tolerances, trying to break it.
+- **What LC depends on:** Dividing equation (10) by δ leaves three numbers, $r = \sigma\sqrt{\Delta t}/\delta$, the buyer chance $\mu\Delta t$ and the slot count $n = T/\Delta t$. So at a fixed T the cache is one table over $r$ and $\mu\Delta t$ per delay. A single table shared across delays would be wrong. B6 holds T fixed and rescales Δt, μ and σ together, which keeps $r$ and $\mu\Delta t$ but halves n, and LC moves by 0.022<!--c:sol.b6.held--> at the Goldman parameters.
+- **What I found:** All but two of the 25<!--nc--> checks pass. The model check numbers come back exactly, the simulation agrees with the solver within 1.63<!--c:sol.d1.maxz--> standard errors at all eight points, no harder search or nudged policy beats it, and the cache stays within 0.14<!--c:sol.f1.worst--> of its error allowance. I ran the whole set a second time from scratch and got the same results file byte for byte.
+- **The two that fail:** B2 said LC net of its σ = 0<!--nc--> part never falls as Δt grows. It does fall at 13<!--c:sol.fu.latpoints--> of the 31<!--nc--> points I tried, always where $r$ is above 1.1<!--c:sol.fu.latmin-->. Plain LC falls only above $r$ of 2.5<!--c:sol.fu.lcmin-->, by at most 0.001<!--c:sol.fu.lcfall-->, and never at Goldman. B5 said LC settles over long horizons. At $r$ = 0.05<!--nc--> and $\mu\Delta t$ = 0.01<!--nc--> it goes 0.115<!--c:sol.b5.n100-->, 0.039<!--c:sol.b5.n1000--> and 0.020<!--c:sol.b5.n10000--> for n of 100<!--nc-->, 1,000<!--nc--> and 10,000<!--nc-->, still drifting. A simulation of the policy agrees with the solver at all five points I checked there, worst at 1.47<!--c:sol.fu.maxz--> standard errors, so I read both as how the model behaves, not as bugs. I don't have a worked explanation for either yet, and I haven't changed any tolerance.
+- **A mistake before the run:** The speed check read the table's build time from the workers' own timers, but the table got built in pieces, so those timers missed most of it. I fixed that in the check code before the counted run. It now times a few nodes per delay and scales up.
+- **Speed:** rough, on two shared cores. One symbol day solved directly at the six delays takes 0.27<!--c:sol.g.cell--> s, a sweep of 60<!--nc--> symbols by 15<!--nc--> days about 277<!--c:sol.g.sweep--> s, and the same sweep from the table 2.6<!--c:sol.g.tab--> ms. Building the table costs about 2,131<!--c:sol.g.build--> CPU seconds.
+- **Still to decide before the preregistration:**
+  - Cells with $\mu\Delta t \ge 1$ are outside the model and the solver refuses them. Busy symbols at 250<!--nc--> and 500<!--nc--> ms could land there, so I need a rule for them.
+  - At large $r$ the search now widens past the model check's range and compares against $\ell = \pm\infty$. It's under Deviations in the predictions file, written before any check ran, and the preregistration has to say whether it keeps it.
+  - How to use the Figure 6 count, the one that reproduced their Figure 7. Section 3 is the primary count in the solver.
+  - Horizons other than T = 10<!--nc--> s, which need a direct solve or new tables.
+- *Limits and gaps*
+  - *Fell short:* the solver is exact for the model and nothing more. The two failing checks are found, not understood.
+  - *More resources:* none needed. Dedicated cores would give cleaner timings.
+  - *Carried forward:* the four decisions above go into the preregistration draft.

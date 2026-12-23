@@ -137,3 +137,12 @@ What I found when I went back over each piece of work, what I fixed, and what is
 
 - **Checked, logic:** The 2026-12-03 open item on D1's limit in the model check predictions is settled. DEVIATIONS.md takes S as the best bid, as in Moallemi and Sağlam Section 2, and writes the limit as the bid plus δ minus cσ√Δt. It was committed in 4a18321 before any simulation code (55c6006), so the definition came first. PREDICTIONS.md stays as committed.
 - **Open, kept as is:** PREDICTIONS.md line 7 still uses "his" for Almgren, and line 19 shows the shading term as "c,σ" on GitHub. Both are wording only, in a file frozen before any code, so I'm leaving them as committed.
+
+## 2026-12-23 · the solver
+
+- **Found and fixed:** The speed check took the table's build time from the workers' timers, which only covered part of a table built in pieces. Fixed in the check code before the counted run. It doesn't touch any pass rule.
+- **Found and fixed:** At $r$ = 50<!--nc--> the best premium climbs past the model check's search range. Written under Deviations in solver/PREDICTIONS.md in 2912d1f, before the first checks results (7169e8f). Slots that stay inside the old range use the same arithmetic, and A1 still reproduces the model check exactly.
+- **Open, logic:** B2 and B5 fail. A simulation agrees with the solver at the five points I checked, so they look like the model, but there's no worked explanation yet and no tolerance was changed.
+- **Open, logic:** Cells with $\mu\Delta t \ge 1$ are refused, and the rule for busy symbols at long delays isn't written yet.
+- **Checked, bias:** solver/PREDICTIONS.md was first committed in c0672c8, ahead of every solver results file, and since then only its Deviations section has changed. Every check that ran is reported, passes and failures both.
+- **Checked, logic:** Every number in the solver README and this entry points at a results file, and every solver results JSON carries its code commit.

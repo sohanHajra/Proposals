@@ -12,6 +12,7 @@ Does the cost of latency on real order books follow Moallemi and Sağlam (2013)?
 - [Lab notebook](LAB_NOTEBOOK.md)
 - [Integrity log](INTEGRITY_LOG.md)
 - [Model check](model-check/README.md), with its [predictions](model-check/PREDICTIONS.md) written before any simulation code
+- [Solver](solver/README.md), the exact model for any parameters, with its [checks](solver/PREDICTIONS.md) written before the code
 
 ## Step 0. Is there anything to test?
 
