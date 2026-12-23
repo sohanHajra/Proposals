@@ -192,3 +192,94 @@ d0.p:
   path: fresh_chi2_p
   value: 0.72
   tol: 0.005
+# solver, results from solver/results
+sol.b6.held:
+  file: solver/results/checks.json
+  path: checks.B6.T_held_fixed_change
+  value: 0.022
+  tol: 0.0005
+sol.a1.n:
+  file: solver/results/checks.json
+  path: checks.A1.values_compared
+  value: 88
+  tol: 0.5
+sol.d1.maxz:
+  file: solver/results/checks.json
+  path: checks.D1.max_abs_z
+  value: 1.63
+  tol: 0.005
+sol.d1.p:
+  file: solver/results/checks.json
+  path: checks.D1.chi2_p_cv
+  value: 0.84
+  tol: 0.005
+sol.f1.worst:
+  file: solver/results/checks.json
+  path: checks.F1.worst_err_over_allowed
+  value: 0.14
+  tol: 0.005
+sol.f4.half:
+  file: solver/results/checks.json
+  path: checks.F4.worst_err_over_allowed_by_step.2
+  value: 8.2
+  tol: 0.05
+sol.b5.n100:
+  file: solver/results/checks.json
+  path: checks.B5.long_horizon_lc_n100_1000_10000.section3.0
+  value: 0.115
+  tol: 0.0005
+sol.b5.n1000:
+  file: solver/results/checks.json
+  path: checks.B5.long_horizon_lc_n100_1000_10000.section3.1
+  value: 0.039
+  tol: 0.0005
+sol.b5.n10000:
+  file: solver/results/checks.json
+  path: checks.B5.long_horizon_lc_n100_1000_10000.section3.2
+  value: 0.020
+  tol: 0.0005
+sol.fu.latpoints:
+  file: solver/results/followup.json
+  path: b2_points_where_latency_part_falls
+  value: 13
+  tol: 0.5
+sol.fu.latmin:
+  file: solver/results/followup.json
+  path: b2_latency_part_min_r
+  value: 1.1
+  tol: 0.05
+sol.fu.lcmin:
+  file: solver/results/followup.json
+  path: b2_lc_min_r
+  value: 2.5
+  tol: 0.05
+sol.fu.lcfall:
+  file: solver/results/followup.json
+  path: b2_lc_largest_fall
+  value: 0.001
+  tol: 0.0005
+sol.g.cell:
+  file: solver/results/perf.json
+  path: per_cell_direct_s
+  value: 0.27
+  tol: 0.005
+  unit: s
+sol.g.sweep:
+  file: solver/results/perf.json
+  path: sweep_direct_60x15x6_s_extrapolated
+  value: 277
+  tol: 0.5
+  unit: s
+sol.g.tab:
+  file: solver/results/perf.json
+  path: sweep_table_60x15x6_both_countings_s
+  value: 2.6
+  tol: 0.05
+  scale: 1000
+  unit: ms
+sol.g.build:
+  file: solver/results/perf.json
+  path: table_build_cpu_s_estimate
+  value: 2131
+  tol: 0.5
+  unit: s
