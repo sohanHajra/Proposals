@@ -36,15 +36,28 @@ def _rhs(u, h1, s, delta, p):
 def _argmax(h1, s, delta, p, m, klo, khi, iters):
     # coarse grid, then golden section around the best point
     lo, hi = delta - klo * s, delta + khi * s
-    best, bu, kb = -1e300, lo, 0
+    width = hi - lo
+    best, bu = -1e300, lo
     step = (hi - lo) / (m - 1)
-    for k in range(m):
-        uu = lo + k * step
-        v = _rhs(uu, h1, s, delta, p)
-        if v > best:
-            best, bu, kb = v, uu, k
-    if kb == 0 or kb == m - 1:
-        raise ValueError("best premium is at the end of the search range")
+    for _ in range(64):
+        kb = -1
+        for k in range(m):
+            uu = lo + k * step
+            v = _rhs(uu, h1, s, delta, p)
+            if v > best:
+                best, bu, kb = v, uu, k
+        if kb != 0 and kb != m - 1:
+            break
+        # the best grid point is on an end, so look again in a window of the same width around it
+        lo = bu - 0.5 * width
+        step = width / (m - 1)
+    else:
+        raise ValueError("no best premium inside 64 search windows")
+    # Section 3 also allows never filling (+inf, worth h1) and a market order (-inf, worth 0)
+    if h1 > best:
+        return math.inf, h1
+    if 0.0 > best:
+        return -math.inf, 0.0
     a, b = bu - step, bu + step
     g = (math.sqrt(5.0) - 1.0) / 2.0
     x1, x2 = b - g * (b - a), a + g * (b - a)
@@ -81,7 +94,9 @@ def policy_value(u, dt, delta, mu, sigma):
     p = mu * dt
     h = 0.0
     for i in range(u.shape[0] - 1, -1, -1):
-        h = _rhs(u[i], h, s, delta, p)
+        if u[i] == math.inf:
+            continue
+        h = 0.0 if u[i] == -math.inf else _rhs(u[i], h, s, delta, p)
     return h
 
 

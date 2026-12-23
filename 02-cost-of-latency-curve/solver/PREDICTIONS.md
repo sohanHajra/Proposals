@@ -75,3 +75,9 @@ The cache holds one table per delay and counting over $\log r$ on $[10^{-3}, 50]
 ## What I'll do if something fails
 
 Report it, with the numbers, in the notebook. A failure in the solver gets fixed and every check rerun, with both runs reported. A failure that comes from the model itself, not the code, stays as a finding.
+
+## Deviations
+
+### 2026-12-23, the search for each premium, before any check ran
+
+While setting the cache grid on its design sample, the solver stopped at $r$ = 50 with n = 1000, as this file said it would. The best premium there climbs past $\delta + 3s$ in the later slots, outside the model check's search range. Stopping would leave every large $r$ cell without an answer, so the solver now looks again in a window of the same width centred on that end point, up to 64 windows, and only stops after that. It also compares the best finite price with the two prices Section 3 allows outright (p. 1076), $\ell = +\infty$, never filling in that slot and worth $h_{i+1}$, and $\ell = -\infty$, a market order worth 0. A slot whose best grid point is inside the first window goes through exactly the same arithmetic as before, so A1 still applies unchanged. None of the checks above change.
