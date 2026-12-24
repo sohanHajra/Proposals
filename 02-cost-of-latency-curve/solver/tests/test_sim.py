@@ -27,3 +27,21 @@ def test_roughly_right():
     for key in ("a_plain", "a_cv"):
         m, se = out[key]
         assert abs(m - sol.lc["section3"]) < 5 * se
+
+
+def test_poisson_seeded_and_close():
+    from msdp import arrivals
+    sol = arrivals.solve(dt=0.5, T=10.0, arrivals="poisson", **GS)
+    run = lambda: simulate(5, 50_000, sol.premia["section3"], 0.5, GS["delta"], GS["mu"], GS["sigma"], sol.hbar,
+                           arrivals="poisson")
+    out = run()
+    assert out == run()
+    m, se = out["a_cv"]
+    assert abs(m - sol.lc["section3"]) < 5 * se
+
+
+def test_unknown_arrivals():
+    import pytest
+    with pytest.raises(ValueError, match="arrivals"):
+        _run_args = core.solve(dt=0.5, T=10.0, **GS)
+        simulate(1, 10, _run_args.premia["section3"], 0.5, GS["delta"], GS["mu"], GS["sigma"], 1.0, arrivals="x")

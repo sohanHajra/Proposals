@@ -29,6 +29,12 @@ repeat:
 followup:
 	$(PY) followup.py
 
+# the buyer chance checks in PREDICTIONS_fill_chance.md, then results/fill_chance.json
+fill_chance:
+	for s in P2 P3 P4 P5 P7 P8; do $(PY) fill_chance.py $$s || exit 1; done
+	for ms in 500 100 10 1 0.1 0.01; do for r in per_slot poisson; do $(PY) fill_chance.py P6_$${ms}_$$r || exit 1; done; done
+	$(PY) fill_chance.py report
+
 all: test table checks followup
 
-.PHONY: env test table checks repeat followup all
+.PHONY: env test table checks repeat followup fill_chance all

@@ -2,6 +2,9 @@
 
 Prices are drawn at slot ends only, which is all the model uses. Two policies share every path and
 every buyer: premium u_i + k * (last bid move), so k = 0 is the peg.
+
+arrivals="per_slot" draws a buyer in each slot with chance mu*dt. arrivals="poisson" draws arrival times
+with exponential gaps at rate mu, and a slot has a buyer when it holds at least one.
 """
 
 import math
@@ -11,7 +14,7 @@ from numba import njit
 
 
 @njit(cache=True)
-def _paths(rng, n_paths, u, dt, delta, mu, sigma, k_a, k_b):
+def _paths(rng, n_paths, u, dt, delta, mu, sigma, k_a, k_b, poisson):
     s = sigma * math.sqrt(dt)
     p = mu * dt
     m = u.shape[0]
@@ -27,12 +30,20 @@ def _paths(rng, n_paths, u, dt, delta, mu, sigma, k_a, k_b):
         cb = 0.0
         da = False
         db = False
+        if poisson:
+            t_next = rng.exponential(1.0 / mu)
         for i in range(m):
             la = S + u[i] + k_a * last
             lb = S + u[i] + k_b * last
             X = s * rng.standard_normal()
             S += X
-            buyer = rng.random() < p
+            if poisson:
+                # a buyer here meets the order priced in slot i, during ((i+1)dt, (i+2)dt]
+                while t_next <= (i + 1) * dt:
+                    t_next += rng.exponential(1.0 / mu)
+                buyer = t_next <= (i + 2) * dt
+            else:
+                buyer = rng.random() < p
             if not da:
                 if S >= la:
                     pa, ca, da = S, 0.0, True
@@ -60,11 +71,17 @@ def _paths(rng, n_paths, u, dt, delta, mu, sigma, k_a, k_b):
     return acc, acc2
 
 
-def simulate_batch(seed, b, n_paths, u, dt, delta, mu, sigma, k_a=0.0, k_b=0.0):
+def _poisson(arrivals):
+    if arrivals not in ("per_slot", "poisson"):
+        raise ValueError(f"arrivals must be per_slot or poisson, got {arrivals!r}")
+    return arrivals == "poisson"
+
+
+def simulate_batch(seed, b, n_paths, u, dt, delta, mu, sigma, k_a=0.0, k_b=0.0, arrivals="per_slot"):
     """Sums and sums of squares for one batch; seed is a list of ints, the batch number is added to it."""
     rng = np.random.default_rng(np.random.SeedSequence(list(seed) + [b]))
     a1, a2 = _paths(rng, n_paths, np.ascontiguousarray(u, dtype=float), float(dt), float(delta), float(mu),
-                    float(sigma), float(k_a), float(k_b))
+                    float(sigma), float(k_a), float(k_b), _poisson(arrivals))
     return a1, a2
 
 
@@ -81,13 +98,13 @@ def summarize(acc, acc2, n_paths, hbar):
     return {k: (float(v[0]), float(v[1])) if isinstance(v, tuple) else v for k, v in out.items()}
 
 
-def simulate(seed, n_paths, u, dt, delta, mu, sigma, hbar, k_a=0.0, k_b=0.0, batch=100_000):
+def simulate(seed, n_paths, u, dt, delta, mu, sigma, hbar, k_a=0.0, k_b=0.0, batch=100_000, arrivals="per_slot"):
     seed = [seed] if np.isscalar(seed) else list(seed)
     acc, acc2 = np.zeros(5), np.zeros(5)
     done, b = 0, 0
     while done < n_paths:
         k = min(batch, n_paths - done)
-        a1, a2 = simulate_batch(seed, b, k, u, dt, delta, mu, sigma, k_a, k_b)
+        a1, a2 = simulate_batch(seed, b, k, u, dt, delta, mu, sigma, k_a, k_b, arrivals)
         acc += a1
         acc2 += a2
         done += k
