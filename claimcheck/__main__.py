@@ -171,7 +171,7 @@ def report_provenance(root, out=print):
         out(f"Provenance: {p}")
     if rep.problems:
         return True, rep.failures
-    if not rep.stamped and not rep.patterns:
+    if not rep.stamped and not rep.patterns and not rep.binaries:
         if rep.unstamped:
             out(f"Provenance: none of {rep.results} results files carry a stamp, not checked")
         return False, 0
@@ -183,7 +183,16 @@ def report_provenance(root, out=print):
             out(f"  FAIL  {s.path}  {p}")
         if not s.problems:
             when = f"first committed in {s.commit.short}" if s.commit else "not committed yet"
+            if s.versions > 1:
+                when += f", {s.versions} versions checked"
             out(f"  PASS  {s.path}  code {s.code}, {s.inputs} input(s) in the manifest before it, {when}")
+    for b in rep.binaries:
+        for p in b.problems:
+            out(f"  FAIL  {b.path}  {p}")
+        if not b.problems:
+            when = f"its first commit {b.commit.short}" if b.commit else "now, not committed yet"
+            extra = f", {b.versions - 1} later version(s) listed in a stamp" if b.versions > 1 else ""
+            out(f"  PASS  {b.path}  holds no stamp, unchanged since {when}{extra}")
     for rel in rep.required:
         out(f"  FAIL  {rel}  no stamp, and {STRICT_FILE} says it needs one")
     if rep.unstamped:

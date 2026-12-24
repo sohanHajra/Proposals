@@ -49,7 +49,7 @@ If the run reads data, have it stamp the results file with the commit the code w
 }
 ```
 
-claimcheck then fails if a hash isn't in the manifest, or the row came in with or after the results. Older results with no stamp only warn. Once the code writes stamps, `results/*` in `claimcheck_provenance.txt` makes a missing stamp fail too.
+claimcheck then fails if a hash isn't on a manifest row that names the same file, if that row is marked rejected or superseded, or if it came in with or after the results. A rerun that changes the numbers needs a new stamp, and every version of the file is checked against its own commit. Older results with no stamp only warn. Once the code writes stamps, `results/*` in `claimcheck_provenance.txt` makes a missing stamp fail too.
 
 ### 4. One claims.yaml entry per number
 
