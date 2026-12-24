@@ -60,15 +60,14 @@ def check_P2():
         n = int(g.choice(ns))
         x = log_uniform(g, 1e-4, 5.0)
         p = arrivals.buyer_chance(x, 1.0, "poisson")
-        q = math.exp(n * math.log1p(-p))
-        e = math.exp(-x * n)
-        worst_a = max(worst_a, abs(q / e - 1))
+        # compared in logs, since exp(-mu T) underflows at the larger points
+        worst_a = max(worst_a, abs(math.expm1(n * math.log1p(-p) + x * n)))
         hbar = -math.expm1(-x * n)
         worst_l2 = max(worst_l2, abs(-math.expm1(n * math.log1p(-p)) / hbar - 1))
         if x < 1:
-            qc = math.exp(n * math.log1p(-x))
-            cur_below &= qc < e
-            worst_cur = max(worst_cur, 1 - qc / e)
+            d = n * math.log1p(-x) + x * n
+            cur_below &= d < 0
+            worst_cur = max(worst_cur, -math.expm1(d))
     rows = []
     for k in range(30):
         n = int(g.choice(ns))
