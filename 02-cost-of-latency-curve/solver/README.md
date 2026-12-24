@@ -20,6 +20,16 @@ tab.lc(sigmas, deltas, mus, dt, T, "section3")  # arrays at one delay; anything 
 
 Bad inputs raise ValueError and name the input. That includes $\mu\Delta t \ge 1$, since the model uses $\mu\Delta t$ as the chance of a buyer in a slot and needs $\Delta t < 1/\mu$ (p. 1076).
 
+The chance of a buyer in a slot can also be set by hand, through `msdp.arrivals`.
+
+```python
+from msdp import arrivals
+sol = arrivals.solve(sigma, delta, mu, dt, T, arrivals="poisson")   # 1 - exp(-mu dt) per slot, any mu dt
+arrivals.lc_from_table(tab, r, mu_dt, n, "section3")                 # the same from the cache, while 1 - exp(-mu dt) fits in it
+```
+
+`"per_slot"` is the default and returns what `core.solve` does. `"per_slot_below_1"` switches to the Poisson chance only from 1<!--nc--> on. The simulator takes `arrivals="poisson"` too, and then draws arrival times instead of one coin per slot.
+
 ## What LC depends on
 
 Divide equation (10) by δ and everything left is $r = \sigma\sqrt{\Delta t}/\delta$, the buyer chance $\mu\Delta t$ and the number of slots $n = T/\Delta t$. The steps are in [PREDICTIONS.md](PREDICTIONS.md#the-dimensionless-groups). The closed form only needs $r$ because it is the $\Delta t \to 0$ limit (Corollary 1, p. 1078). So at a fixed T and a fixed delay the cache can be a table over $r$ and $\mu\Delta t$, one per delay. One table shared across delays would be wrong. Holding T fixed while rescaling Δt, μ and σ together changes LC by 0.022<!--c:sol.b6.held--> at the Goldman parameters and 100<!--nc--> ms, even though $r$ and $\mu\Delta t$ stay put.
@@ -49,9 +59,9 @@ On two shared cores, so read these as rough. Solving one symbol day directly at 
 
 - The solver is exact for the model, nothing more. A Brownian bid, a fixed spread, buyers who ignore prices and one trader.
 - The table covers $r$ from 0.001<!--nc--> to 50<!--nc--> and $\mu T$ from 0.001<!--nc--> to 1,000<!--nc--> or $n/2$, whichever is smaller, at the six delays of the draft. Anything else needs a direct solve.
-- Cells with $\mu\Delta t \ge 1$ are outside the model and get refused. Busy symbols at 250<!--nc--> and 500<!--nc--> ms could land there.
+- Cells with $\mu\Delta t \ge 1$ are outside the model as written and the default refuses them. Busy symbols at 250<!--nc--> and 500<!--nc--> ms could land there. With Poisson arrivals in every slot they get an answer, and a simulation with buyers arriving in continuous time agrees with it ([checks](PREDICTIONS_fill_chance.md), [results](results/fill_chance.json)). That rule raises Goldman's LC at 500<!--nc--> ms by 0.016<!--c:fc.g500.gap-->, about 6.6%<!--c:fc.g500.rel--> of it, and the change shrinks like Δt, so the closed form doesn't move.
 - I don't have a worked explanation for either failing check yet, only the simulation showing the solver is right about its model there.
 
 ## Rerunning
 
-`make env` sets up the pinned packages in requirements.txt. `make test` runs the unit tests, `make table` builds the cache, `make checks` runs every check and writes results/checks.json and results/perf.json (it exits with an error, since two checks fail), and `make followup` redoes the follow up. `make repeat` clears the check cache, runs every check a second time on the same table and compares the two results files. Everything is seeded.
+`make env` sets up the pinned packages in requirements.txt. `make test` runs the unit tests, `make table` builds the cache, `make checks` runs every check and writes results/checks.json and results/perf.json (it exits with an error, since two checks fail), `make followup` redoes the follow up, and `make fill_chance` runs the buyer chance checks once and writes results/fill_chance.json. `make repeat` clears the check cache, runs every check a second time on the same table and compares the two results files. Everything is seeded.

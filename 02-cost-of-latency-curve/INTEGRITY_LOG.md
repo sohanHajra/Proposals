@@ -146,3 +146,12 @@ What I found when I went back over each piece of work, what I fixed, and what is
 - **Open, logic:** Cells with $\mu\Delta t \ge 1$ are refused, and the rule for busy symbols at long delays isn't written yet.
 - **Checked, bias:** solver/PREDICTIONS.md was first committed in c0672c8, ahead of every solver results file, and since then only its Deviations section has changed. Every check that ran is reported, passes and failures both.
 - **Checked, logic:** Every number in the solver README and this entry points at a results file, and every solver results JSON carries its code commit.
+
+## 2026-12-23 · the buyer chance per slot
+
+- **Checked, source fidelity:** What the paper says about arrivals is quoted from the published article, Section 2 (p. 1074), Section 3 (p. 1076), endnote 12 (p. 1085) and Section 4.3 with Lemma 2 (p. 1079). The notebook says the paper treats $\mu\Delta t$ as a stand in for Poisson arrivals, which is how endnote 12 and Section 4.3 put it, and doesn't claim the authors would choose A.
+- **Checked, bias:** solver/PREDICTIONS_fill_chance.md was committed in f51abb9, before the code (102a08d) and before any result. Every check ran once at c0bfa99 and every check is reported, P2's fail included. Its tolerance wasn't changed. The follow up rule went under Deviations in 3865b96 before the follow up ran.
+- **Found and fixed:** The first P2 run crashed on an underflow before writing anything. The fix moved one comparison into logs. Two steps run at the crashed commit were deleted unread and everything was rerun at the fixed one.
+- **Found and fixed:** The Deviations entry was first dated 2026-12-24 when it was written on 2026-12-23. Corrected to the day it was written.
+- **Checked, logic:** A lives in its own module and core.py is unchanged, since the cache refuses to load when that file's hash changes. P7 confirmed core.py, dp.json, every older results file and every predictions file hash the same as before, and the default simulator reproduces the stored D1 numbers.
+- **Open, logic:** The recommendation for A is mine and isn't in the preregistration draft yet. The Poisson simulation shares the model's own rule that a buyer meets the order at the bid from the start of the slot, so it checks the arrival count and nothing about timing inside a slot.

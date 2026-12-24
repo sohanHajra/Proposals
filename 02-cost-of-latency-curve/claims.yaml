@@ -288,3 +288,142 @@ sol.fu.maxz:
   path: max_abs_z
   value: 1.47
   tol: 0.005
+# buyer chance per slot, solver/results/fill_chance.json
+fc.p3a.maxz:
+  file: solver/results/fill_chance.json
+  path: checks.P3a.max_abs_z
+  value: 1.63
+  tol: 0.005
+fc.p3a.p:
+  file: solver/results/fill_chance.json
+  path: checks.P3a.chi2_p_cv
+  value: 0.66
+  tol: 0.005
+fc.p3b.maxz:
+  file: solver/results/fill_chance.json
+  path: checks.P3b.max_abs_z
+  value: 1.58
+  tol: 0.005
+fc.p3c.gs:
+  file: solver/results/fill_chance.json
+  path: checks.P3c.z_goldman_500
+  value: 41
+  tol: 0.5
+fc.p3c.hi:
+  file: solver/results/fill_chance.json
+  path: checks.P3c.z_r02_mudt08_n20
+  value: 166
+  tol: 0.5
+fc.g500.lc:
+  file: solver/results/fill_chance.json
+  path: checks.P4a.at_500.lc_section3
+  value: 0.241
+  tol: 0.0005
+fc.g500.lca:
+  file: solver/results/fill_chance.json
+  path: checks.P4a.at_500.lc_poisson_section3
+  value: 0.257
+  tol: 0.0005
+fc.g500.gap:
+  file: solver/results/fill_chance.json
+  path: checks.P4a.at_500.gap_section3
+  value: 0.016
+  tol: 0.0005
+fc.g500.rel:
+  file: solver/results/fill_chance.json
+  path: checks.P4a.at_500.rel_section3
+  value: 6.6
+  tol: 0.05
+  scale: 100
+fc.g500.gapf6:
+  file: solver/results/fill_chance.json
+  path: checks.P4a.at_500.gap_figure6
+  value: 0.015
+  tol: 0.0005
+fc.g250.lc:
+  file: solver/results/fill_chance.json
+  path: checks.P4a.at_250.lc_section3
+  value: 0.184
+  tol: 0.0005
+fc.g250.lca:
+  file: solver/results/fill_chance.json
+  path: checks.P4a.at_250.lc_poisson_section3
+  value: 0.192
+  tol: 0.0005
+fc.g250.gap:
+  file: solver/results/fill_chance.json
+  path: checks.P4a.at_250.gap_section3
+  value: 0.0078
+  tol: 0.00005
+fc.g250.rel:
+  file: solver/results/fill_chance.json
+  path: checks.P4a.at_250.rel_section3
+  value: 4.3
+  tol: 0.05
+  scale: 100
+fc.g1.gap:
+  file: solver/results/fill_chance.json
+  path: checks.P4a.rows.4.gap_section3
+  value: 0.00003
+  tol: 0.000005
+fc.grid.half:
+  file: solver/results/fill_chance.json
+  path: checks.P4b.largest_gap_mu_dt_up_to_half.20_section3
+  value: 0.047
+  tol: 0.0005
+fc.grid.max:
+  file: solver/results/fill_chance.json
+  path: checks.P4b.largest_gap.20_figure6.gap
+  value: 0.076
+  tol: 0.0005
+fc.p5.min:
+  file: solver/results/fill_chance.json
+  path: checks.P5.smallest_jump
+  value: 0.0003
+  tol: 0.00005
+fc.p5.max:
+  file: solver/results/fill_chance.json
+  path: checks.P5.largest_jump
+  value: 0.077
+  tol: 0.0005
+fc.p6.slope:
+  file: solver/results/fill_chance.json
+  path: checks.P6.section3.slope_small_dt
+  value: 1.00
+  tol: 0.005
+fc.p8.worst:
+  file: solver/results/fill_chance.json
+  path: checks.P8.worst_err_over_allowed
+  value: 0.25
+  tol: 0.005
+fc.p8.mudt:
+  file: solver/results/fill_chance.json
+  path: checks.P8.largest_mu_dt
+  value: 0.67
+  tol: 0.005
+fc.p2.miss:
+  file: solver/results/fill_chance.json
+  path: checks.P2.poisson_no_buyer_max_rel
+  value: 15
+  tol: 0.5
+  scale: 1000000000000
+fc.p2.dp:
+  file: solver/results/fill_chance.json
+  path: checks.P2.dp_worst_err
+  value: 0.0000006
+  tol: 0.00000005
+fc.fu.missed:
+  file: solver/results/fill_chance_followup.json
+  path: missed
+  value: 17
+  tol: 0.5
+fc.fu.minmudt:
+  file: solver/results/fill_chance_followup.json
+  path: smallest_mu_dt_missed
+  value: 0.75
+  tol: 0.005
+fc.fu.bound:
+  file: solver/results/fill_chance_followup.json
+  path: worst_err_over_bound
+  value: 0.14
+  tol: 0.005

@@ -45,6 +45,6 @@ Recommend one of A, B or C for the preregistration draft, with the numbers. The 
 
 ## Deviations
 
-### 2026-12-24, P2 after the run
+### 2026-12-23, P2 after the run
 
 P2 failed on its first part. Under A the chance of no buyer, $(1-p)^n$ against $e^{-\mu T}$, missed by up to $1.5\cdot10^{-11}$ relative, above the $10^{-12}$ I allowed. Everything else in P2 passed. My guess is rounding. When $\mu\Delta t$ is large, $1 - p = e^{-\mu\Delta t}$ is small and a double holds it with a relative error near $2^{-53}e^{\mu\Delta t}$, and n slots add that up. The tolerance didn't allow for it. P2 stays a fail as written. To tell rounding from a wrong identity I run one follow up on the same 1,000 points, with its rule set here first. At every point that missed $10^{-12}$, the identity has to hold within $10^{-40}$ in 50 digit arithmetic, and the double error has to sit below $4n\,2^{-53}(e^{\mu\Delta t} + \mu\Delta t)$. If both hold, the miss is rounding in the check. If either fails, it's a real problem and I say so.
