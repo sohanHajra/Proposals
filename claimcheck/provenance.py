@@ -320,7 +320,8 @@ def check_binary(top, prefix, rel, vers, readable):
         if v.commit:
             changed = _git(top, "diff-tree", "--no-commit-id", "-r", "--name-only", v.commit.sha, "--",
                            folder).stdout.split()
-            sibs = [(c, _git(top, "show", f"{v.commit.sha}:{c}", check=False).stdout.encode()) for c in changed]
+            sibs = [(c, _git(top, "show", f"{v.commit.sha}:{c}", check=False).stdout.encode())
+                    for c in changed if c.endswith(".json")]
         else:
             changed = _git(top, "diff", "--name-only", "HEAD", "--", folder).stdout.split()
             changed += _git(top, "ls-files", "--others", "--exclude-standard", "--", folder).stdout.split()

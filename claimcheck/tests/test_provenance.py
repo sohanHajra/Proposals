@@ -388,6 +388,17 @@ class TestEveryVersion(unittest.TestCase):
         self.assertEqual(rep.binaries[0].path, "results/table/t.npz")
         self.assertIn("lists its sha256", self.problems(rep)[0])
 
+    def test_strict_binary_with_real_bytes_changed_alone_fails_cleanly(self):
+        self.r.write("claimcheck_provenance.txt", "results/*\n")
+        self.binary(bytes(range(256)))
+        self.write("results/table/t.json", 1.5)
+        self.r.commit("table")
+        self.binary(b"\xf5\xff" + bytes(range(255, -1, -1)))
+        self.r.commit("new bytes")
+        rep = self.check()
+        self.assertEqual(rep.failures, 1, self.problems(rep))
+        self.assertIn("lists its sha256", self.problems(rep)[0])
+
     def test_strict_binary_changed_uncommitted_fails(self):
         self.r.write("claimcheck_provenance.txt", "results/*\n")
         self.binary()
