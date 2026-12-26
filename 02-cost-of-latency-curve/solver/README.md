@@ -30,6 +30,16 @@ arrivals.lc_from_table(tab, r, mu_dt, n, "section3")                 # the same 
 
 `"per_slot"` is the default and returns what `core.solve` does. `"per_slot_below_1"` switches to the Poisson chance only from 1<!--nc--> on. The simulator takes `arrivals="poisson"` too, and then draws arrival times instead of one coin per slot.
 
+The replay asks for model LC through `msdp.model`, a whole array of symbol days at one delay.
+
+```python
+from msdp import model
+lc, how = model.model_lc(sigmas, deltas, mus, dt, T, tab=tab)                 # rule A, Section 3 counting
+lc, how = model.model_lc(sigmas, deltas, mus, dt, T, rule="mu_dt", tab=tab)   # the Section 3 chance, NaN where mu dt >= 1
+```
+
+Rule A is the chance $1 - e^{-\mu\Delta t}$ in every slot, the primary rule in 02. The table only reaches a chance of 1/2<!--nc--> per slot, so it serves rule A up to $\mu\Delta t$ of about $\ln 2$, and cells above that, or off the grid, are solved directly. `how` says which way each cell went, and `"outside"` marks the cells the $\mu\Delta t$ rule can't take, so they can be counted.
+
 ## What LC depends on
 
 Divide equation (10) by δ and everything left is $r = \sigma\sqrt{\Delta t}/\delta$, the buyer chance $\mu\Delta t$ and the number of slots $n = T/\Delta t$. The steps are in [PREDICTIONS.md](PREDICTIONS.md#the-dimensionless-groups). The closed form only needs $r$ because it is the $\Delta t \to 0$ limit (Corollary 1, p. 1078). So at a fixed T and a fixed delay the cache can be a table over $r$ and $\mu\Delta t$, one per delay. One table shared across delays would be wrong. Holding T fixed while rescaling Δt, μ and σ together changes LC by 0.022<!--c:sol.b6.held--> at the Goldman parameters and 100<!--nc--> ms, even though $r$ and $\mu\Delta t$ stay put.
@@ -59,7 +69,7 @@ On two shared cores, so read these as rough. Solving one symbol day directly at 
 
 - The solver is exact for the model, nothing more. A Brownian bid, a fixed spread, buyers who ignore prices and one trader.
 - The table covers $r$ from 0.001<!--nc--> to 50<!--nc--> and $\mu T$ from 0.001<!--nc--> to 1,000<!--nc--> or $n/2$, whichever is smaller, at the six delays of the draft. Anything else needs a direct solve.
-- Cells with $\mu\Delta t \ge 1$ are outside the model as written and the default refuses them. Busy symbols at 250<!--nc--> and 500<!--nc--> ms could land there. With Poisson arrivals in every slot they get an answer, and a simulation with buyers arriving in continuous time agrees with it ([checks](PREDICTIONS_fill_chance.md), [results](results/fill_chance.json)). That rule raises Goldman's LC at 500<!--nc--> ms by 0.016<!--c:fc.g500.gap-->, about 6.6%<!--c:fc.g500.rel--> of it, and the change shrinks like Δt, so the closed form doesn't move.
+- Cells with $\mu\Delta t \ge 1$ are outside the model as written and `core.solve` refuses them. Busy symbols at 250<!--nc--> and 500<!--nc--> ms could land there. With Poisson arrivals in every slot they get an answer, and a simulation with buyers arriving in continuous time agrees with it ([checks](PREDICTIONS_fill_chance.md), [results](results/fill_chance.json)). That rule raises Goldman's LC at 500<!--nc--> ms by 0.016<!--c:fc.g500.gap-->, about 6.6%<!--c:fc.g500.rel--> of it, and the change shrinks like Δt, so the closed form doesn't move.
 - I don't have a worked explanation for either failing check yet, only the simulation showing the solver is right about its model there.
 
 ## Rerunning
