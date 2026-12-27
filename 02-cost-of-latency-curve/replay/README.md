@@ -1,9 +1,11 @@
 # Replay
 
-The pieces of the 02 replay as they get built. So far there's the book and a probe that times it.
+The pieces of the 02 replay as they get built. So far there's the book, the loaders, the build day measures and a probe that times a day.
 
 - `book.py` rebuilds one symbol day's book from level updates, with prices as tick indices in a dense array per side. Trades are merged in by timestamp.
-- `tardis.py` reads Tardis incremental_book_L2 and trades files in chunks, so a day is never held in memory whole.
+- `tardis.py` reads Tardis incremental_book_L2 and trades files in chunks, so a day is never held in memory whole. `register` hashes a day's files for a list of symbols and adds their rows to [the manifest](../data/MANIFEST.md); `stream_day` then hands them over one symbol at a time, and refuses any file whose size and hash aren't in the manifest as committed.
+- `measures.py` has σ, μ and the mid changes per window. μ counts taker orders. The trades files hold single fills, so fills with the same exchange timestamp and side are merged into one order.
+- `symbol_draw.py` is the crypto symbol draw from the Step 0 tables.
 - `cs_stream.py` reads CryptoStruct BTCUSDT files into the same chunks. It's only there to size a heavy day.
 - `probe_l2.py` times one symbol day and records its peak memory, then writes [results/probe](../results/probe) with an estimate for the whole run.
 
