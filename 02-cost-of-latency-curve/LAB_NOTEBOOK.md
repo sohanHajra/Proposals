@@ -212,3 +212,78 @@ No downloads today. Tardis still has me over its free limit, so everything here 
   - *Fell short:* the symbol draw didn't run, and needs three choices settled first. The taker order rule can merge two orders in one millisecond, and the 0.1%<!--c:b2.btc.oct.nonmono--> check above only catches merges that show in prices. μ and the mid change counts still cover three symbol days, not the drawn 60<!--nc-->. The NYSE snapshot question is answered only from docs.
   - *More resources:* the Tardis files for the drawn symbols, which wait on the free limit or a paid plan.
   - *Carried forward:* time the Tardis BTCUSDT file once the limit clears and measure how much the free limit allows. Settle the draw questions and run the draw. Check NYSE's start of day on the first build day file.
+
+## 2026-12-27 (Sun, evening) · a price that moves in ticks, and where each limit stands
+
+- **Why:** On the three symbol days I have, the mid changes less than once per delay window on average in all but one of the 18<!--nc--> cells, and when it moves it jumps. Moallemi and Sağlam's bid is Brownian over the delay, so at short delays their LC may be the wrong yardstick for these books. Flagging that isn't enough, so I built a second model to put beside it.
+- **The model:** The same programme with a bid that only jumps, at the day's rate λ of mid changes, with symmetric jumps and a Poisson count of them in each slot. Everything else is rule A as before. Without latency a jump of δ or more upward fills a pegged order at the bid before the trader can move it, so LC is measured against the lower value Moallemi and Sağlam give for that case in Appendix D of the working paper, (D.5). The spec and the checks went in first ([solver/PREDICTIONS_tick.md](solver/PREDICTIONS_tick.md), 4818ebb), then the code ([msdp/tick.py](solver/msdp/tick.py), 3e60166). From their paper come the programme, (D.5) and their remark that the programme works for any Markov martingale. From Kirilenko, Sowers and Meng come a price that moves only in ticks, equal chances up and down, and a variance of tick squared over the mean gap between changes. Taking out the Brownian part, the Poisson count per slot, the jump sizes and how ties fill are my choices, and the spec says so line by line.
+- **λ and the jumps:** λ counts mid changes over the whole day from the same mid series as σ. It is 3.48<!--c:tk.btc.oct.lam--> a second for BTCUSDT on 2026-10-01, 0.86<!--c:tk.btc.nov.lam--> on 2026-11-01 and 0.50<!--c:tk.me.lam--> for MEUSDT. One tick jumps don't describe BTCUSDT. Its median change is 2.5<!--c:tk.btc.oct.median--> ticks and the root mean square 13.0<!--c:tk.btc.oct.rms-->, and 0.92<!--c:tk.btc.oct.same--> of changes share the sign of the one before, so the day's squared changes add up to 5.90<!--c:tk.btc.oct.ssq--> a second against σ² of 29.6<!--c:tk.btc.oct.sig2-->. MEUSDT is closer to the textbook, with 0.63<!--c:tk.me.half--> of its changes half a tick and a root mean square of 1.22<!--c:tk.me.rms--> ticks. So the code carries three readings of a jump, one tick, a step that gives the bid σ's variance, and the day's own changes, and I computed all three.
+- **Checks:** Six of the nine written checks pass ([results](solver/results/tick_checks.json)). With many small jumps the tick LC comes within a thousandth of the Brownian LC at Goldman 500<!--nc--> ms, a simulation of the trader agrees with the programme within 1.67<!--c:tk.k7.z--> standard errors at all three points, and no finer search beats it. The three that fail all assume LC stays between 0<!--nc--> and 1<!--nc-->. Wherever a jump can reach δ, LC against (D.5) goes negative at longer delays. I saw this while trying the code by hand, before the counted run, and wrote it under Deviations first (d940617). The slot model only checks an order against the net move of the bid when it lands, so an up jump undone inside the slot never crosses it, while (D.5) counts every such jump. The two agree as Δt goes to zero, which is how (D.5) is derived, but not when λΔt is near 1<!--nc-->. Measured against the value without latency inside the slot model, LC stays in [0<!--nc-->, 1<!--nc-->] everywhere, and where no jump reaches δ every check passes.
+- **Build days:** Section 3 count, T = 10<!--nc--> s, LC by model ([results](results/tick/)).
+
+| Symbol day | Delay | Brownian | One tick | Day's own jumps |
+|---|---|---|---|---|
+| BTCUSDT 2026-10-01 | 1<!--nc--> ms | 0.98<!--c:tk.btc.oct.1.b--> | 0.0021<!--c:tk.btc.oct.1.t1--> | 0.0012<!--c:tk.btc.oct.1.tm--> |
+| BTCUSDT 2026-10-01 | 100<!--nc--> ms | 0.98<!--c:tk.btc.oct.100.b--> | 0.095<!--c:tk.btc.oct.100.t1--> | 0.13<!--c:tk.btc.oct.100.tm--> |
+| BTCUSDT 2026-10-01 | 500<!--nc--> ms | 0.98<!--c:tk.btc.oct.500.b--> | 0.30<!--c:tk.btc.oct.500.t1--> | 0.58<!--c:tk.btc.oct.500.tm--> |
+| BTCUSDT 2026-11-01 | 1<!--nc--> ms | 0.92<!--c:tk.btc.nov.1.b--> | 0.00048<!--c:tk.btc.nov.1.t1--> | 0.00028<!--c:tk.btc.nov.1.tm--> |
+| BTCUSDT 2026-11-01 | 100<!--nc--> ms | 0.97<!--c:tk.btc.nov.100.b--> | 0.038<!--c:tk.btc.nov.100.t1--> | 0.028<!--c:tk.btc.nov.100.tm--> |
+| BTCUSDT 2026-11-01 | 500<!--nc--> ms | 0.97<!--c:tk.btc.nov.500.b--> | 0.13<!--c:tk.btc.nov.500.t1--> | 0.15<!--c:tk.btc.nov.500.tm--> |
+| MEUSDT 2026-10-01 | 1<!--nc--> ms | 0.038<!--c:tk.me.1.b--> | 0.00029<!--c:tk.me.1.t1--> | 0.00028<!--c:tk.me.1.tm--> |
+| MEUSDT 2026-10-01 | 100<!--nc--> ms | 0.25<!--c:tk.me.100.b--> | 0.029<!--c:tk.me.100.t1--> | 0.027<!--c:tk.me.100.tm--> |
+| MEUSDT 2026-10-01 | 500<!--nc--> ms | 0.48<!--c:tk.me.500.b--> | 0.14<!--c:tk.me.500.t1--> | 0.13<!--c:tk.me.500.tm--> |
+
+- **What I see:** Where the bid jumps, latency costs far less at short delays than the Brownian model says, and the cost grows roughly in proportion to the delay instead of like a square root. MEUSDT is the clean case, since its r stays below 0.40<!--nc--> and no jump reaches its spread. At 1<!--nc--> ms the one tick LC is under a hundredth of the Brownian one, and at 500<!--nc--> ms under a third. On BTCUSDT r is far past the closed form's range and the Brownian LC sits near its ceiling at every delay, while the tick readings start near zero and climb. The step with σ's variance comes out negative on BTCUSDT, down to −0.15<!--c:tk.btc.oct.sv50--> at 50<!--nc--> ms on 2026-10-01, which is the slot model problem above. One more thing matters for the replay. Its trader prices with the Brownian premia, and under a one tick bid those premia give MEUSDT an LC of 0.033<!--c:tk.me.bp1--> at 1<!--nc--> ms, close to the Brownian number and far from the tick model's own. So what the replay measures in flagged cells may say as much about the premia as about the price. Three symbol days, two of them BTCUSDT, can't say how far any of this carries to the drawn 60<!--nc-->.
+- **Left open for the preregistration:** Which jump size the tick model takes, and which value without latency it is measured against where jumps can reach the spread. The comparison with the replay is fixed in the spec and goes into the draft as a secondary outside the Holm correction. Neither open choice touches H1 to H3.
+- **A small find:** On MEUSDT 53<!--c:tk.me.noise--> mid changes are float noise in the rebuilt prices, a difference far below half a tick. The new runner leaves them out. The mid change count from 2026-12-26 still counts them, which moves its MEUSDT means by about a tenth of a percent. It gets fixed when the replay runner is written, by 2027-01-02.
+- **Limits status:** Where each limit in the entries above stands now. Fixed ones give the commit, planned ones a date from the 02 plan, and the rest say why they can't be fixed. The entries themselves stay as written.
+
+| Entry | Limit | Status |
+|---|---|---|
+| 2026-11-28 | Whether latency cost can be measured on thin books | Plan: noise floor on the build days in Phase 3<!--nc-->, before the lock, by 2027-01-19 |
+| 2026-11-28 | No venue but Binance | Plan: Nasdaq and NYSE arms, first equity build day bought 2027-01-02 to 01-05. A second crypto venue sits outside 02 and would come after its release, about April 2027 |
+| 2026-11-28 | Tick sizes not checked against contract specs | Plan: Binance contract data is read for the symbol draw on 2026-12-28, and the ticks get checked against it then |
+| 2026-11-28 | Step 0 rules committed after the runs | Can't be fixed. It's the order things happened in |
+| 2026-11-28 | Nasdaq data costs money | Plan: priced on 2026-12-24 inside the 02 budget, first buy 2027-01-02 to 01-05 |
+| 2026-11-28, evening | Garvey (2012); Google Scholar's citing list | Fixed: dc7c6e1, 179e8f7 |
+| 2026-11-28, 2026-12-01 evening, 2026-12-03 | Citing works screened on title and abstract | Plan: one more pass over the screened titles and the Unverified list in the buffer before the lock, 2027-01-10 to 01-13 |
+| 2026-11-29 | Proposal written after the first look at data | Can't be fixed. It's history |
+| 2026-11-30 | Printed Garvey article | Can't be fixed. The journal is gone and the printed copy isn't reachable; the author's manuscript is what I have |
+| 2026-11-30 | Journal Lehalle and Mounjid; QJE Aquilina, Budish and O'Neill | Fixed: a58eb1a, ca7d254 |
+| 2026-12-01 | Journal of Risk version of the Manahov study | Plan: interlibrary loan asked for on 2026-12-01. If it hasn't come by 2027-01-13, the review keeps saying abstract only |
+| 2026-12-01 | Two references in the Le et al. companion unopened | Plan: buffer, 2027-01-10 to 01-13 |
+| 2026-12-02 | Foucault, Kozhan and Tham Internet Appendix | Fixed: e876b8d |
+| 2026-12-02 | Zhao's mempool data; Rojček and Ziegler's unshown sensitivity runs | Can't be fixed. Neither has been released |
+| 2026-12-02 | Reference slips noted from memory | Plan: checked against the sources in the buffer, 2027-01-10 to 01-13 |
+| 2026-12-02 | Two points for the draft (race shaped cost, arrival rule) | Fixed in the draft preregistration, which goes into the repo at the lock |
+| 2026-12-02, afternoon | Figure IA.4.2 read off the plot; regressions need the Reuters data | Can't be fixed. The values and the data aren't public |
+| 2026-12-03 | Step 0 not rerun for a whole day | Plan: after 02's release, about April 2027, once the free Tardis limit isn't holding back 02's own files |
+| 2026-12-03 | Can't show the original run used the pinned packages | Can't be fixed. It's history |
+| 2026-12-03 | Published Baldauf and Mollner; Kirilenko proofs only followed | Fixed: a58eb1a, 86967d4 |
+| 2026-12-03 | The tick diagnostic | Fixed: 9a88a0a and 0bb8c36 count it, and the tick model above works on it, 3e60166 and e96ea74 |
+| 2026-12-03 | Which price D1's limit is set from | Fixed: 4a18321 |
+| 2026-12-03, late morning and afternoon | Scholtus's 2014 thesis | Not online, it's in neither RePub nor Pure. Plan: ask for a library copy now, read before the lock if it comes |
+| 2026-12-03, late morning and afternoon | The news paper's Internet Appendix | Plan: buffer, 2027-01-10 to 01-13 |
+| 2026-12-03, late morning | Moallemi and Sağlam's Appendices A to C followed; Burkholder and Doob constants taken on trust | Plan: after release, about April 2027. 02 tests the programme, which is solved exactly, not the asymptotics |
+| 2026-12-04 | One parameter set | Fixed: the solver's checks run over grids of r and μΔt, c0672c8 and 34dbefc |
+| 2026-12-04 | Almgren's version with one fixed shading | Plan: a shading that changes over time, compute only, in the buffer, 2027-01-10 to 01-13 |
+| 2026-12-04 | Decision delay or repricing interval | Fixed in the draft preregistration, which has a repricing arm |
+| 2026-12-04, late night | My reading of one inequality | Plan: raise it with the authors when 02 is released |
+| 2026-12-07 | Three delays rerun, not thirteen | Plan: after release, compute only. The tests use the solver, not this simulation |
+| 2026-12-23 | B2 and B5 found, not understood | Plan: a worked explanation in the buffer, 2027-01-10 to 01-13, and stated in the draft's limits whatever comes of it |
+| 2026-12-23 | Four choices for the draft | Fixed in the draft: rule A, the wider search, Figure 6's count beside, T = 10<!--nc--> s |
+| 2026-12-23, late | When in a slot a buyer arrives | Can't be fixed inside the model, since it is how Section 3 is built. The replay uses real arrival times |
+| 2026-12-23, late | How many symbol days have μΔt of 1<!--nc--> or more; a table under rule A | Partly fixed for three symbol days, dfe5126. Plan: the drawn symbols as their files come in from 2026-12-28, and the table decided from that count in Phase 3<!--nc--> |
+| 2026-12-26 | Heavy Tardis file not timed; whole run estimate from one small file | Plan: timed on 2026-12-28, estimate redone with the first replay runner by 2027-01-02 |
+| 2026-12-26 | Build days stand in for test days | Can't be fixed before the lock. Test days stay unopened until then |
+| 2026-12-26, 2026-12-27 | Three symbol days, not the drawn 60<!--nc--> | Plan: from 2026-12-28 as the drawn symbols' files come in |
+| 2026-12-26, 2026-12-27 | The free Tardis limit | Plan: measure it on 2026-12-28. The cheapest paid plan I found is 1,050<!--nc--> dollars a quarter, well past the 02 budget, so it can't be bought within it |
+| 2026-12-26 | μ per row or per order; a flag that marks every cell | Fixed: 0bb8c36, dfe5126. The flag stays a stated limit and the tick model works on it |
+| 2026-12-27 | Symbol draw not run | Plan: 2026-12-28, its choices settled on 2026-12-27 |
+| 2026-12-27 | Taker order rule can merge two orders | Can't with the free files. They hold single fills with no order id, and the aggregated stream is only in Tardis's raw data, which needs a paid key |
+| 2026-12-27 | NYSE start of day read from docs | Plan: the first NYSE build day file, 2027-01-02 to 01-05 |
+
+- *Limits and gaps*
+  - *Fell short:* the tick model is three symbol days, two of them BTCUSDT. Plan: the drawn symbols' build days, from 2026-12-28. Its jump size and its value without latency are left open. Plan: settled before the lock, by 2027-01-13. Its Poisson gaps between jumps aren't what Kirilenko, Sowers and Meng's queues give. Plan: check the gaps on the drawn symbols' build days against an exponential and report it, Phase 3<!--nc-->.
+  - *Can't be fixed here:* the slot model checks an order only when it lands, and that is Moallemi and Sağlam's structure, the thing being tested. The value inside the slot model is reported beside (D.5) so the gap stays visible.
+  - *More resources:* none needed for the model. More symbol days wait on the free Tardis limit, measured on 2026-12-28.

@@ -669,3 +669,211 @@ pr.eligible:
   path: estimate.per_day.2026-10-01.eligible_with_size
   value: 599
   tol: 0.5
+
+# jump model, 2026-12-27
+tk.btc.oct.lam:
+  file: results/tick/2026-10-01_BTCUSDT.json
+  path: lam_per_s
+  value: 3.48
+  tol: 0.005
+tk.btc.nov.lam:
+  file: results/tick/2026-11-01_BTCUSDT.json
+  path: lam_per_s
+  value: 0.86
+  tol: 0.005
+tk.me.lam:
+  file: results/tick/2026-10-01_MEUSDT.json
+  path: lam_per_s
+  value: 0.5
+  tol: 0.005
+tk.btc.oct.median:
+  file: results/tick/2026-10-01_BTCUSDT.json
+  path: mid_changes.median_ticks
+  value: 2.5
+  tol: 0.05
+tk.btc.oct.rms:
+  file: results/tick/2026-10-01_BTCUSDT.json
+  path: mid_changes.rms_ticks
+  value: 13.0
+  tol: 0.05
+tk.btc.oct.same:
+  file: results/tick/2026-10-01_BTCUSDT.json
+  path: mid_changes.share_same_sign_as_previous
+  value: 0.92
+  tol: 0.005
+tk.btc.oct.ssq:
+  file: results/tick/2026-10-01_BTCUSDT.json
+  path: mid_changes.sum_sq_per_s
+  value: 5.9
+  tol: 0.005
+tk.btc.oct.sig2:
+  file: results/tick/2026-10-01_BTCUSDT.json
+  path: readings.same_variance.variance_per_s
+  value: 29.6
+  tol: 0.05
+tk.me.half:
+  file: results/tick/2026-10-01_MEUSDT.json
+  path: mid_changes.share_half_tick
+  value: 0.63
+  tol: 0.005
+tk.me.rms:
+  file: results/tick/2026-10-01_MEUSDT.json
+  path: mid_changes.rms_ticks
+  value: 1.22
+  tol: 0.005
+tk.k7.z:
+  file: solver/results/tick_checks.json
+  path: checks.K7.rows.0.z
+  value: 1.67
+  tol: 0.005
+  scale: -1
+tk.btc.oct.sv50:
+  file: results/tick/2026-10-01_BTCUSDT.json
+  path: by_delay.50.tick.same_variance.lc.section3
+  value: -0.15
+  tol: 0.005
+tk.me.bp1:
+  file: results/tick/2026-10-01_MEUSDT.json
+  path: by_delay.1.tick.one_tick.brownian_premia_lc.section3
+  value: 0.033
+  tol: 0.0005
+tk.me.noise:
+  file: results/tick/2026-10-01_MEUSDT.json
+  path: mid_changes.float_noise_changes_left_out
+  value: 53
+  tol: 0.5
+tk.btc.oct.1.b:
+  file: results/tick/2026-10-01_BTCUSDT.json
+  path: by_delay.1.brownian.lc.section3
+  value: 0.98
+  tol: 0.005
+tk.btc.oct.1.t1:
+  file: results/tick/2026-10-01_BTCUSDT.json
+  path: by_delay.1.tick.one_tick.lc.section3
+  value: 0.0021
+  tol: 0.00005
+tk.btc.oct.1.tm:
+  file: results/tick/2026-10-01_BTCUSDT.json
+  path: by_delay.1.tick.measured_jumps.lc.section3
+  value: 0.0012
+  tol: 0.00005
+tk.btc.oct.100.b:
+  file: results/tick/2026-10-01_BTCUSDT.json
+  path: by_delay.100.brownian.lc.section3
+  value: 0.98
+  tol: 0.005
+tk.btc.oct.100.t1:
+  file: results/tick/2026-10-01_BTCUSDT.json
+  path: by_delay.100.tick.one_tick.lc.section3
+  value: 0.095
+  tol: 0.0005
+tk.btc.oct.100.tm:
+  file: results/tick/2026-10-01_BTCUSDT.json
+  path: by_delay.100.tick.measured_jumps.lc.section3
+  value: 0.13
+  tol: 0.005
+tk.btc.oct.500.b:
+  file: results/tick/2026-10-01_BTCUSDT.json
+  path: by_delay.500.brownian.lc.section3
+  value: 0.98
+  tol: 0.005
+tk.btc.oct.500.t1:
+  file: results/tick/2026-10-01_BTCUSDT.json
+  path: by_delay.500.tick.one_tick.lc.section3
+  value: 0.3
+  tol: 0.005
+tk.btc.oct.500.tm:
+  file: results/tick/2026-10-01_BTCUSDT.json
+  path: by_delay.500.tick.measured_jumps.lc.section3
+  value: 0.58
+  tol: 0.005
+tk.btc.nov.1.b:
+  file: results/tick/2026-11-01_BTCUSDT.json
+  path: by_delay.1.brownian.lc.section3
+  value: 0.92
+  tol: 0.005
+tk.btc.nov.1.t1:
+  file: results/tick/2026-11-01_BTCUSDT.json
+  path: by_delay.1.tick.one_tick.lc.section3
+  value: 0.00048
+  tol: 0.000005
+tk.btc.nov.1.tm:
+  file: results/tick/2026-11-01_BTCUSDT.json
+  path: by_delay.1.tick.measured_jumps.lc.section3
+  value: 0.00028
+  tol: 0.000005
+tk.btc.nov.100.b:
+  file: results/tick/2026-11-01_BTCUSDT.json
+  path: by_delay.100.brownian.lc.section3
+  value: 0.97
+  tol: 0.005
+tk.btc.nov.100.t1:
+  file: results/tick/2026-11-01_BTCUSDT.json
+  path: by_delay.100.tick.one_tick.lc.section3
+  value: 0.038
+  tol: 0.0005
+tk.btc.nov.100.tm:
+  file: results/tick/2026-11-01_BTCUSDT.json
+  path: by_delay.100.tick.measured_jumps.lc.section3
+  value: 0.028
+  tol: 0.0005
+tk.btc.nov.500.b:
+  file: results/tick/2026-11-01_BTCUSDT.json
+  path: by_delay.500.brownian.lc.section3
+  value: 0.97
+  tol: 0.005
+tk.btc.nov.500.t1:
+  file: results/tick/2026-11-01_BTCUSDT.json
+  path: by_delay.500.tick.one_tick.lc.section3
+  value: 0.13
+  tol: 0.005
+tk.btc.nov.500.tm:
+  file: results/tick/2026-11-01_BTCUSDT.json
+  path: by_delay.500.tick.measured_jumps.lc.section3
+  value: 0.15
+  tol: 0.005
+tk.me.1.b:
+  file: results/tick/2026-10-01_MEUSDT.json
+  path: by_delay.1.brownian.lc.section3
+  value: 0.038
+  tol: 0.0005
+tk.me.1.t1:
+  file: results/tick/2026-10-01_MEUSDT.json
+  path: by_delay.1.tick.one_tick.lc.section3
+  value: 0.00029
+  tol: 0.000005
+tk.me.1.tm:
+  file: results/tick/2026-10-01_MEUSDT.json
+  path: by_delay.1.tick.measured_jumps.lc.section3
+  value: 0.00028
+  tol: 0.000005
+tk.me.100.b:
+  file: results/tick/2026-10-01_MEUSDT.json
+  path: by_delay.100.brownian.lc.section3
+  value: 0.25
+  tol: 0.005
+tk.me.100.t1:
+  file: results/tick/2026-10-01_MEUSDT.json
+  path: by_delay.100.tick.one_tick.lc.section3
+  value: 0.029
+  tol: 0.0005
+tk.me.100.tm:
+  file: results/tick/2026-10-01_MEUSDT.json
+  path: by_delay.100.tick.measured_jumps.lc.section3
+  value: 0.027
+  tol: 0.0005
+tk.me.500.b:
+  file: results/tick/2026-10-01_MEUSDT.json
+  path: by_delay.500.brownian.lc.section3
+  value: 0.48
+  tol: 0.005
+tk.me.500.t1:
+  file: results/tick/2026-10-01_MEUSDT.json
+  path: by_delay.500.tick.one_tick.lc.section3
+  value: 0.14
+  tol: 0.005
+tk.me.500.tm:
+  file: results/tick/2026-10-01_MEUSDT.json
+  path: by_delay.500.tick.measured_jumps.lc.section3
+  value: 0.13
+  tol: 0.005

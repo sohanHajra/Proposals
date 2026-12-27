@@ -4,7 +4,7 @@ Does the cost of latency on real order books follow Moallemi and Sağlam (2013)?
 
 ## Status
 
-🟡 In progress. The feasibility check (Step 0) is done and the replay is being built. No preregistration yet and no test data opened. Updated 2026-12-27.
+🟡 In progress. The feasibility check (Step 0) is done and the replay is being built. A second model, the same programme with a bid that moves in ticks, now sits beside the Brownian one, since on the build days the mid mostly sits still for a whole delay window and then jumps. No preregistration yet and no test data opened. Updated 2026-12-27.
 
 - [Proposal](PROPOSAL.md)
 - [Literature review](LITERATURE_REVIEW.md)
@@ -12,7 +12,7 @@ Does the cost of latency on real order books follow Moallemi and Sağlam (2013)?
 - [Lab notebook](LAB_NOTEBOOK.md)
 - [Integrity log](INTEGRITY_LOG.md)
 - [Model check](model-check/README.md), with its [predictions](model-check/PREDICTIONS.md) written before any simulation code
-- [Solver](solver/README.md), the exact model for any parameters, with its [checks](solver/PREDICTIONS.md) written before the code
+- [Solver](solver/README.md), the exact model for any parameters, with its [checks](solver/PREDICTIONS.md) written before the code, and the [tick model](solver/PREDICTIONS_tick.md) beside it
 - [Replay](replay/README.md), being built on build days only. So far the book, the Tardis loaders, the queue rules from 01 and the build day inputs
 
 ## Step 0. Is there anything to test?
@@ -28,12 +28,22 @@ The bar I set beforehand was 15<!--nc--> symbols and a tenfold spread, so both d
 
 The catch is who those symbols are. Of the 154<!--c:s0.thu.busy.symbols--> busiest perpetuals on the Thursday, only 20<!--c:s0.thu.busy.below_500ms--> are below 0.40<!--nc--> at 500<!--nc--> ms. Most of the range comes from thin books with wide spreads, and Bitcoin sits at r of 17.0<!--c:s0.thu.btc100--> at 100<!--nc--> ms. A curve fitted on crypto alone could end up tracking how thin a book is rather than r. US stocks have deep books and small r together, so I plan to add Nasdaq and NYSE full depth data, with the stocks chosen by a written rule.
 
-## What Step 0 doesn't show
+## Limits
 
-- Whether the cost of latency is big enough to measure above the noise. Thin books mean few fills.
-- More than one venue, or more than two days. Both days are now build days and won't be test days.
-- Exact tick sizes. I inferred them from the prices seen that day.
-- The order of events in git. I wrote the rules before running anything, but committed them afterwards.
+Each limit says how it ends, fixed, planned with a date, or why it can't be fixed. The full list, entry by entry, is in the [lab notebook](LAB_NOTEBOOK.md) under 2026-12-27.
+
+From Step 0
+- Whether the cost of latency is big enough to measure above the noise, since thin books mean few fills. Plan: the noise floor on the build days before the lock, by 2027-01-19.
+- More than one venue, or more than two days. Plan: Nasdaq and NYSE arms from 2027-01-02, and the two days are now build days, never test days. A second crypto venue would come after release.
+- Exact tick sizes, inferred from the prices seen that day. Plan: checked against Binance's contract data when the symbols are drawn, 2026-12-28.
+- The order of events in git. I wrote the rules before running anything but committed them afterwards. Can't be fixed, it's history.
+
+From the build so far
+- On the crypto build days the mid changes less than once per delay window on average in all but one cell and then jumps, so the Brownian bid in the model may be the wrong yardstick at short delays. Worked on: a tick model beside it ([spec](solver/PREDICTIONS_tick.md), 3e60166, e96ea74). Its jump size and the value it's measured against are open until the preregistration, by 2027-01-13.
+- σ, μ and the mid change counts cover three symbol days, not the drawn 60<!--nc-->. Plan: the drawn symbols' files from 2026-12-28, as fast as the free Tardis limit allows. A paid plan is well past the 02 budget.
+- The taker order count can merge two orders in one millisecond. Can't be fixed with the free files, which carry no order id.
+- NYSE's start of day is read from Databento's docs only. Plan: the first NYSE build day file, 2027-01-02 to 01-05.
+- The two failing solver checks, B2 and B5, are found but not explained. Plan: a worked explanation before the lock, 2027-01-10 to 01-13.
 
 ## Rerunning Step 0
 
