@@ -1,0 +1,117 @@
+{
+ "day": "2026-10-01",
+ "symbol": "BTCUSDT",
+ "mid_from": "book_ticker",
+ "tick": 0.1,
+ "sigma_per_sqrt_s": 5.442835313510759,
+ "sigma_day_1m": 1599.8603126523203,
+ "delta": 0.10098782425765215,
+ "mu_buy_per_s": 3.7667592592592594,
+ "mu_counts": "taker orders, fills with the same exchange timestamp and side merged",
+ "mu_buy_rows_per_s": 18.54900462962963,
+ "orders_not_monotone": {
+  "buy": 0.001090804060863794,
+  "sell": 0.0016464819080169403
+ },
+ "by_delay": {
+  "1": {
+   "r": 1.7043397703051755,
+   "mu_dt": 0.003766759259259259,
+   "mu_dt_above_ln2": false,
+   "mu_dt_at_or_above_1": false,
+   "mid_changes": {
+    "median": 0.0,
+    "mean": 0.003078774971642862,
+    "share_zero": 0.9982522743582027,
+    "share_any": 0.0017477256417972598,
+    "flag_mean_below_1": true
+   },
+   "ksm_flag": true
+  },
+  "10": {
+   "r": 5.389595580972564,
+   "mu_dt": 0.03766759259259259,
+   "mu_dt_above_ln2": false,
+   "mu_dt_at_or_above_1": false,
+   "mid_changes": {
+    "median": 0.0,
+    "mean": 0.03328780758813862,
+    "share_zero": 0.9912960948170096,
+    "share_any": 0.008703905182990357,
+    "flag_mean_below_1": true
+   },
+   "ksm_flag": true
+  },
+  "50": {
+   "r": 12.051502090287125,
+   "mu_dt": 0.18833796296296296,
+   "mu_dt_above_ln2": false,
+   "mu_dt_at_or_above_1": false,
+   "mid_changes": {
+    "median": 0.0,
+    "mean": 0.17293224380193986,
+    "share_zero": 0.9719553693372531,
+    "share_any": 0.028044630662746872,
+    "flag_mean_below_1": true
+   },
+   "ksm_flag": true
+  },
+  "100": {
+   "r": 17.043397703051756,
+   "mu_dt": 0.3766759259259259,
+   "mu_dt_above_ln2": false,
+   "mu_dt_at_or_above_1": false,
+   "mid_changes": {
+    "median": 0.0,
+    "mean": 0.38520567605731615,
+    "share_zero": 0.9469084932521586,
+    "share_any": 0.053091506747841355,
+    "flag_mean_below_1": true
+   },
+   "ksm_flag": true
+  },
+  "250": {
+   "r": 26.947977904862817,
+   "mu_dt": 0.9416898148148148,
+   "mu_dt_above_ln2": true,
+   "mu_dt_at_or_above_1": false,
+   "mid_changes": {
+    "median": 0.0,
+    "mean": 0.95672353526702,
+    "share_zero": 0.8941757911062757,
+    "share_any": 0.10582420889372435,
+    "flag_mean_below_1": true
+   },
+   "ksm_flag": true
+  },
+  "500": {
+   "r": 38.110195831587504,
+   "mu_dt": 1.8833796296296297,
+   "mu_dt_above_ln2": true,
+   "mu_dt_at_or_above_1": true,
+   "mid_changes": {
+    "median": 0.0,
+    "mean": 1.8083057478182365,
+    "share_zero": 0.8306095048496493,
+    "share_any": 0.16939049515035065,
+    "flag_mean_below_1": false
+   },
+   "ksm_flag": false
+  }
+ },
+ "provenance": {
+  "code_commit": "19949ab",
+  "inputs": [
+   {
+    "file": "binance-futures_book_ticker_2026-10-01_BTCUSDT.csv.gz",
+    "sha256": "f8fa14f06f1efe2925fe7dc0c9d1ce6f9372cae25012372588ab94848e82fb36",
+    "manifest": "data/MANIFEST.md"
+   },
+   {
+    "file": "binance-futures_trades_2026-10-01_BTCUSDT.csv.gz",
+    "sha256": "340154b7b0c23e93bc600a318004ef805716c6a94a676421369e3f7df4d16cb3",
+    "manifest": "data/MANIFEST.md"
+   }
+  ]
+ }
+}
