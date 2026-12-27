@@ -62,4 +62,10 @@ Put the tick model beside the Brownian LC on the three symbol days at the six de
 
 ## Deviations
 
-None yet.
+### 2026-12-27, before the counted run
+
+While building the code I ran a few of the settings above by hand to see that it worked. Wherever q is above zero, LC against $\bar h_0$ came out negative at the longer delays, about −0.5 at 250 and 500 ms with λ of 3.5 per second, μ of 0.1 and jumps of 30 spreads. That breaks K3, K4 and K5 as written, which all assume LC sits in [0, 1].
+
+I think it comes from the slot model, not the code. The programme checks an order only once, against the net move of the bid between pricing and landing, and a buyer then meets it at that bid. While it rests nothing else can cross it. So an up jump followed by a down jump inside one slot never crosses the order, and a trader can even price one jump above the bid and wait for the bid to come up to it. $\bar h_0$ from (D.5) counts every jump of δ or more as a crossing. As Δt goes to zero the two agree, which is how (D.5) is derived, but with λΔt near 1 or above the slot model is simply worth more than trading without latency in continuous time. Moallemi and Sağlam's Lemma 2 bounds the same kind of gap at order Δt for a Brownian bid. Here it is of order λΔt and doesn't need small Δt to show.
+
+K3, K4 and K5 stay as written and are reported as they come out. Beside them, written before the counted run, K9: on every K3, K4 and K5 setting the LC against $\delta(1 - e^{-\mu T})$, the value without latency inside the slot model, lies in [0, 1]; and on the settings where q is zero, K3 and K4 pass as written, and so does K5 rerun at $h/\delta$ of 0.8, since as written it has q of one half. Which of the two values without latency the tick model should be measured against, where jumps are larger than the spread, is a question for the preregistration and isn't settled here.
