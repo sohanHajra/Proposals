@@ -73,12 +73,12 @@ def runs_not_monotone(exch_t, buy, price):
             "sell": float(bad[~rbuy].mean()) if (~rbuy).any() else 0.0}
 
 
-def ticks_in_window(t, mid, day0, delays_ms=DELAYS_MS):
+def ticks_in_window(t, mid, day0, delays_ms=DELAYS_MS, *, tick):
     """Mid changes in [s, s + dt) for windows starting each second, by delay. A cell is flagged when the
-    mean count is below one."""
+    mean count is below one. The mid is compared on the half tick grid, so float noise isn't a change."""
     keep = (t >= day0) & (t < day0 + DAY_S * 1_000_000)
-    t, mid = t[keep], mid[keep]
-    moves = t[1:][mid[1:] != mid[:-1]]
+    t, g = t[keep], np.rint(mid[keep] / (tick / 2))
+    moves = t[1:][g[1:] != g[:-1]]
     starts = day0 + np.arange(1, DAY_S - 1) * 1_000_000
     out = {}
     for d in delays_ms:

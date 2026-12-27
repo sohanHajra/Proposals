@@ -96,7 +96,7 @@ def main():
     readings = {"one_tick": (a.tick, tick.ONE_STEP),
                 "same_variance": (sigma / math.sqrt(lam), tick.ONE_STEP),
                 "measured_jumps": (a.tick / 2, law)}
-    ksm = measures.ticks_in_window(t, mid, day0)
+    ksm = measures.ticks_in_window(t, mid, day0, tick=a.tick)
     res = {"day": a.day, "symbol": a.symbol, "mid_from": src, "tick": a.tick, "T": T,
            "sigma_per_sqrt_s": sigma, "delta": delta, "mu_buy_per_s": mu, "lam_per_s": lam,
            "mid_changes": desc, "jump_law_half_ticks": [[k, c] for k, c in law.items()],

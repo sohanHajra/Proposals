@@ -1,6 +1,6 @@
 """sigma, delta, mu and mid changes per window for one symbol on one build day.
 
-    python build_inputs.py DAY SYMBOL --trades F (--ticker F | --l2 F --tick X) --out results/build_inputs/DAY_SYMBOL.json
+    python build_inputs.py DAY SYMBOL --trades F (--ticker F | --l2 F) --tick X --out results/build_inputs/DAY_SYMBOL.json
 
 The mid comes from book_ticker (exchange timestamp, as Step 0) or from the book rebuilt from
 incremental_book_L2 (local timestamp). Refuses to write over a results file that exists.
@@ -66,7 +66,7 @@ def main():
     p.add_argument("--trades", required=True)
     p.add_argument("--ticker")
     p.add_argument("--l2")
-    p.add_argument("--tick", type=float)
+    p.add_argument("--tick", type=float, required=True)
     p.add_argument("--out", required=True)
     p.add_argument("--manifest", action="append", default=[], help="file=manifest for inputs listed elsewhere")
     a = p.parse_args()
@@ -85,13 +85,13 @@ def main():
     sig = measures.sigma_per_sqrt_s(t, mid, day0)
     delta = tw_spread(t, bid, ask, day0)
     mu = measures.mu_buy_orders(tt, tex, buy, day0)
-    res = {"day": a.day, "symbol": a.symbol, "mid_from": src, "sigma_per_sqrt_s": sig,
+    res = {"day": a.day, "symbol": a.symbol, "mid_from": src, "tick": a.tick, "sigma_per_sqrt_s": sig,
            "sigma_day_1m": sig * math.sqrt(measures.DAY_S), "delta": delta,
            "mu_buy_per_s": mu, "mu_counts": "taker orders, fills with the same exchange timestamp and side merged",
            "mu_buy_rows_per_s": measures.mu_buy(tt, buy, day0),
            "orders_not_monotone": measures.runs_not_monotone(tex, buy, tpx),
            "by_delay": {}}
-    ticks = measures.ticks_in_window(t, mid, day0)
+    ticks = measures.ticks_in_window(t, mid, day0, tick=a.tick)
     for d in measures.DELAYS_MS:
         x = mu * d / 1000
         res["by_delay"][str(d)] = {"r": sig * math.sqrt(d / 1000) / delta, "mu_dt": x,

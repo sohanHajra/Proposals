@@ -38,7 +38,7 @@ def test_ticks_in_window_counts_changes():
     # one mid change every 100 ms
     t = D0 + np.arange(0, 86400 * 10) * 100_000
     mid = np.arange(t.size, dtype=float)
-    out = measures.ticks_in_window(t, mid, D0, (50, 100, 500))
+    out = measures.ticks_in_window(t, mid, D0, (50, 100, 500), tick=1.0)
     assert out[50]["share_zero"] == 0.0 and out[50]["median"] == 1.0
     assert out[100]["median"] == 1.0 and out[500]["median"] == 5.0
 
@@ -46,7 +46,7 @@ def test_ticks_in_window_counts_changes():
 def test_ticks_ignore_repeated_mids():
     t = D0 + np.arange(0, 86400 * 10) * 100_000
     mid = np.zeros(t.size)
-    out = measures.ticks_in_window(t, mid, D0, (500,))
+    out = measures.ticks_in_window(t, mid, D0, (500,), tick=1.0)
     assert out[500]["median"] == 0.0 and out[500]["share_zero"] == 1.0
 
 
@@ -80,8 +80,25 @@ def test_flag_on_mean():
     base = np.arange(0, 86400, 3) * 1_000_000
     t = np.sort(D0 + np.concatenate([base + k * 1000 for k in range(4)]))
     mid = np.arange(t.size, dtype=float)
-    c = measures.ticks_in_window(t, mid, D0, (10,))[10]
+    c = measures.ticks_in_window(t, mid, D0, (10,), tick=1.0)[10]
     assert c["median"] == 0.0 and c["share_any"] == pytest.approx(1 / 3, abs=1e-4)
     assert c["mean"] == pytest.approx(4 / 3, abs=1e-3) and c["flag_mean_below_1"] is False
-    c = measures.ticks_in_window(t, mid, D0, (1,))[1]
+    c = measures.ticks_in_window(t, mid, D0, (1,), tick=1.0)[1]
     assert c["mean"] == pytest.approx(1 / 3, abs=1e-3) and c["flag_mean_below_1"] is True
+
+
+def test_float_noise_in_the_mid_is_not_a_change():
+    # a real half tick change every 100 ms, and float noise from (bid + ask) / 2 in between
+    tick = 1e-5
+    t = D0 + np.arange(0, 86400 * 20) * 50_000
+    k = np.arange(t.size) // 2
+    bid = 0.00731 + k * tick / 2
+    mid = (bid + (bid + 2 * tick)) / 2 - tick + np.where(np.arange(t.size) % 2, 3e-18, 0.0)
+    assert np.count_nonzero(np.diff(mid)) > np.count_nonzero(np.diff(k))
+    out = measures.ticks_in_window(t, mid, D0, (100, 500), tick=tick)
+    assert out[100]["mean"] == pytest.approx(1.0, abs=1e-3) and out[500]["mean"] == pytest.approx(5.0, abs=1e-3)
+
+
+def test_tick_is_required():
+    with pytest.raises(TypeError):
+        measures.ticks_in_window(np.array([D0]), np.array([1.0]), D0)
