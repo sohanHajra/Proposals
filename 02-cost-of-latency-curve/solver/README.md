@@ -40,6 +40,20 @@ lc, how = model.model_lc(sigmas, deltas, mus, dt, T, rule="mu_dt", tab=tab)   # 
 
 Rule A is the chance $1 - e^{-\mu\Delta t}$ in every slot, the primary rule in 02. The table only reaches a chance of 1/2<!--nc--> per slot, so it serves rule A up to $\mu\Delta t$ of about $\ln 2$, and cells above that, or off the grid, are solved directly. `how` says which way each cell went, and `"outside"` marks the cells the $\mu\Delta t$ rule can't take, so they can be counted.
 
+## A bid that moves in ticks
+
+`msdp.tick` is the same programme with a bid that only jumps, at rate λ, by whole steps from any symmetric law, with buyers under rule A. Without latency a jump of δ or more upward fills a pegged order at the bid, so LC is measured against Moallemi and Sağlam's value for that case, (D.5) in Appendix D of the working paper. The best premium in a slot always sits at a jump value or a jump value plus δ, so the search over that set is exact. The spec, what comes from the papers and what is my own choice, and the checks are in [PREDICTIONS_tick.md](PREDICTIONS_tick.md), written before the code, and the results in [results/tick_checks.json](results/tick_checks.json).
+
+```python
+from msdp import tick
+sol = tick.solve(h, delta, mu, lam, dt, T)             # one step jumps of size h
+sol = tick.solve(h, delta, mu, lam, dt, T, {1: 5, 2: 3}) # any law on whole steps, mirrored
+sol.lc["section3"], sol.lc_plain["section3"]           # against (D.5), and against delta (1 - exp(-mu T))
+tick.brownian_policy_lc(sigma, h, delta, mu, lam, dt, T)  # the Brownian premia, valued under the jumps
+```
+
+Six of the nine checks pass. The three that fail assume LC stays between 0<!--nc--> and 1<!--nc-->, and wherever a jump can reach δ the slot model is worth more than (D.5) at longer delays, because it only checks an order against the net move when it lands. Against the value inside the slot model LC stays in range. The lab notebook entry of 2026-12-27 has the details and the build day numbers.
+
 ## What LC depends on
 
 Divide equation (10) by δ and everything left is $r = \sigma\sqrt{\Delta t}/\delta$, the buyer chance $\mu\Delta t$ and the number of slots $n = T/\Delta t$. The steps are in [PREDICTIONS.md](PREDICTIONS.md#the-dimensionless-groups). The closed form only needs $r$ because it is the $\Delta t \to 0$ limit (Corollary 1, p. 1078). So at a fixed T and a fixed delay the cache can be a table over $r$ and $\mu\Delta t$, one per delay. One table shared across delays would be wrong. Holding T fixed while rescaling Δt, μ and σ together changes LC by 0.022<!--c:sol.b6.held--> at the Goldman parameters and 100<!--nc--> ms, even though $r$ and $\mu\Delta t$ stay put.
@@ -67,11 +81,12 @@ On two shared cores, so read these as rough. Solving one symbol day directly at 
 
 ## Limits
 
-- The solver is exact for the model, nothing more. A Brownian bid, a fixed spread, buyers who ignore prices and one trader.
-- The table covers $r$ from 0.001<!--nc--> to 50<!--nc--> and $\mu T$ from 0.001<!--nc--> to 1,000<!--nc--> or $n/2$, whichever is smaller, at the six delays of the draft. Anything else needs a direct solve.
-- Cells with $\mu\Delta t \ge 1$ are outside the model as written and `core.solve` refuses them. Busy symbols at 250<!--nc--> and 500<!--nc--> ms could land there. With Poisson arrivals in every slot they get an answer, and a simulation with buyers arriving in continuous time agrees with it ([checks](PREDICTIONS_fill_chance.md), [results](results/fill_chance.json)). That rule raises Goldman's LC at 500<!--nc--> ms by 0.016<!--c:fc.g500.gap-->, about 6.6%<!--c:fc.g500.rel--> of it, and the change shrinks like Δt, so the closed form doesn't move.
-- I don't have a worked explanation for either failing check yet, only the simulation showing the solver is right about its model there.
+- The solver is exact for the model, nothing more. A Brownian bid, a fixed spread, buyers who ignore prices and one trader. That is the model being tested, so it can't be fixed here. The tick model above swaps the Brownian bid for one that jumps.
+- The table covers $r$ from 0.001<!--nc--> to 50<!--nc--> and $\mu T$ from 0.001<!--nc--> to 1,000<!--nc--> or $n/2$, whichever is smaller, at the six delays of the draft. Anything else needs a direct solve, which `msdp.model` does on its own.
+- Cells with $\mu\Delta t \ge 1$ are outside the model as written and `core.solve` refuses them. Fixed for 02 by rule A, $1 - e^{-\mu\Delta t}$ per slot (c10e5bc), which a simulation with buyers arriving in continuous time agrees with ([checks](PREDICTIONS_fill_chance.md), [results](results/fill_chance.json)). That rule raises Goldman's LC at 500<!--nc--> ms by 0.016<!--c:fc.g500.gap-->, about 6.6%<!--c:fc.g500.rel--> of it, and the change shrinks like Δt, so the closed form doesn't move.
+- I don't have a worked explanation for either failing check yet, only the simulation showing the solver is right about its model there. Plan: try one before the lock, 2027-01-10 to 01-13.
+- The tick model's jump size and the value it's measured against are open. Plan: settled in the preregistration, by 2027-01-13.
 
 ## Rerunning
 
-`make env` sets up the pinned packages in requirements.txt. `make test` runs the unit tests, `make table` builds the cache, `make checks` runs every check and writes results/checks.json and results/perf.json (it exits with an error, since two checks fail), `make followup` redoes the follow up, and `make fill_chance` runs the buyer chance checks once and writes results/fill_chance.json. `make repeat` clears the check cache, runs every check a second time on the same table and compares the two results files. Everything is seeded.
+`make env` sets up the pinned packages in requirements.txt. `make test` runs the unit tests, `make table` builds the cache, `make checks` runs every check and writes results/checks.json and results/perf.json (it exits with an error, since two checks fail), `make followup` redoes the follow up, `make fill_chance` runs the buyer chance checks once and writes results/fill_chance.json, and `make tick` runs the tick model checks once and writes results/tick_checks.json. `make repeat` clears the check cache, runs every check a second time on the same table and compares the two results files. Everything is seeded.

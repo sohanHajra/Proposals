@@ -35,6 +35,10 @@ fill_chance:
 	for ms in 500 100 10 1 0.1 0.01; do for r in per_slot poisson; do $(PY) fill_chance.py P6_$${ms}_$$r || exit 1; done; done
 	$(PY) fill_chance.py report
 
+# the tick model checks in PREDICTIONS_tick.md, then results/tick_checks.json
+tick:
+	$(PY) tick_checks.py
+
 all: test table checks followup
 
-.PHONY: env test table checks repeat followup fill_chance all
+.PHONY: env test table checks repeat followup fill_chance tick all
