@@ -48,3 +48,40 @@ def test_ticks_ignore_repeated_mids():
     mid = np.zeros(t.size)
     out = measures.ticks_in_window(t, mid, D0, (500,))
     assert out[500]["median"] == 0.0 and out[500]["share_zero"] == 1.0
+
+
+def test_fills_of_one_order_merge():
+    ms = 1000
+    ex = D0 + np.array([1, 1, 1, 2, 2, 2, 3, 3]) * ms
+    buy = np.array([1, 1, 0, 1, 0, 1, 1, 1], bool)
+    # runs: buy(2), sell, buy, sell, buy, buy(2) at ms 3
+    assert measures.order_starts(ex, buy).tolist() == [1, 0, 1, 1, 1, 1, 1, 0]
+    assert measures.mu_buy_orders(ex, ex, buy, D0) == pytest.approx(4 / 86400)
+    assert measures.mu_buy(ex, buy, D0) == pytest.approx(6 / 86400)
+
+
+def test_order_cut_on_first_fill_local_time():
+    ex = np.array([D0 - 1, D0 - 1, D0 + 5])
+    local = np.array([D0 - 1, D0 + 2, D0 + 7])
+    buy = np.array([True, True, True])
+    assert measures.mu_buy_orders(local, ex, buy, D0) == pytest.approx(1 / 86400)
+
+
+def test_not_monotone_share():
+    ex = D0 + np.array([1, 1, 2, 2, 3, 3]) * 1000
+    buy = np.array([1, 1, 1, 1, 0, 0], bool)
+    px = np.array([10.0, 10.1, 10.2, 10.1, 9.0, 9.1])
+    out = measures.runs_not_monotone(ex, buy, px)
+    assert out["buy"] == pytest.approx(0.5) and out["sell"] == pytest.approx(1.0)
+
+
+def test_flag_on_mean():
+    # bursts of four changes every 3 s: median 0 but mean 4/3 at 10 ms, mean 1/3 at 1 ms
+    base = np.arange(0, 86400, 3) * 1_000_000
+    t = np.sort(D0 + np.concatenate([base + k * 1000 for k in range(4)]))
+    mid = np.arange(t.size, dtype=float)
+    c = measures.ticks_in_window(t, mid, D0, (10,))[10]
+    assert c["median"] == 0.0 and c["share_any"] == pytest.approx(1 / 3, abs=1e-4)
+    assert c["mean"] == pytest.approx(4 / 3, abs=1e-3) and c["flag_mean_below_1"] is False
+    c = measures.ticks_in_window(t, mid, D0, (1,))[1]
+    assert c["mean"] == pytest.approx(1 / 3, abs=1e-3) and c["flag_mean_below_1"] is True

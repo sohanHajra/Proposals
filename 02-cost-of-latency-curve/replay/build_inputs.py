@@ -81,19 +81,22 @@ def main():
         t, bid, ask = from_l2(a.l2, a.tick)
         src, mid_file = "incremental_book_L2", a.l2
     mid = (bid + ask) / 2
-    tt, _, buy = tardis.trades(a.trades)
+    tt, tpx, buy, tex = tardis.trades(a.trades, exch=True)
     sig = measures.sigma_per_sqrt_s(t, mid, day0)
     delta = tw_spread(t, bid, ask, day0)
-    mu = measures.mu_buy(tt, buy, day0)
+    mu = measures.mu_buy_orders(tt, tex, buy, day0)
     res = {"day": a.day, "symbol": a.symbol, "mid_from": src, "sigma_per_sqrt_s": sig,
-           "sigma_day_1m": sig * math.sqrt(measures.DAY_S), "delta": delta, "mu_buy_per_s": mu,
+           "sigma_day_1m": sig * math.sqrt(measures.DAY_S), "delta": delta,
+           "mu_buy_per_s": mu, "mu_counts": "taker orders, fills with the same exchange timestamp and side merged",
+           "mu_buy_rows_per_s": measures.mu_buy(tt, buy, day0),
+           "orders_not_monotone": measures.runs_not_monotone(tex, buy, tpx),
            "by_delay": {}}
     ticks = measures.ticks_in_window(t, mid, day0)
     for d in measures.DELAYS_MS:
         x = mu * d / 1000
         res["by_delay"][str(d)] = {"r": sig * math.sqrt(d / 1000) / delta, "mu_dt": x,
                                    "mu_dt_above_ln2": x > math.log(2), "mu_dt_at_or_above_1": x >= 1,
-                                   "mid_changes": ticks[d]}
+                                   "mid_changes": ticks[d], "ksm_flag": ticks[d]["flag_mean_below_1"]}
     man = dict(m.split("=", 1) for m in a.manifest)
     top = HERE.parent.parent
     c = subprocess.run(["git", "-C", str(top), "rev-parse", "--short", "HEAD"], capture_output=True, text=True)

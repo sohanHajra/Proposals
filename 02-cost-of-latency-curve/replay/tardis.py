@@ -20,11 +20,15 @@ def l2_chunks(path, chunk=CHUNK):
                df["amount"].to_numpy())
 
 
-def trades(path):
-    df = pd.read_csv(path, usecols=["local_timestamp", "side", "price", "amount"],
-                     dtype={"local_timestamp": np.int64, "side": "category", "price": np.float64,
-                            "amount": np.float64})
-    return df["local_timestamp"].to_numpy(), df["price"].to_numpy(), (df["side"].to_numpy() == "buy")
+def trades(path, exch=False):
+    """local_timestamp, price, buy; with exch=True the exchange timestamp comes last. Rows are single
+    fills (Binance trade stream), so one taker order can be several rows."""
+    cols = ["local_timestamp", "side", "price", "amount"] + (["timestamp"] if exch else [])
+    df = pd.read_csv(path, usecols=cols,
+                     dtype={"local_timestamp": np.int64, "timestamp": np.int64, "side": "category",
+                            "price": np.float64, "amount": np.float64})
+    out = (df["local_timestamp"].to_numpy(), df["price"].to_numpy(), (df["side"].to_numpy() == "buy"))
+    return out + (df["timestamp"].to_numpy(),) if exch else out
 
 
 def ticks(price, tick):

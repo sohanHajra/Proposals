@@ -40,13 +40,42 @@ def sigma_per_sqrt_s(t, mid, day0):
 
 
 def mu_buy(trade_t, buy, day0):
-    """Buy side trades per second over the day. Each row of the trades file counts once."""
+    """Buy side trade rows per second over the day. Each row of the trades file counts once."""
     keep = (trade_t >= day0) & (trade_t < day0 + DAY_S * 1_000_000)
     return float(np.count_nonzero(buy[keep])) / DAY_S
 
 
+def order_starts(exch_t, buy):
+    """First fill of each taker order: a run of consecutive rows with the same exchange timestamp and side."""
+    start = np.ones(exch_t.size, bool)
+    start[1:] = (exch_t[1:] != exch_t[:-1]) | (buy[1:] != buy[:-1])
+    return start
+
+
+def mu_buy_orders(trade_t, exch_t, buy, day0):
+    """Buy side taker orders per second, fills of one order merged. The day is cut on trade_t of the first fill."""
+    start = order_starts(exch_t, buy)
+    keep = start & buy & (trade_t >= day0) & (trade_t < day0 + DAY_S * 1_000_000)
+    return float(np.count_nonzero(keep)) / DAY_S
+
+
+def runs_not_monotone(exch_t, buy, price):
+    """Share of buy and of sell orders whose fill prices move against the taker's walk through the book."""
+    start = order_starts(exch_t, buy)
+    rid = np.cumsum(start) - 1
+    step = np.diff(price)
+    same = ~start[1:]
+    bad_step = same & np.where(buy[1:], step < 0, step > 0)
+    bad = np.zeros(rid[-1] + 1, bool) if rid.size else np.zeros(0, bool)
+    bad[rid[1:][bad_step]] = True
+    rbuy = buy[start]
+    return {"buy": float(bad[rbuy].mean()) if rbuy.any() else 0.0,
+            "sell": float(bad[~rbuy].mean()) if (~rbuy).any() else 0.0}
+
+
 def ticks_in_window(t, mid, day0, delays_ms=DELAYS_MS):
-    """Mid changes in [s, s + dt) for windows starting each second; median and share with none, by delay."""
+    """Mid changes in [s, s + dt) for windows starting each second, by delay. A cell is flagged when the
+    mean count is below one."""
     keep = (t >= day0) & (t < day0 + DAY_S * 1_000_000)
     t, mid = t[keep], mid[keep]
     moves = t[1:][mid[1:] != mid[:-1]]
@@ -54,5 +83,7 @@ def ticks_in_window(t, mid, day0, delays_ms=DELAYS_MS):
     out = {}
     for d in delays_ms:
         c = np.searchsorted(moves, starts + d * 1000, "left") - np.searchsorted(moves, starts, "left")
-        out[d] = {"median": float(np.median(c)), "mean": float(c.mean()), "share_zero": float(np.mean(c == 0))}
+        share_zero = float(np.mean(c == 0))
+        out[d] = {"median": float(np.median(c)), "mean": float(c.mean()), "share_zero": share_zero,
+                  "share_any": 1.0 - share_zero, "flag_mean_below_1": bool(c.mean() < 1)}
     return out
