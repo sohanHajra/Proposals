@@ -309,8 +309,8 @@ No downloads today. Tardis still has me over its free limit, so everything here 
 - **What it means for the draft:** Nothing in it changes yet. (D.5) is a consistent yardstick only with the path model, and the path model times buyers inside the slot, so it changes rule A in the tick model as well as the bid. It's a separate choice, and I'll make it with the other options in front of me before the preregistration.
 - **A small fix:** Mid changes per window are now counted on the half tick grid, the same way λ is (19949ab), and the build day measures were rerun into [results/build_inputs_v3](results/build_inputs_v3/). BTCUSDT is unchanged. MEUSDT's mean at 10<!--nc--> ms goes from 0.00464<!--c:ts.me.v2.10--> to 0.00463<!--c:ts.me.v3.10-->, and no flag changes.
 - *Limits and gaps*
-  - *Fell short:* the value without latency is open again. Plan: decided before the preregistration, by 2027-01-13.
+  - *Fell short:* the value without latency is open again, to be decided before the preregistration, by 2027-01-13.
   - *Fell short:* my rule wanted LC to shrink strictly with the delay and didn't allow for cells where it is zero. Can't be changed now, since loosening a rule after seeing what it does is tuning it. The next rule of this kind will carry a tolerance.
-  - *Fell short:* still three symbol days. Plan: the drawn symbols' build days from 2026-12-28.
+  - *Fell short:* still three symbol days. The drawn symbols' build days follow from 2026-12-28.
   - *Not from a paper:* the path model is my construction. Neither Moallemi and Sağlam nor anyone I've read derives it. Checked against listing every path of a few jumps and buyers (380639d), which is as far as a check without a derivation goes. A derivation would need its own reading, so it waits until after release, about April 2027.
   - *Left as is:* the mid change fields in results/tick still carry the old MEUSDT count. Results files aren't written over, the LCs there don't use the count, and build_inputs_v3 holds the corrected one with the same flags.
