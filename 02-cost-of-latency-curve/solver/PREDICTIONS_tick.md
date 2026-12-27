@@ -1,0 +1,65 @@
+# A price that moves in ticks, spec and checks
+
+Written 2026-12-27, US Central, before any code for this exists. On the three symbol days I have, the mean number of mid changes in a delay window is below one in 17 of 18 cells, and the changes come in jumps and bursts. Moallemi and Sağlam's bid is Brownian over the delay, so at short delays their LC may be the wrong yardstick for these books. This file sets out a second model to put beside it, the same programme with a bid that jumps, and the checks it has to pass. Results go in [results/tick_checks.json](results/tick_checks.json) and the build day numbers in [../results/tick/](../results/tick/). If a rule turns out to be wrong I leave it here and add a Deviations entry with the date and the reason.
+
+## The model
+
+Everything is as in the solver under rule A except the bid, and with it the value the trader could get without latency.
+
+- The trader sells one unit within T = 10 s, deciding once per slot of length Δt, with Section 3's count of slots primary and Figure 6's beside it.
+- A buyer turns up in a slot with chance $p = 1 - e^{-\mu\Delta t}$ and pays up to δ above the bid, where δ is the day's time weighted mean spread.
+- The order priced at $u$ over the bid seen Δt earlier lands against a bid that has moved by X. If $u - X \le 0$ the order is at or through the bid and fills there. If $0 < u - X \le \delta$ it fills when a buyer turns up. Otherwise it waits for the next slot.
+- The change. In the solver X is normal with standard deviation $\sigma\sqrt{\Delta t}$. Here the bid jumps at the times of a Poisson process with rate λ, each jump an integer number of steps h drawn from a law that is symmetric about zero, so over one slot X is h times a sum of a Poisson($\lambda\Delta t$) count of independent jumps. The plain case is plus or minus one step with equal chance. There is no Brownian part.
+- Without latency the trader pegs at the bid plus δ and a jump of δ or more upward fills the order at the bid before the trader can move it. So the value without latency is $\bar h_0 = \frac{\delta\mu}{\mu + \lambda q}\left(1 - e^{-(\mu + \lambda q)T}\right)$, with q the chance that one jump is δ or more upward, and LC $= 1 - h_0/\bar h_0$. With q = 0 this is the solver's $\delta(1 - e^{-\mu T})$. Pegging lower than δ only adds crossings and lowers the premium, so δ is the best peg here.
+- The trader's price $u$ can be any real number, as in the paper. It isn't rounded to the tick.
+
+Between two consecutive points where some jump value $x$ satisfies $u = x$ or $u = x + \delta$, the value of a slot is linear and increasing in $u$, and at each such point it is continuous from the left. So the best $u$ in a slot is one of $kh$ or $kh + \delta$ for k in the support of X, or never filling, or a market order. The programme searches exactly that set, which makes it exact up to rounding and the truncation of the jump law below $10^{-15}$.
+
+## λ and the jump size
+
+λ is counted per symbol day from the same mid series and the same day that give σ. That is book_ticker for the BTCUSDT days, as in Step 0, and the book rebuilt from incremental_book_L2 for MEUSDT. λ is the number of changes of the mid inside [00:00, 24:00) UTC divided by 86,400 s. I also write down the size of each change in half ticks, the share of changes that go up, and how often a change has the same sign as the one before it. Those are description only.
+
+What a jump is worth is the part the papers don't settle for these books, so the code carries three readings and computes all three.
+
+- One tick: h is the exchange tick and every jump is one tick, up or down. This is the price in Kirilenko, Sowers and Meng's model.
+- Same variance: plus or minus one step with $h = \sigma/\sqrt{\lambda}$, so that $\lambda h^2 = \sigma^2$. The bid has the solver's variance and only the shape of its path changes, mostly still and then a jump.
+- Measured jumps: the day's own mid changes in half ticks, with up and down pooled so the law is symmetric, at rate λ. Its variance is $\lambda\,\mathrm{E}[J^2]$, the day's sum of squared mid changes per second.
+
+Before writing this I looked at the mid changes on the three symbol days to see whether one tick is what they do. On MEUSDT most changes are half a tick and the root mean square is about 1.2 ticks. On BTCUSDT on 2026-10-01 the median change is 2.5 ticks and the root mean square about 13, and the sum of squared changes over the day is about a fifth of what the 1 minute σ says, because consecutive changes mostly share a sign. So on BTCUSDT a one tick bid moves far less than σ does, and the three readings will give very different numbers there. Which reading the preregistration takes as primary is still open. I haven't used any LC number to choose.
+
+## Where the papers stand
+
+From Moallemi and Sağlam. The whole programme, the slot structure, buyers who ignore the price and pay up to δ, a crossed order filling at the bid, and LC (Section 3, pp. 1076 to 1077, Definition 1 on p. 1078). They say the decomposition behind the programme only needs the bid to be a Markov martingale and name jump processes as an extension (p. 1074 and Section 4.4, p. 1080). Appendix D of the working paper does it for a Brownian bid with Gaussian jumps added (pp. 51 to 55). There the programme keeps its form (Theorem 4), the value without latency drops to $\frac{\delta\mu}{\mu + \lambda p}(1 - e^{-(\mu + \lambda p)T})$ with p the chance that a jump exceeds δ, because a jump can cross the order before the trader reacts ((D.5), p. 53), and LC is measured against that lower value. Its asymptotic LC is the Brownian one, so jumps add nothing to latency cost as Δt goes to zero, and only the diffusion part matters. For other jump laws they conjecture the same with p replaced by one minus the jump law at δ (p. 55). The $\bar h_0$ above is (D.5) with that conjecture's p.
+
+From Kirilenko, Sowers and Meng. The price moves only in ticks, one tick each time a queue at the touch empties (Section 7, p. 71). Up and down moves are equally likely in the limit (Corollary 7.2, p. 72), and in the price behind Theorem 7.6 the signs are independent fair coins. Their variance rate is tick squared over the mean time between changes, to leading order (Theorem 7.6 and (49) to (50), p. 73), which is the same variance reading at $h$ equal to one tick.
+
+My own choices. Taking out the Brownian part, so the bid only jumps. Moallemi and Sağlam keep it, citing tests that find a continuous part in stock prices, and with it gone their asymptotic LC is zero, so the tick model is only about finite delays. The jump laws, all on a lattice, where their Appendix D proves results for Gaussian jumps only. A Poisson count of jumps in each slot, where (D.2) allows at most one with chance λΔt, the same step that rule A takes for buyers. Gaps between jumps are then exponential. In Kirilenko, Sowers and Meng they are independent but follow the law of a race between two queues. λ counted on the mid to match σ, while the paper's reference price is the bid. Ties, an order exactly at the new bid, never happen under a continuous jump law and here they fill, so a jump of exactly δ counts in q. The same variance and measured jumps readings are mine. So is leaving the trader's price off the tick grid, which keeps the comparison with the solver to one change.
+
+## Comparison with the replay
+
+The tick model is a secondary, outside the Holm correction, and no verdict rests on it. In each arm, under the front rule, take the cells the mid change count flags, a mean below one change per window. For each flagged cell (a symbol at one delay, LC averaged over its test days) I compute $e_{MS} = |\mathrm{LC}_{meas} - \mathrm{LC}_{MS}|$ with the programme's LC from the tests, $e_{tick} = |\mathrm{LC}_{meas} - \mathrm{LC}_{tick}|$, and $d = e_{MS} - e_{tick}$. I report the median of d across flagged cells, with a 95% bootstrap interval that resamples whole symbols, 2,000 draws with seed 20261128, and the share of flagged cells where the tick model is closer. The tick model is called closer if the interval sits above zero, the Brownian model closer if it sits below, and neither otherwise. Beside it goes H1's slope with no intercept, measured LC on tick LC across the flagged cells, next to the same slope on Brownian LC over the same cells. The unflagged cells get the same numbers, reported beside. Cells with r at or above 0.40 count here, since neither model value needs the closed form.
+
+Beside the tick model's own LC goes the value under tick dynamics of the premia the replay's trader actually uses, the Brownian ones, against the same $\bar h_0$, so that a gap between the two shows how much of any difference comes from the policy rather than the price.
+
+## Checks
+
+"Both countings" means Section 3 and Figure 6. Goldman means the model check's σ, δ and μ with T = 10 s. Brownian LC is the solver under rule A, `arrivals.solve(..., arrivals="poisson")`.
+
+- K1, no jumps: with λ = 0 the tick LC equals the solver's LC with σ at zero under rule A, `arrivals.lc0(mu_dt, n, counting, "poisson")`, within $10^{-12}$, at Goldman μ and the six delays, both countings.
+- K2, many small jumps: at Goldman σ, δ and μ and Δt of 100 and 500 ms, one step jumps with $h = \sigma/\sqrt{\lambda}$ and $\lambda\Delta t$ of 10, 100, 1,000 and 10,000. The gap to Brownian LC falls along that list under both countings and is below 0.002 at 10,000.
+- K3, delay to zero: at four settings of (λ per second, $h/\delta$, μ per second) with one step jumps, (0.5, 0.8, 0.12), (0.5, 30, 3.8), (3.5, 0.8, 3.8) and (3.5, 30, 0.12), so q is zero in two and one half in two, LC under Section 3 falls strictly along Δt of 1, 0.1 and 0.01 ms and is below $10^{-3}$ at 0.01 ms. I report the slope of log LC on log Δt over those three delays without a pass rule, since a jump price should make it near 1 rather than near 1/2.
+- K4, monotone in delay: on the grid λ in 0.5, 3.5 and 20 per second, $h/\delta$ in 0.1, 1 and 30, μ in 0.1 and 4 per second, LC under Section 3 doesn't fall from one delay to the next over 1, 10, 50, 100, 250 and 500 ms, allowing $10^{-9}$. A failure here would be a finding about the model, as B2 was, and gets reported with where it happens.
+- K5, any μΔt: at μΔt of 0.5, $\ln 2$, 0.9, 0.99, 1, 1.01, 1.5 and 1.88 (Δt 500 ms, λ 3.5 per second, $h/\delta$ of 1), the programme returns a finite LC in [0, 1] under both countings, and LC changes by less than 0.01 between consecutive values from 0.99 to 1.01. There is no table here, so every cell is solved directly.
+- K6, the candidate set: at 300 random slots (h, δ, λΔt, p and the next slot's value drawn at random), the best value over the candidate set is at least the best over a grid of 20,001 prices spanning the support, and the best over the grid with the candidates added never beats it by more than $10^{-12}$.
+- K7, simulation: the trader follows the programme's premia against a simulated jump bid and simulated buyers, 400,000 paths at each of three points, Δt of 500 ms with one step jumps (λ 3.5, $h/\delta$ 1, μ 0.12), Δt of 100 ms with a law over 1 to 6 steps of h = δ/2 with weights in proportion to 1/k (λ 3.5, μ 3.8), and Δt of 500 ms with μΔt of 1.88. The mean sale price over the starting bid is within 3 standard errors of $h_0$ at each point, Figure 6 counting.
+- K8, nothing old moves: msdp/core.py, msdp/arrivals.py and msdp/model.py are byte identical to the commit before this work, and every existing solver test still passes.
+
+Seeds start at 20261227.
+
+## What I'll do with the result
+
+Put the tick model beside the Brownian LC on the three symbol days at the six delays as build day numbers, and add it to the preregistration draft as a secondary with the comparison above. A failure in the new code gets fixed and every check rerun, both runs reported. A failure that comes from the model stays as a finding.
+
+## Deviations
+
+None yet.
