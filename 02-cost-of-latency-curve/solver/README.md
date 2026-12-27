@@ -84,8 +84,8 @@ On two shared cores, so read these as rough. Solving one symbol day directly at 
 - The solver is exact for the model, nothing more. A Brownian bid, a fixed spread, buyers who ignore prices and one trader. That is the model being tested, so it can't be fixed here. The tick model above swaps the Brownian bid for one that jumps.
 - The table covers $r$ from 0.001<!--nc--> to 50<!--nc--> and $\mu T$ from 0.001<!--nc--> to 1,000<!--nc--> or $n/2$, whichever is smaller, at the six delays of the draft. Anything else needs a direct solve, which `msdp.model` does on its own.
 - Cells with $\mu\Delta t \ge 1$ are outside the model as written and `core.solve` refuses them. Fixed for 02 by rule A, $1 - e^{-\mu\Delta t}$ per slot (c10e5bc), which a simulation with buyers arriving in continuous time agrees with ([checks](PREDICTIONS_fill_chance.md), [results](results/fill_chance.json)). That rule raises Goldman's LC at 500<!--nc--> ms by 0.016<!--c:fc.g500.gap-->, about 6.6%<!--c:fc.g500.rel--> of it, and the change shrinks like Δt, so the closed form doesn't move.
-- I don't have a worked explanation for either failing check yet, only the simulation showing the solver is right about its model there. Plan: try one before the lock, 2027-01-10 to 01-13.
-- The tick model's jump size and the value it's measured against are open. Plan: settled in the preregistration, by 2027-01-13.
+- I don't have a worked explanation for either failing check yet, only the simulation showing the solver is right about its model there. I'll try one before the lock, 2027-01-10 to 01-13.
+- The tick model's jump size and the value it's measured against are open. They get settled in the preregistration, by 2027-01-13.
 
 ## Rerunning
 

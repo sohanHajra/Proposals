@@ -284,6 +284,6 @@ No downloads today. Tardis still has me over its free limit, so everything here 
 | 2026-12-27 | NYSE start of day read from docs | Plan: the first NYSE build day file, 2027-01-02 to 01-05 |
 
 - *Limits and gaps*
-  - *Fell short:* the tick model is three symbol days, two of them BTCUSDT. Plan: the drawn symbols' build days, from 2026-12-28. Its jump size and its value without latency are left open. Plan: settled before the lock, by 2027-01-13. Its Poisson gaps between jumps aren't what Kirilenko, Sowers and Meng's queues give. Plan: check the gaps on the drawn symbols' build days against an exponential and report it, Phase 3<!--nc-->.
+  - *Fell short:* the tick model is three symbol days, two of them BTCUSDT, and the drawn symbols' build days follow from 2026-12-28. Its jump size and its value without latency are left open until the preregistration, by 2027-01-13. Its Poisson gaps between jumps aren't what Kirilenko, Sowers and Meng's queues give, so I'll check the gaps on the drawn symbols' build days against an exponential and report it, Phase 3<!--nc-->.
   - *Can't be fixed here:* the slot model checks an order only when it lands, and that is Moallemi and Sağlam's structure, the thing being tested. The value inside the slot model is reported beside (D.5) so the gap stays visible.
   - *More resources:* none needed for the model. More symbol days wait on the free Tardis limit, measured on 2026-12-28.

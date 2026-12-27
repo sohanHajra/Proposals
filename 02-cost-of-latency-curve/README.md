@@ -33,17 +33,17 @@ The catch is who those symbols are. Of the 154<!--c:s0.thu.busy.symbols--> busie
 Each limit says how it ends, fixed, planned with a date, or why it can't be fixed. The full list, entry by entry, is in the [lab notebook](LAB_NOTEBOOK.md) under 2026-12-27.
 
 From Step 0
-- Whether the cost of latency is big enough to measure above the noise, since thin books mean few fills. Plan: the noise floor on the build days before the lock, by 2027-01-19.
-- More than one venue, or more than two days. Plan: Nasdaq and NYSE arms from 2027-01-02, and the two days are now build days, never test days. A second crypto venue would come after release.
-- Exact tick sizes, inferred from the prices seen that day. Plan: checked against Binance's contract data when the symbols are drawn, 2026-12-28.
+- Whether the cost of latency is big enough to measure above the noise, since thin books mean few fills. The noise floor on the build days answers it before the lock, by 2027-01-19.
+- More than one venue, or more than two days. The Nasdaq and NYSE arms start with the first equity build day, bought 2027-01-02 to 01-05, and the two days are now build days, never test days. A second crypto venue would come after release.
+- Exact tick sizes, inferred from the prices seen that day. They get checked against Binance's contract data when the symbols are drawn, 2026-12-28.
 - The order of events in git. I wrote the rules before running anything but committed them afterwards. Can't be fixed, it's history.
 
 From the build so far
-- On the crypto build days the mid changes less than once per delay window on average in all but one cell and then jumps, so the Brownian bid in the model may be the wrong yardstick at short delays. Worked on: a tick model beside it ([spec](solver/PREDICTIONS_tick.md), 3e60166, e96ea74). Its jump size and the value it's measured against are open until the preregistration, by 2027-01-13.
-- σ, μ and the mid change counts cover three symbol days, not the drawn 60<!--nc-->. Plan: the drawn symbols' files from 2026-12-28, as fast as the free Tardis limit allows. A paid plan is well past the 02 budget.
+- On the crypto build days the mid changes less than once per delay window on average in all but one cell and then jumps, so the Brownian bid in the model may be the wrong yardstick at short delays. Worked on with a tick model beside it ([spec](solver/PREDICTIONS_tick.md), 3e60166, e96ea74). Its jump size and the value it's measured against are open until the preregistration, by 2027-01-13.
+- σ, μ and the mid change counts cover three symbol days, not the drawn 60<!--nc-->. The drawn symbols' files come from 2026-12-28, as fast as the free Tardis limit allows. A paid plan is well past the 02 budget.
 - The taker order count can merge two orders in one millisecond. Can't be fixed with the free files, which carry no order id.
-- NYSE's start of day is read from Databento's docs only. Plan: the first NYSE build day file, 2027-01-02 to 01-05.
-- The two failing solver checks, B2 and B5, are found but not explained. Plan: a worked explanation before the lock, 2027-01-10 to 01-13.
+- NYSE's start of day is read from Databento's docs only. The first NYSE build day file settles it, 2027-01-02 to 01-05.
+- The two failing solver checks, B2 and B5, are found but not explained. I'll try for a worked explanation before the lock, 2027-01-10 to 01-13.
 
 ## Rerunning Step 0
 
