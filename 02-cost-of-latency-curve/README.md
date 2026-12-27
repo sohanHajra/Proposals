@@ -39,7 +39,7 @@ From Step 0
 - The order of events in git. I wrote the rules before running anything but committed them afterwards. Can't be fixed, it's history.
 
 From the build so far
-- On the crypto build days the mid changes less than once per delay window on average in all but one cell and then jumps, so the Brownian bid in the model may be the wrong yardstick at short delays. Worked on with a tick model beside it ([spec](solver/PREDICTIONS_tick.md), 3e60166, e96ea74). Its jump size and the value it's measured against are open until the preregistration, by 2027-01-13.
+- On the crypto build days the mid changes less than once per delay window on average in all but one cell and then jumps, so the Brownian bid in the model may be the wrong yardstick at short delays. Worked on with a tick model beside it ([spec](solver/PREDICTIONS_tick.md), 3e60166, e96ea74). Its jump law is now the day's own mid changes. The value it's measured against is still open, since Moallemi and Sağlam's value without latency only holds up when buyers are also timed inside the slot ([results](solver/results/tick_slot_models.json)). Decided before the preregistration, by 2027-01-13.
 - σ, μ and the mid change counts cover three symbol days, not the drawn 60<!--nc-->. The drawn symbols' files come from 2026-12-28, as fast as the free Tardis limit allows. A paid plan is well past the 02 budget.
 - The taker order count can merge two orders in one millisecond. Can't be fixed with the free files, which carry no order id.
 - NYSE's start of day is read from Databento's docs only. The first NYSE build day file settles it, 2027-01-02 to 01-05.
