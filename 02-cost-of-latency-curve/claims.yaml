@@ -587,3 +587,85 @@ bi.btc.nov.zero500:
   path: by_delay.500.mid_changes.share_zero
   value: 0.96
   tol: 0.005
+b2.btc.oct.mu:
+  file: results/build_inputs_v2/2026-10-01_BTCUSDT.json
+  path: mu_buy_per_s
+  value: 3.77
+  tol: 0.005
+b2.btc.nov.mu:
+  file: results/build_inputs_v2/2026-11-01_BTCUSDT.json
+  path: mu_buy_per_s
+  value: 1.94
+  tol: 0.005
+b2.me.mu:
+  file: results/build_inputs_v2/2026-10-01_MEUSDT.json
+  path: mu_buy_per_s
+  value: 0.118
+  tol: 0.0005
+b2.btc.oct.mudt100:
+  file: results/build_inputs_v2/2026-10-01_BTCUSDT.json
+  path: by_delay.100.mu_dt
+  value: 0.38
+  tol: 0.005
+b2.btc.oct.mudt250:
+  file: results/build_inputs_v2/2026-10-01_BTCUSDT.json
+  path: by_delay.250.mu_dt
+  value: 0.94
+  tol: 0.005
+b2.btc.oct.mudt500:
+  file: results/build_inputs_v2/2026-10-01_BTCUSDT.json
+  path: by_delay.500.mu_dt
+  value: 1.88
+  tol: 0.005
+b2.btc.nov.mudt500:
+  file: results/build_inputs_v2/2026-11-01_BTCUSDT.json
+  path: by_delay.500.mu_dt
+  value: 0.97
+  tol: 0.005
+b2.btc.oct.nonmono:
+  file: results/build_inputs_v2/2026-10-01_BTCUSDT.json
+  path: orders_not_monotone.buy
+  value: 0.1
+  tol: 0.05
+  scale: 100
+  unit: "%"
+b2.btc.oct.mean500:
+  file: results/build_inputs_v2/2026-10-01_BTCUSDT.json
+  path: by_delay.500.mid_changes.mean
+  value: 1.81
+  tol: 0.005
+b2.btc.oct.any500:
+  file: results/build_inputs_v2/2026-10-01_BTCUSDT.json
+  path: by_delay.500.mid_changes.share_any
+  value: 0.17
+  tol: 0.005
+b2.btc.oct.mean250:
+  file: results/build_inputs_v2/2026-10-01_BTCUSDT.json
+  path: by_delay.250.mid_changes.mean
+  value: 0.96
+  tol: 0.005
+b2.btc.nov.mean500:
+  file: results/build_inputs_v2/2026-11-01_BTCUSDT.json
+  path: by_delay.500.mid_changes.mean
+  value: 0.43
+  tol: 0.005
+b2.btc.nov.any500:
+  file: results/build_inputs_v2/2026-11-01_BTCUSDT.json
+  path: by_delay.500.mid_changes.share_any
+  value: 0.041
+  tol: 0.0005
+b2.me.mean500:
+  file: results/build_inputs_v2/2026-10-01_MEUSDT.json
+  path: by_delay.500.mid_changes.mean
+  value: 0.26
+  tol: 0.005
+b2.me.any500:
+  file: results/build_inputs_v2/2026-10-01_MEUSDT.json
+  path: by_delay.500.mid_changes.share_any
+  value: 0.16
+  tol: 0.005
+pr.eligible:
+  file: results/probe/l2_probe_2026-10-01.json
+  path: estimate.per_day.2026-10-01.eligible_with_size
+  value: 599
+  tol: 0.5

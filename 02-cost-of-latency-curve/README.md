@@ -4,7 +4,7 @@ Does the cost of latency on real order books follow Moallemi and Sağlam (2013)?
 
 ## Status
 
-🟡 In progress. The feasibility check (Step 0) is done. No preregistration yet and no test data opened.
+🟡 In progress. The feasibility check (Step 0) is done and the replay is being built. No preregistration yet and no test data opened. Updated 2026-12-27.
 
 - [Proposal](PROPOSAL.md)
 - [Literature review](LITERATURE_REVIEW.md)
@@ -13,7 +13,7 @@ Does the cost of latency on real order books follow Moallemi and Sağlam (2013)?
 - [Integrity log](INTEGRITY_LOG.md)
 - [Model check](model-check/README.md), with its [predictions](model-check/PREDICTIONS.md) written before any simulation code
 - [Solver](solver/README.md), the exact model for any parameters, with its [checks](solver/PREDICTIONS.md) written before the code
-- [Replay](replay/README.md), being built, starting with the book and a check of how much memory and time a day takes
+- [Replay](replay/README.md), being built on build days only. So far the book, the Tardis loaders, the queue rules from 01 and the build day inputs
 
 ## Step 0. Is there anything to test?
 

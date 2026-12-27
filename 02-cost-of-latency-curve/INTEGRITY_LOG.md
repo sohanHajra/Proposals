@@ -163,3 +163,13 @@ What I found when I went back over each piece of work, what I fixed, and what is
 - **Found and fixed:** The first probe runs ran with other jobs on the second core and before the code was committed. All reported runs were redone one after another at the commit the results carry. The early timings are mentioned in the notebook only as a reason the numbers are rough.
 - **Checked, logic:** The rebuilt MEUSDT book gives Step 0's time weighted spread to within 0.01%<!--nc-->, and the build day runner gives Step 0's σ and δ for BTCUSDT exactly, so both paths agree with code that was checked before.
 - **Open, logic:** The whole run estimate scales one 10.7<!--nc--> MB file up to files a hundred times larger, and the per setting work in the probe is a stand in. μ counts every row of the trades file, and I haven't checked whether Tardis rows are single fills or aggregated taker orders, which changes $\mu\Delta t$.
+
+## 2026-12-27 · μ per taker order, the mean flag, the draw code, loaders and queue rules
+
+- **Checked, source:** What a Tardis trades row is comes from two places I read today, the binance-futures data page and the CSV data types page on docs.tardis.dev, and from the files themselves (consecutive trade ids, several fills in one millisecond at one price). I didn't read Binance's own stream docs for the futures trade stream.
+- **Checked, bias:** The taker order rule and the mean flag were written in my plan file before either was run, and both were agreed the evening before. The mean flag is a change made after seeing the build days and is labelled that way in the notebook. Neither was tuned on what it produced; the mean flag still marks all but one cell, and I kept it.
+- **Checked, logic:** The rerun gives the same σ and δ as the 2026-12-26 files and the same row count μ, so only the counting changed. The queue functions give the same fills as 01's passive leg on every random path in the test, with the three rules disagreeing on a good share of them, so the check isn't trivial.
+- **Open, logic:** The taker order rule merges two same side orders that land in one millisecond. The price check catches only merges that show in prices, so the real merge rate is unknown.
+- **Open, design:** The symbol draw is held until the group split, the random procedure and the place of stock, ETF and commodity perpetuals are settled. Nothing was drawn, so no symbol was seen in a draw.
+- **Open, source:** NYSE Integrated's start of day is read from Databento docs that describe CME, ICE and a 2024 note, not from a NYSE file.
+- **Found and fixed:** A readme line had a doubled word after an edit; fixed.
