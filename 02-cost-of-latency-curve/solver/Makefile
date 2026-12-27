@@ -39,6 +39,10 @@ fill_chance:
 tick:
 	$(PY) tick_checks.py
 
+# the check on (D.5) with four slot models, then results/tick_slot_models.json
+tick_slots:
+	$(PY) tick_slot_checks.py
+
 all: test table checks followup
 
-.PHONY: env test table checks repeat followup fill_chance tick all
+.PHONY: env test table checks repeat followup fill_chance tick tick_slots all
