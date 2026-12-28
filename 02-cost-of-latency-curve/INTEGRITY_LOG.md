@@ -200,3 +200,13 @@ What I found when I went back over each piece of work, what I fixed, and what is
 - **Checked, data:** Only build day files came down, each with its manifest row committed before anything read it. No held out, forward or test day was downloaded or opened.
 - **Checked, logic:** array_split on 505<!--nc--> gives five groups of 51<!--nc--> then five of 50<!--nc-->, so the short groups sit at the high r end, as settled. The BTCUSDT probe ran alone on the machine; the downloads started after it.
 - **Open, data:** 65<!--nc--> crypto symbols list a different tick today than Step 0 inferred. Not acted on; the replay infers its own tick per day.
+
+## 2026-12-28 (afternoon) · drawn symbols' inputs, tick model on them, first engine
+
+- **Checked, bias:** What each run would report went down before it ran, in my plan notes for the inputs and under Deviations in PREDICTIONS_tick.md for the tick model, with no pass rules to tune. The summary scripts were committed before they read any results. One extra statistic I'd drafted for the tick summary, a ratio of path to net, was taken out before it ran because it wasn't in the list I'd fixed.
+- **Checked, data:** Only the 240<!--nc--> build day files of the drawn symbols were read, each through its committed manifest row. No held out, forward or test day was downloaded or opened.
+- **Checked, logic:** The streamed inputs reproduce build_inputs_v3 on MEUSDT exactly when given the same tick, which is now a test. The tick runner's net values equal results/tick to the last digit. The engine matches a hand worked Section 3 trader on every one of 120<!--nc--> simulated paths, with crosses, buyer fills, a skipped slot, a market order and horizon sales among them.
+- **Found and fixed:** The recovery pass rule as drafted would fail a correct engine most of the time. Caught while writing it down, before any recovery run. A fix is proposed in RECOVERY_TEST.md and waits on a decision, so nothing has run on it.
+- **Closed, data:** The listed tick sizes fit every level price of the drawn symbols on both build days, which settles the open tick item from this morning for them.
+- **Open, design:** The size of one unit, and whether a bid moving through a resting order fills it. Both before the lock.
+- **Noted:** The tick_v2 and tick_draw stamps say "+changes" because the replay README was edited but not committed while they ran. No code file differed from 8a72537.

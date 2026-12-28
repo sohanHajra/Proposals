@@ -1195,3 +1195,150 @@ tp.windows:
   path: windows_needed_at_most
   value: 5
   tol: 0.5
+bi4.loaded:
+  file: results/build_inputs_v4/summary.json
+  path: loaded
+  value: 120
+  tol: 0.5
+bi4.mudt1.500:
+  file: results/build_inputs_v4/summary.json
+  path: by_delay.500.mu_dt_at_or_above_1
+  value: 1
+  tol: 0.5
+bi4.mudt1.250:
+  file: results/build_inputs_v4/summary.json
+  path: by_delay.250.mu_dt_at_or_above_1
+  value: 0
+  tol: 0.5
+bi4.ln2.500:
+  file: results/build_inputs_v4/summary.json
+  path: by_delay.500.mu_dt_above_ln2
+  value: 2
+  tol: 0.5
+bi4.ksm.cells:
+  file: results/build_inputs_v4/summary.json
+  path: ksm_flagged_cells
+  value: 715
+  tol: 0.5
+bi4.ksm.all:
+  file: results/build_inputs_v4/summary.json
+  path: cells
+  value: 720
+  tol: 0.5
+bi4.ksm.500:
+  file: results/build_inputs_v4/summary.json
+  path: by_delay.500.ksm_flagged
+  value: 116
+  tol: 0.5
+bi4.ksm.100:
+  file: results/build_inputs_v4/summary.json
+  path: by_delay.100.ksm_flagged
+  value: 120
+  tol: 0.5
+bi4.spearman:
+  file: results/build_inputs_v4/summary.json
+  path: r_vs_draw.spearman_60
+  value: 0.9999
+  tol: 0.00005
+bi4.ratio.min:
+  file: results/build_inputs_v4/summary.json
+  path: r_vs_draw.ratio_v4_over_step0.min
+  value: 0.998
+  tol: 0.0005
+bi4.ratio.max:
+  file: results/build_inputs_v4/summary.json
+  path: r_vs_draw.ratio_v4_over_step0.max
+  value: 1.004
+  tol: 0.0005
+bi4.cpu:
+  file: results/build_inputs_v4/summary.json
+  path: compute.cpu_s_total
+  value: 160
+  tol: 5
+bi4.peak:
+  file: results/build_inputs_v4/summary.json
+  path: compute.peak_rss_mb.2026-11-01
+  value: 1.9
+  tol: 0.05
+  scale: 0.001
+bi4.slowest:
+  file: results/build_inputs_v4/summary.json
+  path: compute.slowest_symbol_day.cpu_s
+  value: 20
+  tol: 0.5
+td.path.neg:
+  file: results/tick_draw/summary.json
+  path: by_slot.path.tick_optimal.negative_cells
+  value: 0
+  tol: 0.5
+td.net.neg:
+  file: results/tick_draw/summary.json
+  path: by_slot.net.tick_optimal.negative_cells
+  value: 0
+  tol: 0.5
+td.cells:
+  file: results/tick_draw/summary.json
+  path: by_slot.path.tick_optimal.cells
+  value: 1440
+  tol: 0.5
+td.path.1:
+  file: results/tick_draw/summary.json
+  path: by_slot.path.tick_optimal.median_section3.1.both_days
+  value: 0.00010
+  tol: 0.000005
+td.net.1:
+  file: results/tick_draw/summary.json
+  path: by_slot.net.tick_optimal.median_section3.1.both_days
+  value: 0.00016
+  tol: 0.000005
+td.path.500:
+  file: results/tick_draw/summary.json
+  path: by_slot.path.tick_optimal.median_section3.500.both_days
+  value: 0.051
+  tol: 0.0005
+td.net.500:
+  file: results/tick_draw/summary.json
+  path: by_slot.net.tick_optimal.median_section3.500.both_days
+  value: 0.080
+  tol: 0.0005
+td.path.bp1:
+  file: results/tick_draw/summary.json
+  path: by_slot.path.brownian_premia.median_section3.1.both_days
+  value: 0.028
+  tol: 0.0005
+td.net.bp1:
+  file: results/tick_draw/summary.json
+  path: by_slot.net.brownian_premia.median_section3.1.both_days
+  value: 0.028
+  tol: 0.0005
+td.path.bp500:
+  file: results/tick_draw/summary.json
+  path: by_slot.path.brownian_premia.median_section3.500.both_days
+  value: 0.25
+  tol: 0.005
+td.net.bp500:
+  file: results/tick_draw/summary.json
+  path: by_slot.net.brownian_premia.median_section3.500.both_days
+  value: 0.28
+  tol: 0.005
+td.bm.1:
+  file: results/tick_draw/summary.json
+  path: brownian_lc_median_section3_both_days.1
+  value: 0.028
+  tol: 0.0005
+td.bm.500:
+  file: results/tick_draw/summary.json
+  path: brownian_lc_median_section3_both_days.500
+  value: 0.37
+  tol: 0.005
+td.cpu:
+  file: results/tick_draw/summary.json
+  path: compute.cpu_s_total
+  value: 34
+  tol: 0.5
+  scale: 0.016666666666666666
+tv2.btc10.path500:
+  file: results/tick_v2/2026-10-01_BTCUSDT.json
+  path: by_delay.500.tick.measured_jumps.path.lc.section3
+  value: 0.113
+  tol: 0.0005
