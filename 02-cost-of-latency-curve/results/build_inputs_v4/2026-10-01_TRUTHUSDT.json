@@ -1,0 +1,226 @@
+{
+ "day": "2026-10-01",
+ "symbol": "TRUTHUSDT",
+ "mid_from": "incremental_book_L2",
+ "tick": 1e-06,
+ "tick_from": "exchangeInfo tickSize",
+ "l2_prices_off_grid": 0,
+ "off_grid_flag": false,
+ "book": {
+  "dropped": 152,
+  "resets": 4,
+  "crossed": 0
+ },
+ "touch_rows": 235305,
+ "trade_rows": 18065,
+ "sigma_per_sqrt_s": 2.536595578650665e-07,
+ "sigma_day_1m": 7.456037821792758e-05,
+ "delta": 1.6855510209090986e-06,
+ "mu_buy_per_s": 0.07383101851851852,
+ "mu_buy_rows_per_s": 0.12172453703703703,
+ "orders_not_monotone": {
+  "buy": 0.001254115065057219,
+  "sell": 0.000617093489663684
+ },
+ "lam_per_s": 0.09,
+ "mid_changes": {
+  "changes": 7776,
+  "lam_per_s": 0.09,
+  "median_ticks": 0.5,
+  "rms_ticks": 0.9966668989223066,
+  "share_half_tick": 0.7717335390946503,
+  "share_one_tick": 0.13155864197530864,
+  "share_up": 0.5230195473251029,
+  "share_same_sign_as_previous": 0.3392926045016077,
+  "sum_sq_per_s": 8.940104166666668e-14
+ },
+ "largest_distance_from_half_tick_grid": 3.637978807091713e-12,
+ "float_noise_changes_left_out": 6,
+ "jump_law_half_ticks": [
+  [
+   1,
+   6001
+  ],
+  [
+   2,
+   1023
+  ],
+  [
+   3,
+   309
+  ],
+  [
+   4,
+   187
+  ],
+  [
+   5,
+   89
+  ],
+  [
+   6,
+   63
+  ],
+  [
+   7,
+   30
+  ],
+  [
+   8,
+   21
+  ],
+  [
+   9,
+   14
+  ],
+  [
+   10,
+   15
+  ],
+  [
+   11,
+   6
+  ],
+  [
+   12,
+   7
+  ],
+  [
+   13,
+   3
+  ],
+  [
+   15,
+   2
+  ],
+  [
+   16,
+   1
+  ],
+  [
+   17,
+   2
+  ],
+  [
+   18,
+   1
+  ],
+  [
+   20,
+   1
+  ],
+  [
+   29,
+   1
+  ]
+ ],
+ "by_delay": {
+  "1": {
+   "r": 0.00475893012536787,
+   "mu_dt": 7.383101851851852e-05,
+   "mu_dt_above_ln2": false,
+   "mu_dt_at_or_above_1": false,
+   "mid_changes": {
+    "median": 0.0,
+    "mean": 0.0,
+    "share_zero": 1.0,
+    "share_any": 0.0,
+    "flag_mean_below_1": true
+   },
+   "ksm_flag": true
+  },
+  "10": {
+   "r": 0.015049058421753124,
+   "mu_dt": 0.0007383101851851852,
+   "mu_dt_above_ln2": false,
+   "mu_dt_at_or_above_1": false,
+   "mid_changes": {
+    "median": 0.0,
+    "mean": 0.0005439940739368967,
+    "share_zero": 0.9994560059260631,
+    "share_any": 0.0005439940739369042,
+    "flag_mean_below_1": true
+   },
+   "ksm_flag": true
+  },
+  "50": {
+   "r": 0.033650717628405685,
+   "mu_dt": 0.0036915509259259262,
+   "mu_dt_above_ln2": false,
+   "mu_dt_at_or_above_1": false,
+   "mid_changes": {
+    "median": 0.0,
+    "mean": 0.0036343433875784164,
+    "share_zero": 0.9965739947683974,
+    "share_any": 0.0034260052316026357,
+    "flag_mean_below_1": true
+   },
+   "ksm_flag": true
+  },
+  "100": {
+   "r": 0.04758930125367872,
+   "mu_dt": 0.0073831018518518525,
+   "mu_dt_above_ln2": false,
+   "mu_dt_at_or_above_1": false,
+   "mid_changes": {
+    "median": 0.0,
+    "mean": 0.017430959049978007,
+    "share_zero": 0.9842820435658233,
+    "share_any": 0.015717956434176727,
+    "flag_mean_below_1": true
+   },
+   "ksm_flag": true
+  },
+  "250": {
+   "r": 0.07524529210876563,
+   "mu_dt": 0.01845775462962963,
+   "mu_dt_above_ln2": false,
+   "mu_dt_at_or_above_1": false,
+   "mid_changes": {
+    "median": 0.0,
+    "mean": 0.033808652978078196,
+    "share_zero": 0.9732401212991042,
+    "share_any": 0.0267598787008958,
+    "flag_mean_below_1": true
+   },
+   "ksm_flag": true
+  },
+  "500": {
+   "r": 0.10641291260494158,
+   "mu_dt": 0.03691550925925926,
+   "mu_dt_above_ln2": false,
+   "mu_dt_at_or_above_1": false,
+   "mid_changes": {
+    "median": 0.0,
+    "mean": 0.05456144818167087,
+    "share_zero": 0.9607514062825528,
+    "share_any": 0.039248593717447156,
+    "flag_mean_below_1": true
+   },
+   "ksm_flag": true
+  }
+ },
+ "cpu_s": 0.21282265299999992,
+ "wall_s": 0.456209659576416,
+ "peak_rss_mb_so_far": 356.79296875,
+ "provenance": {
+  "code_commit": "f8f8f76",
+  "inputs": [
+   {
+    "file": "binance-futures_incremental_book_L2_2026-10-01_TRUTHUSDT.csv.gz",
+    "sha256": "6d26fc3f25f24826d94d5db97b0a8f02806c5934a1468fb562b5dc1b096f7808",
+    "manifest": "data/MANIFEST.md"
+   },
+   {
+    "file": "binance-futures_trades_2026-10-01_TRUTHUSDT.csv.gz",
+    "sha256": "d775fabf1d09c6d0a072c0bc11afd07a901bd626586905d4e186c20d297175c4",
+    "manifest": "data/MANIFEST.md"
+   },
+   {
+    "file": "fapi_v1_exchangeInfo_2026-12-28T182024Z.json",
+    "sha256": "5d78bf1df7b010229fd362bac3344e15901438059fcdf20733160ee5fd7238ca",
+    "manifest": "data/MANIFEST.md"
+   }
+  ]
+ }
+}

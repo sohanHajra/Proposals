@@ -1,0 +1,170 @@
+{
+ "day": "2026-11-01",
+ "symbol": "SPELLUSDT",
+ "mid_from": "incremental_book_L2",
+ "tick": 1e-07,
+ "tick_from": "exchangeInfo tickSize",
+ "l2_prices_off_grid": 0,
+ "off_grid_flag": false,
+ "book": {
+  "dropped": 119,
+  "resets": 1,
+  "crossed": 0
+ },
+ "touch_rows": 272607,
+ "trade_rows": 32842,
+ "sigma_per_sqrt_s": 6.539587426107524e-09,
+ "sigma_day_1m": 1.922238278674107e-06,
+ "delta": 1.0040961675896891e-07,
+ "mu_buy_per_s": 0.2704976851851852,
+ "mu_buy_rows_per_s": 0.3107986111111111,
+ "orders_not_monotone": {
+  "buy": 0.0,
+  "sell": 0.0
+ },
+ "lam_per_s": 0.006111111111111111,
+ "mid_changes": {
+  "changes": 528,
+  "lam_per_s": 0.006111111111111111,
+  "median_ticks": 1.0,
+  "rms_ticks": 0.908190842312675,
+  "share_half_tick": 0.3125,
+  "share_one_tick": 0.6647727272727273,
+  "share_up": 0.4564393939393939,
+  "share_same_sign_as_previous": 0.41935483870967744,
+  "sum_sq_per_s": 5.0405092592592584e-17
+ },
+ "largest_distance_from_half_tick_grid": 2.2737367544323206e-13,
+ "float_noise_changes_left_out": 0,
+ "jump_law_half_ticks": [
+  [
+   1,
+   165
+  ],
+  [
+   2,
+   351
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   4,
+   7
+  ],
+  [
+   5,
+   1
+  ]
+ ],
+ "by_delay": {
+  "1": {
+   "r": 0.0020595628080066993,
+   "mu_dt": 0.0002704976851851852,
+   "mu_dt_above_ln2": false,
+   "mu_dt_at_or_above_1": false,
+   "mid_changes": {
+    "median": 0.0,
+    "mean": 0.0,
+    "share_zero": 1.0,
+    "share_any": 0.0,
+    "flag_mean_below_1": true
+   },
+   "ksm_flag": true
+  },
+  "10": {
+   "r": 0.006512909457473243,
+   "mu_dt": 0.002704976851851852,
+   "mu_dt_above_ln2": false,
+   "mu_dt_at_or_above_1": false,
+   "mid_changes": {
+    "median": 0.0,
+    "mean": 1.1574341998657377e-05,
+    "share_zero": 0.9999884256580014,
+    "share_any": 1.1574341998610294e-05,
+    "flag_mean_below_1": true
+   },
+   "ksm_flag": true
+  },
+  "50": {
+   "r": 0.014563308278211446,
+   "mu_dt": 0.013524884259259259,
+   "mu_dt_above_ln2": false,
+   "mu_dt_at_or_above_1": false,
+   "mid_changes": {
+    "median": 0.0,
+    "mean": 0.00023148683997314753,
+    "share_zero": 0.9997685131600269,
+    "share_any": 0.00023148683997309405,
+    "flag_mean_below_1": true
+   },
+   "ksm_flag": true
+  },
+  "100": {
+   "r": 0.020595628080066996,
+   "mu_dt": 0.027049768518518518,
+   "mu_dt_above_ln2": false,
+   "mu_dt_at_or_above_1": false,
+   "mid_changes": {
+    "median": 0.0,
+    "mean": 0.0004976967059422672,
+    "share_zero": 0.9995023032940578,
+    "share_any": 0.000497696705942241,
+    "flag_mean_below_1": true
+   },
+   "ksm_flag": true
+  },
+  "250": {
+   "r": 0.03256454728736621,
+   "mu_dt": 0.0676244212962963,
+   "mu_dt_above_ln2": false,
+   "mu_dt_at_or_above_1": false,
+   "mid_changes": {
+    "median": 0.0,
+    "mean": 0.0015509618278200885,
+    "share_zero": 0.9985532072501678,
+    "share_any": 0.0014467927498321709,
+    "flag_mean_below_1": true
+   },
+   "ksm_flag": true
+  },
+  "500": {
+   "r": 0.046053224426333285,
+   "mu_dt": 0.1352488425925926,
+   "mu_dt_above_ln2": false,
+   "mu_dt_at_or_above_1": false,
+   "mid_changes": {
+    "median": 0.0,
+    "mean": 0.003113497997638834,
+    "share_zero": 0.9973494756823075,
+    "share_any": 0.0026505243176925264,
+    "flag_mean_below_1": true
+   },
+   "ksm_flag": true
+  }
+ },
+ "cpu_s": 0.454240514,
+ "wall_s": 0.8076038360595703,
+ "peak_rss_mb_so_far": 227.75,
+ "provenance": {
+  "code_commit": "f8f8f76",
+  "inputs": [
+   {
+    "file": "binance-futures_incremental_book_L2_2026-11-01_SPELLUSDT.csv.gz",
+    "sha256": "dfff81fc6cc1f7b206d8e0d8516c50c0ce67c9aff640b3e9d65966ca455cd8af",
+    "manifest": "data/MANIFEST.md"
+   },
+   {
+    "file": "binance-futures_trades_2026-11-01_SPELLUSDT.csv.gz",
+    "sha256": "0fc595018bee14f95b3741a429b5f3d62eb919f6a19bc9495a6b096c91d1006a",
+    "manifest": "data/MANIFEST.md"
+   },
+   {
+    "file": "fapi_v1_exchangeInfo_2026-12-28T182024Z.json",
+    "sha256": "5d78bf1df7b010229fd362bac3344e15901438059fcdf20733160ee5fd7238ca",
+    "manifest": "data/MANIFEST.md"
+   }
+  ]
+ }
+}

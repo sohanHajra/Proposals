@@ -1,0 +1,202 @@
+{
+ "day": "2026-10-01",
+ "symbol": "YGGUSDT",
+ "mid_from": "incremental_book_L2",
+ "tick": 1e-05,
+ "tick_from": "exchangeInfo tickSize",
+ "l2_prices_off_grid": 0,
+ "off_grid_flag": false,
+ "book": {
+  "dropped": 1084,
+  "resets": 4,
+  "crossed": 0
+ },
+ "touch_rows": 299280,
+ "trade_rows": 34558,
+ "sigma_per_sqrt_s": 3.930346971300995e-06,
+ "sigma_day_1m": 0.0011552813510136862,
+ "delta": 1.2543409294403877e-05,
+ "mu_buy_per_s": 0.11967592592592592,
+ "mu_buy_rows_per_s": 0.20693287037037036,
+ "orders_not_monotone": {
+  "buy": 0.00038684719535783365,
+  "sell": 0.0001315097317201473
+ },
+ "lam_per_s": 0.23375,
+ "mid_changes": {
+  "changes": 20196,
+  "lam_per_s": 0.23375,
+  "median_ticks": 0.5,
+  "rms_ticks": 0.8134131293468653,
+  "share_half_tick": 0.6419092889681125,
+  "share_one_tick": 0.3056050703109527,
+  "share_up": 0.5017330164388988,
+  "share_same_sign_as_previous": 0.4162911611785095,
+  "sum_sq_per_s": 1.5465856481481486e-11
+ },
+ "largest_distance_from_half_tick_grid": 9.094947017729282e-13,
+ "float_noise_changes_left_out": 6,
+ "jump_law_half_ticks": [
+  [
+   1,
+   12964
+  ],
+  [
+   2,
+   6172
+  ],
+  [
+   3,
+   720
+  ],
+  [
+   4,
+   182
+  ],
+  [
+   5,
+   67
+  ],
+  [
+   6,
+   55
+  ],
+  [
+   7,
+   17
+  ],
+  [
+   8,
+   8
+  ],
+  [
+   9,
+   5
+  ],
+  [
+   10,
+   3
+  ],
+  [
+   12,
+   1
+  ],
+  [
+   14,
+   1
+  ],
+  [
+   19,
+   1
+  ]
+ ],
+ "by_delay": {
+  "1": {
+   "r": 0.009908668474687021,
+   "mu_dt": 0.00011967592592592592,
+   "mu_dt_above_ln2": false,
+   "mu_dt_at_or_above_1": false,
+   "mid_changes": {
+    "median": 0.0,
+    "mean": 0.0001967638139771754,
+    "share_zero": 0.9998032361860228,
+    "share_any": 0.00019676381397715215,
+    "flag_mean_below_1": true
+   },
+   "ksm_flag": true
+  },
+  "10": {
+   "r": 0.03133396095951746,
+   "mu_dt": 0.0011967592592592594,
+   "mu_dt_above_ln2": false,
+   "mu_dt_at_or_above_1": false,
+   "mid_changes": {
+    "median": 0.0,
+    "mean": 0.002187550637746244,
+    "share_zero": 0.9978124493622538,
+    "share_any": 0.0021875506377462273,
+    "flag_mean_below_1": true
+   },
+   "ksm_flag": true
+  },
+  "50": {
+   "r": 0.07006486670980556,
+   "mu_dt": 0.005983796296296296,
+   "mu_dt_above_ln2": false,
+   "mu_dt_at_or_above_1": false,
+   "mid_changes": {
+    "median": 0.0,
+    "mean": 0.011088219634713766,
+    "share_zero": 0.989293733651242,
+    "share_any": 0.010706266348758042,
+    "flag_mean_below_1": true
+   },
+   "ksm_flag": true
+  },
+  "100": {
+   "r": 0.09908668474687021,
+   "mu_dt": 0.011967592592592592,
+   "mu_dt_above_ln2": false,
+   "mu_dt_at_or_above_1": false,
+   "mid_changes": {
+    "median": 0.0,
+    "mean": 0.026505243176925392,
+    "share_zero": 0.9750225699668974,
+    "share_any": 0.0249774300331026,
+    "flag_mean_below_1": true
+   },
+   "ksm_flag": true
+  },
+  "250": {
+   "r": 0.1566698047975873,
+   "mu_dt": 0.02991898148148148,
+   "mu_dt_above_ln2": false,
+   "mu_dt_at_or_above_1": false,
+   "mid_changes": {
+    "median": 0.0,
+    "mean": 0.06516354545244103,
+    "share_zero": 0.9434709136785574,
+    "share_any": 0.0565290863214426,
+    "flag_mean_below_1": true
+   },
+   "ksm_flag": true
+  },
+  "500": {
+   "r": 0.22156456275909336,
+   "mu_dt": 0.05983796296296296,
+   "mu_dt_above_ln2": false,
+   "mu_dt_at_or_above_1": false,
+   "mid_changes": {
+    "median": 0.0,
+    "mean": 0.12294266070973865,
+    "share_zero": 0.9015833699854163,
+    "share_any": 0.09841663001458367,
+    "flag_mean_below_1": true
+   },
+   "ksm_flag": true
+  }
+ },
+ "cpu_s": 0.35761415700000043,
+ "wall_s": 0.544227123260498,
+ "peak_rss_mb_so_far": 356.79296875,
+ "provenance": {
+  "code_commit": "f8f8f76",
+  "inputs": [
+   {
+    "file": "binance-futures_incremental_book_L2_2026-10-01_YGGUSDT.csv.gz",
+    "sha256": "6e373099f29b9e2e02a12f0d4c931a1033fc4c5f67fdb2235d3b85f149f27dff",
+    "manifest": "data/MANIFEST.md"
+   },
+   {
+    "file": "binance-futures_trades_2026-10-01_YGGUSDT.csv.gz",
+    "sha256": "cbf9f72713004bec08d6bbc883b5cd5bb291ffefbac8a4cf3dbab3f85e074c48",
+    "manifest": "data/MANIFEST.md"
+   },
+   {
+    "file": "fapi_v1_exchangeInfo_2026-12-28T182024Z.json",
+    "sha256": "5d78bf1df7b010229fd362bac3344e15901438059fcdf20733160ee5fd7238ca",
+    "manifest": "data/MANIFEST.md"
+   }
+  ]
+ }
+}

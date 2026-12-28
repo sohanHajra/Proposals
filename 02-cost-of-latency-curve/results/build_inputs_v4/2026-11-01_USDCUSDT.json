@@ -1,0 +1,162 @@
+{
+ "day": "2026-11-01",
+ "symbol": "USDCUSDT",
+ "mid_from": "incremental_book_L2",
+ "tick": 1e-06,
+ "tick_from": "exchangeInfo tickSize",
+ "l2_prices_off_grid": 0,
+ "off_grid_flag": false,
+ "book": {
+  "dropped": 36,
+  "resets": 1,
+  "crossed": 0
+ },
+ "touch_rows": 301569,
+ "trade_rows": 20699,
+ "sigma_per_sqrt_s": 4.78713553883882e-08,
+ "sigma_day_1m": 1.4071247279638216e-05,
+ "delta": 1.000000000032001e-06,
+ "mu_buy_per_s": 0.12244212962962962,
+ "mu_buy_rows_per_s": 0.12359953703703704,
+ "orders_not_monotone": {
+  "buy": 0.0,
+  "sell": 0.0
+ },
+ "lam_per_s": 4.6296296296296294e-05,
+ "mid_changes": {
+  "changes": 4,
+  "lam_per_s": 4.6296296296296294e-05,
+  "median_ticks": 2.5,
+  "rms_ticks": 5.431390245600108,
+  "share_half_tick": 0.0,
+  "share_one_tick": 0.5,
+  "share_up": 0.0,
+  "share_same_sign_as_previous": 1.0,
+  "sum_sq_per_s": 1.3657407407407404e-15
+ },
+ "largest_distance_from_half_tick_grid": 2.3283064365386963e-10,
+ "float_noise_changes_left_out": 0,
+ "jump_law_half_ticks": [
+  [
+   2,
+   2
+  ],
+  [
+   8,
+   1
+  ],
+  [
+   20,
+   1
+  ]
+ ],
+ "by_delay": {
+  "1": {
+   "r": 0.0015138251770183677,
+   "mu_dt": 0.00012244212962962963,
+   "mu_dt_above_ln2": false,
+   "mu_dt_at_or_above_1": false,
+   "mid_changes": {
+    "median": 0.0,
+    "mean": 0.0,
+    "share_zero": 1.0,
+    "share_any": 0.0,
+    "flag_mean_below_1": true
+   },
+   "ksm_flag": true
+  },
+  "10": {
+   "r": 0.004787135538685627,
+   "mu_dt": 0.0012244212962962962,
+   "mu_dt_above_ln2": false,
+   "mu_dt_at_or_above_1": false,
+   "mid_changes": {
+    "median": 0.0,
+    "mean": 0.0,
+    "share_zero": 1.0,
+    "share_any": 0.0,
+    "flag_mean_below_1": true
+   },
+   "ksm_flag": true
+  },
+  "50": {
+   "r": 0.010704360482006134,
+   "mu_dt": 0.006122106481481481,
+   "mu_dt_above_ln2": false,
+   "mu_dt_at_or_above_1": false,
+   "mid_changes": {
+    "median": 0.0,
+    "mean": 0.0,
+    "share_zero": 1.0,
+    "share_any": 0.0,
+    "flag_mean_below_1": true
+   },
+   "ksm_flag": true
+  },
+  "100": {
+   "r": 0.015138251770183676,
+   "mu_dt": 0.012244212962962962,
+   "mu_dt_above_ln2": false,
+   "mu_dt_at_or_above_1": false,
+   "mid_changes": {
+    "median": 0.0,
+    "mean": 0.0,
+    "share_zero": 1.0,
+    "share_any": 0.0,
+    "flag_mean_below_1": true
+   },
+   "ksm_flag": true
+  },
+  "250": {
+   "r": 0.023935677693428133,
+   "mu_dt": 0.030610532407407406,
+   "mu_dt_above_ln2": false,
+   "mu_dt_at_or_above_1": false,
+   "mid_changes": {
+    "median": 0.0,
+    "mean": 1.1574341998657377e-05,
+    "share_zero": 0.9999884256580014,
+    "share_any": 1.1574341998610294e-05,
+    "flag_mean_below_1": true
+   },
+   "ksm_flag": true
+  },
+  "500": {
+   "r": 0.03385016001863723,
+   "mu_dt": 0.06122106481481481,
+   "mu_dt_above_ln2": false,
+   "mu_dt_at_or_above_1": false,
+   "mid_changes": {
+    "median": 0.0,
+    "mean": 2.3148683997314753e-05,
+    "share_zero": 0.9999768513160027,
+    "share_any": 2.314868399733161e-05,
+    "flag_mean_below_1": true
+   },
+   "ksm_flag": true
+  }
+ },
+ "cpu_s": 0.17073298100000045,
+ "wall_s": 0.1805574893951416,
+ "peak_rss_mb_so_far": 639.4453125,
+ "provenance": {
+  "code_commit": "f8f8f76",
+  "inputs": [
+   {
+    "file": "binance-futures_incremental_book_L2_2026-11-01_USDCUSDT.csv.gz",
+    "sha256": "5e0695ab0125a0e8109299101c7f2eca8d98bc563aca743f52a4f95afc1c936d",
+    "manifest": "data/MANIFEST.md"
+   },
+   {
+    "file": "binance-futures_trades_2026-11-01_USDCUSDT.csv.gz",
+    "sha256": "7d16cf2f95571d387976fa0e0094a2d3c209f372b0b2888e03a1ec6b9305dbd0",
+    "manifest": "data/MANIFEST.md"
+   },
+   {
+    "file": "fapi_v1_exchangeInfo_2026-12-28T182024Z.json",
+    "sha256": "5d78bf1df7b010229fd362bac3344e15901438059fcdf20733160ee5fd7238ca",
+    "manifest": "data/MANIFEST.md"
+   }
+  ]
+ }
+}

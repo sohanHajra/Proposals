@@ -1,0 +1,210 @@
+{
+ "day": "2026-10-01",
+ "symbol": "TRUMPUSDT",
+ "mid_from": "incremental_book_L2",
+ "tick": 0.0001,
+ "tick_from": "exchangeInfo tickSize",
+ "l2_prices_off_grid": 0,
+ "off_grid_flag": false,
+ "book": {
+  "dropped": 11587,
+  "resets": 4,
+  "crossed": 0
+ },
+ "touch_rows": 1678754,
+ "trade_rows": 640779,
+ "sigma_per_sqrt_s": 0.00048235053336452083,
+ "sigma_day_1m": 0.14178152206828668,
+ "delta": 0.0010000735864746342,
+ "mu_buy_per_s": 0.7705902777777778,
+ "mu_buy_rows_per_s": 3.6920949074074074,
+ "orders_not_monotone": {
+  "buy": 0.0005106715330659817,
+  "sell": 0.0012296714525710526
+ },
+ "lam_per_s": 0.20927083333333332,
+ "mid_changes": {
+  "changes": 18081,
+  "lam_per_s": 0.20927083333333332,
+  "median_ticks": 10.0,
+  "rms_ticks": 11.23345344008138,
+  "share_half_tick": 0.0,
+  "share_one_tick": 0.0,
+  "share_up": 0.49892151982744315,
+  "share_same_sign_as_previous": 0.46952433628318585,
+  "sum_sq_per_s": 2.640798611111111e-07
+ },
+ "largest_distance_from_half_tick_grid": 7.275957614183426e-12,
+ "float_noise_changes_left_out": 0,
+ "jump_law_half_ticks": [
+  [
+   10,
+   410
+  ],
+  [
+   20,
+   16735
+  ],
+  [
+   30,
+   29
+  ],
+  [
+   40,
+   696
+  ],
+  [
+   50,
+   3
+  ],
+  [
+   60,
+   124
+  ],
+  [
+   70,
+   2
+  ],
+  [
+   80,
+   52
+  ],
+  [
+   100,
+   14
+  ],
+  [
+   110,
+   1
+  ],
+  [
+   120,
+   8
+  ],
+  [
+   140,
+   4
+  ],
+  [
+   170,
+   1
+  ],
+  [
+   180,
+   1
+  ],
+  [
+   220,
+   1
+  ]
+ ],
+ "by_delay": {
+  "1": {
+   "r": 0.015252140809016506,
+   "mu_dt": 0.0007705902777777778,
+   "mu_dt_above_ln2": false,
+   "mu_dt_at_or_above_1": false,
+   "mid_changes": {
+    "median": 0.0,
+    "mean": 8.102039399060164e-05,
+    "share_zero": 0.9999189796060094,
+    "share_any": 8.102039399060512e-05,
+    "flag_mean_below_1": true
+   },
+   "ksm_flag": true
+  },
+  "10": {
+   "r": 0.048231504150095375,
+   "mu_dt": 0.0077059027777777785,
+   "mu_dt_above_ln2": false,
+   "mu_dt_at_or_above_1": false,
+   "mid_changes": {
+    "median": 0.0,
+    "mean": 0.001689853931803977,
+    "share_zero": 0.998310146068196,
+    "share_any": 0.0016898539318039862,
+    "flag_mean_below_1": true
+   },
+   "ksm_flag": true
+  },
+  "50": {
+   "r": 0.10784892193667646,
+   "mu_dt": 0.03852951388888889,
+   "mu_dt_above_ln2": false,
+   "mu_dt_at_or_above_1": false,
+   "mid_changes": {
+    "median": 0.0,
+    "mean": 0.00966457556887891,
+    "share_zero": 0.9904627421931064,
+    "share_any": 0.009537257806893629,
+    "flag_mean_below_1": true
+   },
+   "ksm_flag": true
+  },
+  "100": {
+   "r": 0.15252140809016507,
+   "mu_dt": 0.07705902777777777,
+   "mu_dt_above_ln2": false,
+   "mu_dt_at_or_above_1": false,
+   "mid_changes": {
+    "median": 0.0,
+    "mean": 0.021157897173545683,
+    "share_zero": 0.9799300909743281,
+    "share_any": 0.02006990902567185,
+    "flag_mean_below_1": true
+   },
+   "ksm_flag": true
+  },
+  "250": {
+   "r": 0.24115752075047686,
+   "mu_dt": 0.19264756944444444,
+   "mu_dt_above_ln2": false,
+   "mu_dt_at_or_above_1": false,
+   "mid_changes": {
+    "median": 0.0,
+    "mean": 0.05799902775527211,
+    "share_zero": 0.9483321373179935,
+    "share_any": 0.051667862682006516,
+    "flag_mean_below_1": true
+   },
+   "ksm_flag": true
+  },
+  "500": {
+   "r": 0.3410482365135955,
+   "mu_dt": 0.3852951388888889,
+   "mu_dt_above_ln2": false,
+   "mu_dt_at_or_above_1": false,
+   "mid_changes": {
+    "median": 0.0,
+    "mean": 0.1106275608231672,
+    "share_zero": 0.907370540984745,
+    "share_any": 0.09262945901525499,
+    "flag_mean_below_1": true
+   },
+   "ksm_flag": true
+  }
+ },
+ "cpu_s": 3.3872595620000006,
+ "wall_s": 4.124985456466675,
+ "peak_rss_mb_so_far": 642.3671875,
+ "provenance": {
+  "code_commit": "f8f8f76",
+  "inputs": [
+   {
+    "file": "binance-futures_incremental_book_L2_2026-10-01_TRUMPUSDT.csv.gz",
+    "sha256": "db5e0cf5961a3b86b73dc3be7572b5c32edce239814b185df9a03cd707a4e949",
+    "manifest": "data/MANIFEST.md"
+   },
+   {
+    "file": "binance-futures_trades_2026-10-01_TRUMPUSDT.csv.gz",
+    "sha256": "9079568c6e8ffb67712b59ebd386c39d005f0e2c368bdae7f329ded2609e4ac2",
+    "manifest": "data/MANIFEST.md"
+   },
+   {
+    "file": "fapi_v1_exchangeInfo_2026-12-28T182024Z.json",
+    "sha256": "5d78bf1df7b010229fd362bac3344e15901438059fcdf20733160ee5fd7238ca",
+    "manifest": "data/MANIFEST.md"
+   }
+  ]
+ }
+}

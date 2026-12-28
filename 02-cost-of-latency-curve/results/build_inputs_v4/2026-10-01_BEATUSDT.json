@@ -1,0 +1,166 @@
+{
+ "day": "2026-10-01",
+ "symbol": "BEATUSDT",
+ "mid_from": "incremental_book_L2",
+ "tick": 1e-05,
+ "tick_from": "exchangeInfo tickSize",
+ "l2_prices_off_grid": 0,
+ "off_grid_flag": false,
+ "book": {
+  "dropped": 431,
+  "resets": 4,
+  "crossed": 0
+ },
+ "touch_rows": 736161,
+ "trade_rows": 46405,
+ "sigma_per_sqrt_s": 1.3387476873445475e-05,
+ "sigma_day_1m": 0.0039350984739902044,
+ "delta": 0.0001000513473575538,
+ "mu_buy_per_s": 0.10490740740740741,
+ "mu_buy_rows_per_s": 0.27042824074074073,
+ "orders_not_monotone": {
+  "buy": 0.0,
+  "sell": 0.00020663291662361815
+ },
+ "lam_per_s": 0.035590277777777776,
+ "mid_changes": {
+  "changes": 3075,
+  "lam_per_s": 0.035590277777777776,
+  "median_ticks": 10.0,
+  "rms_ticks": 9.574695647798288,
+  "share_half_tick": 0.0,
+  "share_one_tick": 0.0,
+  "share_up": 0.4975609756097561,
+  "share_same_sign_as_previous": 0.3376707872478855,
+  "sum_sq_per_s": 3.2627314814814813e-10
+ },
+ "largest_distance_from_half_tick_grid": 3.637978807091713e-12,
+ "float_noise_changes_left_out": 0,
+ "jump_law_half_ticks": [
+  [
+   10,
+   440
+  ],
+  [
+   20,
+   2612
+  ],
+  [
+   40,
+   22
+  ],
+  [
+   60,
+   1
+  ]
+ ],
+ "by_delay": {
+  "1": {
+   "r": 0.004231319233675587,
+   "mu_dt": 0.0001049074074074074,
+   "mu_dt_above_ln2": false,
+   "mu_dt_at_or_above_1": false,
+   "mid_changes": {
+    "median": 0.0,
+    "mean": 4.629736799462951e-05,
+    "share_zero": 0.9999537026320053,
+    "share_any": 4.629736799466322e-05,
+    "flag_mean_below_1": true
+   },
+   "ksm_flag": true
+  },
+  "10": {
+   "r": 0.013380606285693096,
+   "mu_dt": 0.001049074074074074,
+   "mu_dt_above_ln2": false,
+   "mu_dt_at_or_above_1": false,
+   "mid_changes": {
+    "median": 0.0,
+    "mean": 0.0002546355239704623,
+    "share_zero": 0.9997453644760296,
+    "share_any": 0.00025463552397042566,
+    "flag_mean_below_1": true
+   },
+   "ksm_flag": true
+  },
+  "50": {
+   "r": 0.029919945234970734,
+   "mu_dt": 0.00524537037037037,
+   "mu_dt_above_ln2": false,
+   "mu_dt_at_or_above_1": false,
+   "mid_changes": {
+    "median": 0.0,
+    "mean": 0.001597259195814718,
+    "share_zero": 0.9984490381721799,
+    "share_any": 0.0015509618278201076,
+    "flag_mean_below_1": true
+   },
+   "ksm_flag": true
+  },
+  "100": {
+   "r": 0.04231319233675587,
+   "mu_dt": 0.01049074074074074,
+   "mu_dt_above_ln2": false,
+   "mu_dt_at_or_above_1": false,
+   "mid_changes": {
+    "median": 0.0,
+    "mean": 0.0035301743095904996,
+    "share_zero": 0.996689738188384,
+    "share_any": 0.0033102618116159777,
+    "flag_mean_below_1": true
+   },
+   "ksm_flag": true
+  },
+  "250": {
+   "r": 0.06690303142846547,
+   "mu_dt": 0.026226851851851852,
+   "mu_dt_above_ln2": false,
+   "mu_dt_at_or_above_1": false,
+   "mid_changes": {
+    "median": 0.0,
+    "mean": 0.010081251880830575,
+    "share_zero": 0.9908215467950647,
+    "share_any": 0.009178453204935266,
+    "flag_mean_below_1": true
+   },
+   "ksm_flag": true
+  },
+  "500": {
+   "r": 0.09461517441000931,
+   "mu_dt": 0.052453703703703704,
+   "mu_dt_above_ln2": false,
+   "mu_dt_at_or_above_1": false,
+   "mid_changes": {
+    "median": 0.0,
+    "mean": 0.01919025903377393,
+    "share_zero": 0.9830320146299683,
+    "share_any": 0.016967985370031746,
+    "flag_mean_below_1": true
+   },
+   "ksm_flag": true
+  }
+ },
+ "cpu_s": 0.6838018019999978,
+ "wall_s": 0.9501888751983643,
+ "peak_rss_mb_so_far": 698.71484375,
+ "provenance": {
+  "code_commit": "f8f8f76",
+  "inputs": [
+   {
+    "file": "binance-futures_incremental_book_L2_2026-10-01_BEATUSDT.csv.gz",
+    "sha256": "6025b1fe5bad44e715df21ae9a57a244f579163454c9662751f8b2ff206cb8f6",
+    "manifest": "data/MANIFEST.md"
+   },
+   {
+    "file": "binance-futures_trades_2026-10-01_BEATUSDT.csv.gz",
+    "sha256": "ab356e053a8ebcc1a4b310224d7292c76377d7c7a9b76ea77616e98bafd030a3",
+    "manifest": "data/MANIFEST.md"
+   },
+   {
+    "file": "fapi_v1_exchangeInfo_2026-12-28T182024Z.json",
+    "sha256": "5d78bf1df7b010229fd362bac3344e15901438059fcdf20733160ee5fd7238ca",
+    "manifest": "data/MANIFEST.md"
+   }
+  ]
+ }
+}
