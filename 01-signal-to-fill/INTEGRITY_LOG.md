@@ -464,3 +464,11 @@ I did this check myself.
 - The link to 01 is marked as my own inference. Nothing in 01 changed.
 
 I did this check myself.
+
+## 2026-12-27 (Sun) · Bhandare (2026) note
+**Checked**
+- The six headline numbers were read against the text with page refs, and the sums that can be done from the printed numbers agree to rounding. Two counts in the paper don't reconcile, Table 1's actions and the three aggressor counts, and my note lists both.
+- The note says the paper is self published and not peer reviewed, and the authorship line rests on the author's own site, which it names.
+- Where the paper says more than it measured (who earns by queue position) is set apart in the note. Every link to 01 and 02 is marked context or my own inference.
+
+I did this check myself.

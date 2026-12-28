@@ -650,3 +650,12 @@ I reread the replay code on its own, without the README, and wrote down five thi
 - **Limits and gaps.**
   - *Unchecked:* The order data aren't public, so I took every number from the paper as printed.
   - *Missing:* Real fills of my own. Only small live IOC orders on Binance would let me calibrate the race, and that costs money.
+
+## 2026-12-27 (Sun) · one E-mini session rebuilt order by order
+- Read Bhandare (2026), a self published note that rebuilds one CME E-mini S&P 500 session, ESM6 on 2026-04-07, from every market by order message and describes it. Note in [library/bhandare-2026-inside-e-mini-order-book.md](../library/bhandare-2026-inside-e-mini-order-book.md).
+- It varies no latency, so nothing in it can be set against an 01 number. What it adds is a sense of how much happens below my 1 ms floor on a fast book. On that day 14%<!--cite--> of orders cancelled unfilled went within a millisecond and the resting side was already down on average 1 ms after a trade. That fits the 1 ms limit and the no race limit in the README, in direction only.
+- Its fill shares by queue position back the point that the queue rule sets the fill level. They say nothing about where cancels land, so they don't help pick between front, random and back.
+- **What this changes:** Nothing. No code, result or registered text moved. I haven't added it to the literature review, since it is one day of another market and tests nothing about delay.
+- **Limits and gaps.**
+  - *Unchecked:* Neither the data nor the code is public, so I took every number as printed and checked only the arithmetic between them.
+  - *Not read:* Cont, Kukanov and Stoikov (2014), which the note leans on for its order flow measure.
