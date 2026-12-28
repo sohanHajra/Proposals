@@ -7,7 +7,7 @@ Written 2026-12-28 before the engine has produced any result. It follows the tra
 - One unit to sell within T = 10 s. Episodes start every 30 s on a clock grid from 00:00 UTC, so a symbol day has at most 2,880 of them. Since T plus the longest delay is under 30 s, episodes never overlap.
 - An episode is skipped, and counted, if the book at its start has no bid, no ask, or a bid at or above the ask.
 - Each episode is valued as the sale price minus the bid at its start, b0, per unit sold. With several fills the sale price is their average.
-- The unit is a parameter of the engine (qty). What one unit is for each arm isn't in the draft yet. Decided 2026-12-28. For crypto one unit is the smallest order Binance would accept, the larger of the minimum quantity and the minimum notional divided by the mid at 00:00 UTC, rounded up to the step size, fixed per symbol day before replay, from the exchange information read on 2026-12-28. The minimum quantity alone can sit below the notional floor on cheap contracts. For equities one unit is one share.
+- The unit is a parameter of the engine (qty). What one unit is for each arm isn't in the draft yet. Decided 2026-12-28. For crypto one unit is the smallest order Binance would accept, the larger of the minimum quantity and the minimum notional divided by the mid at 00:00 UTC, rounded up to the step size, fixed per symbol day before replay, from the exchange information read on 2026-12-28. On most drawn contracts the minimum quantity alone sits below the notional floor. For equities one unit is one share.
 
 ## The traders
 
