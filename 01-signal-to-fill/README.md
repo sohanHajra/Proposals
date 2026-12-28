@@ -14,6 +14,8 @@
 | Figures | `make figures` |
 | Follow ups | [01.b Signal Cost Confirm](../01b-signal-cost-confirm/) checked C1 and C2 on twelve held out past days. [01.c Signal Cost Forward](../01c-signal-cost-forward/) checks C1 on days after its rules were written |
 
+*Updated 2026-12-27. I added one line to the limits, next to the race limit, citing a self published note on one E-mini session for how much happens inside 1 ms. No number changed.*
+
 *Updated 2026-12-21. I added Osiecki (2026) next to Albers et al. and to the limits, since it measures the cost of a late signal on a venue that follows Binance. No number changed.*
 
 *Updated 2026-12-03. I rewrote the status line and the start of the results after rereading the headlines against the results, so the signal result comes first and the random decision tests read as what they turned out to be. No number changed.*
@@ -55,7 +57,7 @@ sequenceDiagram
 - Exchange timestamps are in whole milliseconds, so nothing below 1 ms is resolvable.
 - The simulator assumes my order does not move the market, and queue position is modelled, not seen.
 - Inside one book update the passive engine nets additions and cancellations into one change, instead of applying trades, then cancellations, then additions as first written.
-- The simulated order never races other traders for the same liquidity in the same millisecond. For signal decisions that makes the 1 ms baseline too kind, so their delay cost is an upper end.
+- The simulated order never races other traders for the same liquidity in the same millisecond. For signal decisions that makes the 1 ms baseline too kind, so their delay cost is an upper end. How far below 1 ms the fastest traders work is shown, for one session of the E-mini S&P 500 future on CME, by a self published note that isn't peer reviewed. 14%<!--nc--> of cancelled orders there went within 1 ms, and 51%<!--nc--> of market orders in US hours came within 1 ms of the one before (Bhandare 2026, [library note](../library/bhandare-2026-inside-e-mini-order-book.md)). That's another market and one day, so it only says a 1 ms baseline isn't fast, not by how much here.
 - Nine crypto days (one dev, two test, six breadth) and one 2012 equity day. Enough to knock a claim down, not to show it holds generally.
 - The free crypto days are all the first of a month, three of them weekends, so any month start effect is baked in and news days are not covered.
 - One venue and one instrument. Nothing here says how another exchange or another queue would behave. On Kraken Futures the value of a Binance signal is half gone at a feed latency between 62<!--nc--> and 69<!--nc--> ms for each of the thirteen<!--nc--> contracts with thirty<!--nc--> days of data, a cliff the paper reads as one shared transmission path from Tokyo (Osiecki 2026). So the smooth curve here is for Binance, which that paper finds leads, and shouldn't be read as the shape on other venues.
