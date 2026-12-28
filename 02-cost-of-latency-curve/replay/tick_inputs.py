@@ -28,24 +28,8 @@ from msdp import arrivals, tick  # noqa: E402
 T = 10.0
 
 
-def mid_changes(t, mid, day0, tick_size):
-    """Changes of the mid in half ticks. Differences that round to zero are float noise, not changes."""
-    keep = (t >= day0) & (t < day0 + measures.DAY_S * 1_000_000)
-    x = mid[keep] / (tick_size / 2)
-    g = np.rint(x)
-    halves = np.diff(g).astype(np.int64)
-    noise = int(np.count_nonzero((np.diff(x) != 0) & (halves == 0)))
-    return halves[halves != 0], float(np.max(np.abs(x - g))), noise
-
-
-def describe(halves):
-    a = np.abs(halves)
-    s = np.sign(halves)
-    return {"changes": int(halves.size), "lam_per_s": halves.size / measures.DAY_S,
-            "median_ticks": float(np.median(a)) / 2, "rms_ticks": float(np.sqrt(np.mean(a.astype(float) ** 2))) / 2,
-            "share_half_tick": float(np.mean(a == 1)), "share_one_tick": float(np.mean(a == 2)),
-            "share_up": float(np.mean(s > 0)), "share_same_sign_as_previous": float(np.mean(s[1:] == s[:-1])),
-            "sum_sq_per_s": None}
+mid_changes = measures.mid_changes
+describe = measures.describe
 
 
 def cached(folder, path, load):

@@ -35,10 +35,18 @@ def from_ticker(path):
 
 
 def from_l2(path, tick):
+    return from_l2_chunks(tardis.l2_chunks(path), tick)[:3]
+
+
+def from_l2_chunks(chunks, tick):
+    """Touch after each timestamp, the count of prices off the tick grid, and the book's counts of levels
+    dropped out of range, snapshot resets and crossed timestamps."""
     bk = None
     parts = []
-    for ts, snap, side, price, amt in tardis.l2_chunks(path):
-        pidx, _ = tardis.ticks(price, tick)
+    off = 0
+    for ts, snap, side, price, amt in chunks:
+        pidx, o = tardis.ticks(price, tick)
+        off += o
         if bk is None:
             p0 = float(np.median(pidx))
             bk = book.Book(int(p0 / 5.0), int(5.0 * p0) - int(p0 / 5.0) + 1)
@@ -49,7 +57,8 @@ def from_l2(path, tick):
         parts.append([o[:m] for o in out])
     t, bb, ba = (np.concatenate(c) for c in zip(*parts))
     ok = (bb > 0) & (ba > bb)
-    return t[ok], bb[ok] * tick, ba[ok] * tick
+    st = {"dropped": int(bk.s[3]), "resets": int(bk.s[4]), "crossed": int(bk.s[5])}
+    return t[ok], bb[ok] * tick, ba[ok] * tick, off, st
 
 
 def tw_spread(t, bid, ask, day0):
