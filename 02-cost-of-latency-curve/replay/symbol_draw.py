@@ -12,6 +12,7 @@ Refuses to write over a draw that exists, so it runs once.
 
 import argparse
 import csv
+import hashlib
 import json
 import subprocess
 import sys
@@ -70,6 +71,10 @@ def draw(groups, seed=SEED, per=PER_GROUP):
     return out
 
 
+def sha256(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--split", required=True, choices=("front", "back"))
@@ -96,7 +101,7 @@ def main():
                       for g, pk in zip(groups, picks)],
            "symbols": [s for pk in picks for s in pk],
            "provenance": {"code_commit": c.stdout.strip() + ("+changes" if d.stdout.strip() else ""),
-                          "inputs": [{"file": str(f.relative_to(HERE.parent)), "committed": True} for f in files]}}
+                          "inputs": [{"file": str(f.relative_to(HERE.parent)), "sha256": sha256(f)} for f in files]}}
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(res, indent=1))
     print(len(res["symbols"]), res["group_sizes"])
