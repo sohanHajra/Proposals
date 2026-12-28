@@ -1107,3 +1107,91 @@ ts.me.v3.10:
   path: by_delay.10.mid_changes.mean
   value: 0.00463
   tol: 0.000005
+sd.nc.eligible:
+  file: results/symbols/non_crypto.json
+  path: eligible
+  value: 599
+  tol: 0.5
+sd.nc.crypto:
+  file: results/symbols/non_crypto.json
+  path: crypto
+  value: 505
+  tol: 0.5
+sd.nc.out:
+  file: results/symbols/non_crypto.json
+  path: non_crypto
+  value: 94
+  tol: 0.5
+sd.nc.tick.crypto:
+  file: results/symbols/non_crypto.json
+  path: tick_mismatches_crypto
+  value: 65
+  tol: 0.5
+sd.draw.eligible:
+  file: results/symbols/crypto_draw.json
+  path: eligible
+  value: 505
+  tol: 0.5
+pb.btc.rows:
+  file: results/probe/l2_probe_btcusdt_2026-10-01.json
+  path: runs.0.rows
+  value: 145
+  tol: 0.5
+  scale: 0.000001
+pb.btc.wall:
+  file: results/probe/l2_probe_btcusdt_2026-10-01.json
+  path: runs.0.wall_s
+  value: 43
+  tol: 0.5
+pb.btc.rss:
+  file: results/probe/l2_probe_btcusdt_2026-10-01.json
+  path: runs.0.peak_rss_mb
+  value: 656
+  tol: 0.5
+pb.btc.rss_keep:
+  file: results/probe/l2_probe_btcusdt_2026-10-01.json
+  path: runs.1.peak_rss_mb
+  value: 893
+  tol: 0.5
+pb.btc.dropped:
+  file: results/probe/l2_probe_btcusdt_2026-10-01.json
+  path: runs.0.dropped_out_of_range
+  value: 621051
+  tol: 0.5
+pb.btc.onepass:
+  file: results/probe/l2_probe_btcusdt_2026-10-01.json
+  path: estimate.one_pass_all_settings.draw60_cpu_h_all_days
+  value: 0.35
+  tol: 0.005
+pb.btc.onepass_h60:
+  file: results/probe/l2_probe_btcusdt_2026-10-01.json
+  path: estimate.one_pass_all_settings.heaviest60_cpu_h_all_days
+  value: 1.9
+  tol: 0.05
+tp.total:
+  file: results/probe/tardis_pull_2026-12-28.json
+  path: bytes_total
+  value: 4.0
+  tol: 0.05
+  scale: 0.000000001
+tp.files:
+  file: results/probe/tardis_pull_2026-12-28.json
+  path: files
+  value: 241
+  tol: 0.5
+tp.refused:
+  file: results/probe/tardis_pull_2026-12-28.json
+  path: refused
+  value: 0
+  tol: 0.5
+tp.rest:
+  file: results/probe/tardis_pull_2026-12-28.json
+  path: rest_bytes_est
+  value: 17.6
+  tol: 0.05
+  scale: 0.000000001
+tp.windows:
+  file: results/probe/tardis_pull_2026-12-28.json
+  path: windows_needed_at_most
+  value: 5
+  tol: 0.5

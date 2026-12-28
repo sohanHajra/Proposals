@@ -193,3 +193,10 @@ What I found when I went back over each piece of work, what I fixed, and what is
 - **Found and fixed:** measures.ticks_in_window counted float noise in MEUSDT's rebuilt mid as changes. Fixed by counting on the half tick grid (19949ab), with a test, and rerun into results/build_inputs_v3.
 - **Open, design:** Which value without latency the tick model uses. (D.5) with the net slot model goes negative because of when buyers are counted, and with the path model it holds but rule A changes for the tick arm. To decide before the preregistration, by 2027-01-13.
 - **Changed after the run:** Two phrases in the 2026-12-27 evening Deviations entry of PREDICTIONS_tick.md named me in the third person. I changed them to the first person after the run; what counts as (D.5) holding up and what follows from each outcome are unchanged from d61416d.
+
+## 2026-12-28 · the crypto draw and the free Tardis pull
+
+- **Checked, bias:** The rule for what counts as crypto went into my plan notes before the draw ran, after only counting how the eligible symbols split by type. The split and the random procedure were settled on 2026-12-27 before any draw. The draw was written twice, the second time only to add input hashes, and both gave the same 60<!--nc--> symbols. Nothing was downloaded for a symbol before it was drawn.
+- **Checked, data:** Only build day files came down, each with its manifest row committed before anything read it. No held out, forward or test day was downloaded or opened.
+- **Checked, logic:** array_split on 505<!--nc--> gives five groups of 51<!--nc--> then five of 50<!--nc-->, so the short groups sit at the high r end, as settled. The BTCUSDT probe ran alone on the machine; the downloads started after it.
+- **Open, data:** 65<!--nc--> crypto symbols list a different tick today than Step 0 inferred. Not acted on; the replay infers its own tick per day.

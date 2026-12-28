@@ -4,7 +4,7 @@ Does the cost of latency on real order books follow Moallemi and Sağlam (2013)?
 
 ## Status
 
-🟡 In progress. The feasibility check (Step 0) is done and the replay is being built. A second model, the same programme with a bid that moves in ticks, now sits beside the Brownian one, since on the build days the mid mostly sits still for a whole delay window and then jumps. No preregistration yet and no test data opened. Updated 2026-12-27.
+🟡 In progress. The feasibility check (Step 0) is done and the replay is being built. A second model, the same programme with a bid that moves in ticks, now sits beside the Brownian one, since on the build days the mid mostly sits still for a whole delay window and then jumps. The 60 crypto symbols are drawn and their build days are on disk. No preregistration yet and no test data opened. Updated 2026-12-28.
 
 - [Proposal](PROPOSAL.md)
 - [Literature review](LITERATURE_REVIEW.md)
