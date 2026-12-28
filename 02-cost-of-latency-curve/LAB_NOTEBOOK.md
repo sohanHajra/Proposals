@@ -314,3 +314,11 @@ No downloads today. Tardis still has me over its free limit, so everything here 
   - *Fell short:* still three symbol days. The drawn symbols' build days follow from 2026-12-28.
   - *Not from a paper:* the path model is my construction. Neither Moallemi and Sağlam nor anyone I've read derives it. Checked against listing every path of a few jumps and buyers (380639d), which is as far as a check without a derivation goes. A derivation would need its own reading, so it waits until after release, about April 2027.
   - *Left as is:* the mid change fields in results/tick still carry the old MEUSDT count. Results files aren't written over, the LCs there don't use the count, and build_inputs_v3 holds the corrected one with the same flags.
+
+## 2026-12-27 (Sun, late) · the value without latency, settled
+
+- **Decision:** (D.5) stays as the value without latency, with the path model as the primary tick LC. The net slot model is reported in full beside it in every table, with the same statistics, rather than as a footnote. Path is the only version consistent with (D.5). Net is the one that matches how the Brownian solver times buyers, and the table above shows the slot rule moves LC more than the jump law does, so neither gets dropped.
+- **How a call is read:** if path and net give the same call on the tick comparison, it's reported as holding under both. If they differ, path's call stands, the split is reported plainly, and the result is said to depend on how buyers are timed inside a slot. The Brownian premia valued on the jumping bid are reported under both.
+- *Limits and gaps*
+  - *Dated plan:* the tick runner still defaults to net. Switching the default to path is logged as a deviation first and done with the replay runner, by 2027-01-02.
+  - *Can't be fixed here:* the path model has no derivation in the papers I've read, so its standing rests on the exact path checks (380639d) until after release, about April 2027.
