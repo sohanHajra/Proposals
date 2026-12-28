@@ -1,8 +1,10 @@
 """lambda, the size of mid changes, and tick model LC beside Brownian LC for one build symbol day.
 
-    python tick_inputs.py DAY SYMBOL --trades F (--ticker F | --l2 F) --tick X --out results/tick/DAY_SYMBOL.json
+    python tick_inputs.py DAY SYMBOL --trades F (--ticker F | --l2 F) --tick X --out results/tick_v2/DAY_SYMBOL.json
+        [--slots path|net|both]
 
-Same mid series and day as sigma (build_inputs.py). T = 10 s, rule A, both countings.
+Same mid series and day as sigma (build_inputs.py). T = 10 s, rule A, both countings. The slot model is
+path unless --slots says otherwise (net was the default up to 2026-12-28, see solver/PREDICTIONS_tick.md).
 Refuses to write over a results file that exists.
 """
 
@@ -26,6 +28,8 @@ import tardis  # noqa: E402
 from msdp import arrivals, tick  # noqa: E402
 
 T = 10.0
+SLOTS = {"path": ("path",), "net": ("net",), "both": ("path", "net")}
+COUNTINGS = ("section3", "figure6")
 
 
 mid_changes = measures.mid_changes
@@ -45,6 +49,38 @@ def cached(folder, path, load):
     return out
 
 
+def describe_readings(delta, mu, lam, readings):
+    return {k: {"h": h, "q": tick.cross_chance(h, delta, j),
+                "variance_per_s": lam * h * h * sum(w * kk * kk for kk, w in j.items()) / sum(j.values()),
+                "hbar": tick.hbar(delta, mu, lam, tick.cross_chance(h, delta, j), T)}
+            for k, (h, j) in readings.items()}
+
+
+def by_delay(sigma, delta, mu, lam, readings, ksm, slots, delays=measures.DELAYS_MS, log=True):
+    """Brownian LC and, per jump reading and slot model, the tick optimal LC and the Brownian premia valued
+    on the jumping bid, at each delay. ksm maps delay to the mid change counts per window."""
+    out = {}
+    for d in delays:
+        dtt = d / 1000
+        b = arrivals.solve(sigma, delta, mu, dtt, T, arrivals="poisson")
+        row = {"r": sigma * math.sqrt(dtt) / delta, "mu_dt": mu * dtt, "lam_dt": lam * dtt,
+               "mean_mid_changes": ksm[d]["mean"], "ksm_flag": ksm[d]["flag_mean_below_1"],
+               "brownian": {"lc": b.lc}, "tick": {}}
+        for k, (h, j) in readings.items():
+            row["tick"][k] = {}
+            for m in slots:
+                s = tick.solve(h, delta, mu, lam, dtt, T, j, slots=m)
+                row["tick"][k][m] = {"lc": s.lc, "lc_plain": s.lc_plain,
+                                     "brownian_premia_lc": {c: tick.brownian_policy_lc(sigma, h, delta, mu, lam, dtt, T,
+                                                                                       c, j, slots=m)
+                                                            for c in COUNTINGS}}
+        out[str(d)] = row
+        if log:
+            print(d, json.dumps({k: {m: round(v[m]["lc"]["section3"], 6) for m in v} for k, v in row["tick"].items()}),
+                  round(b.lc["section3"], 6), flush=True)
+    return out
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("day", choices=build_inputs.BUILD_DAYS)
@@ -54,6 +90,7 @@ def main():
     p.add_argument("--l2")
     p.add_argument("--tick", type=float, required=True)
     p.add_argument("--out", required=True)
+    p.add_argument("--slots", choices=tuple(SLOTS), default="path")
     p.add_argument("--cache", help="folder for parsed copies of the input files, keyed by their sha256")
     a = p.parse_args()
     out = Path(a.out)
@@ -84,25 +121,8 @@ def main():
     res = {"day": a.day, "symbol": a.symbol, "mid_from": src, "tick": a.tick, "T": T,
            "sigma_per_sqrt_s": sigma, "delta": delta, "mu_buy_per_s": mu, "lam_per_s": lam,
            "mid_changes": desc, "jump_law_half_ticks": [[k, c] for k, c in law.items()],
-           "readings": {k: {"h": h, "q": tick.cross_chance(h, delta, j),
-                            "variance_per_s": lam * h * h * sum(w * kk * kk for kk, w in j.items()) / sum(j.values()),
-                            "hbar": tick.hbar(delta, mu, lam, tick.cross_chance(h, delta, j), T)}
-                        for k, (h, j) in readings.items()},
-           "by_delay": {}}
-    for d in measures.DELAYS_MS:
-        dtt = d / 1000
-        b = arrivals.solve(sigma, delta, mu, dtt, T, arrivals="poisson")
-        row = {"r": sigma * math.sqrt(dtt) / delta, "mu_dt": mu * dtt, "lam_dt": lam * dtt,
-               "mean_mid_changes": ksm[d]["mean"], "ksm_flag": ksm[d]["flag_mean_below_1"],
-               "brownian": {"lc": b.lc}, "tick": {}}
-        for k, (h, j) in readings.items():
-            s = tick.solve(h, delta, mu, lam, dtt, T, j)
-            row["tick"][k] = {"lc": s.lc, "lc_plain": s.lc_plain,
-                              "brownian_premia_lc": {c: tick.brownian_policy_lc(sigma, h, delta, mu, lam, dtt, T, c, j)
-                                                     for c in ("section3", "figure6")}}
-        res["by_delay"][str(d)] = row
-        print(d, json.dumps({k: round(v["lc"]["section3"], 6) for k, v in row["tick"].items()}),
-              round(b.lc["section3"], 6), flush=True)
+           "readings": describe_readings(delta, mu, lam, readings), "slots": list(SLOTS[a.slots])}
+    res["by_delay"] = by_delay(sigma, delta, mu, lam, readings, ksm, SLOTS[a.slots])
     top = HERE.parent.parent
     c = subprocess.run(["git", "-C", str(top), "rev-parse", "--short", "HEAD"], capture_output=True, text=True)
     dirty = subprocess.run(["git", "-C", str(top), "status", "--porcelain", "--", str(HERE), str(HERE.parent / "solver"),
