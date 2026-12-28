@@ -75,6 +75,14 @@ def sha256(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
+def code_commit():
+    top = HERE.parent.parent
+    c = subprocess.run(["git", "-C", str(top), "rev-parse", "--short", "HEAD"], capture_output=True, text=True)
+    d = subprocess.run(["git", "-C", str(top), "status", "--porcelain", "--", str(HERE),
+                        str(HERE.parent / "results" / "step0")], capture_output=True, text=True)
+    return c.stdout.strip() + ("+changes" if d.stdout.strip() else "")
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--split", required=True, choices=("front", "back"))
@@ -90,17 +98,13 @@ def main():
     rmap = eligible([read_day(f) for f in files], exclude=exclude)
     groups = cut(ranked(rmap), a.split)
     picks = draw(groups)
-    top = HERE.parent.parent
-    c = subprocess.run(["git", "-C", str(top), "rev-parse", "--short", "HEAD"], capture_output=True, text=True)
-    d = subprocess.run(["git", "-C", str(top), "status", "--porcelain", "--", str(HERE), str(files[0].parent.parent)],
-                       capture_output=True, text=True)
     res = {"build_days": BUILD_DAYS, "floor": FLOOR, "seed": SEED, "split": a.split, "excluded": exclude,
            "eligible": len(rmap), "group_sizes": [len(g) for g in groups],
            "groups": [{"r_low": rmap[g[0]], "r_high": rmap[g[-1]], "drawn": [{"symbol": s, "mean_r_100ms": rmap[s]}
                                                                            for s in pk]}
                       for g, pk in zip(groups, picks)],
            "symbols": [s for pk in picks for s in pk],
-           "provenance": {"code_commit": c.stdout.strip() + ("+changes" if d.stdout.strip() else ""),
+           "provenance": {"code_commit": code_commit(),
                           "inputs": [{"file": str(f.relative_to(HERE.parent)), "sha256": sha256(f)} for f in files]}}
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(res, indent=1))

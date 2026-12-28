@@ -73,7 +73,10 @@ def main():
                          "underlyingSubType": meta[s]["underlyingSubType"]} for s in excl],
            "kept_non_coin": [s for s in elig if cls[s] == "crypto" and meta[s]["underlyingType"] != "COIN"],
            "tick_mismatches": ticks,
-           "tick_mismatches_crypto": sum(t["class"] == "crypto" for t in ticks)}
+           "tick_mismatches_crypto": sum(t["class"] == "crypto" for t in ticks),
+           "provenance": {"code_commit": sd.code_commit(),
+                          "inputs": [{"file": Path(a.info).name, "sha256": hashlib.sha256(raw).hexdigest()}]
+                          + [{"file": str(f.relative_to(HERE.parent)), "sha256": sd.sha256(f)} for f in files]}}
     (out / "non_crypto.json").write_text(json.dumps(res, indent=1))
     (out / "non_crypto_excluded.txt").write_text("".join(s + "\n" for s in excl))
     print(res["eligible"], res["crypto"], res["non_crypto"], len(ticks), res["tick_mismatches_crypto"])
