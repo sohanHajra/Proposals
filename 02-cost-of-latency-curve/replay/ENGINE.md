@@ -7,7 +7,7 @@ Written 2026-12-28 before the engine has produced any result. It follows the tra
 - One unit to sell within T = 10 s. Episodes start every 30 s on a clock grid from 00:00 UTC, so a symbol day has at most 2,880 of them. Since T plus the longest delay is under 30 s, episodes never overlap.
 - An episode is skipped, and counted, if the book at its start has no bid, no ask, or a bid at or above the ask.
 - Each episode is valued as the sale price minus the bid at its start, b0, per unit sold. With several fills the sale price is their average.
-- The unit is a parameter of the engine (qty). What one unit is for each arm isn't in the draft yet. My proposal is Binance's minimum order quantity for crypto and one share for equities, to be settled before the lock.
+- The unit is a parameter of the engine (qty). What one unit is for each arm isn't in the draft yet. Decided 2026-12-28. For crypto one unit is the smallest order Binance would accept, the larger of the minimum quantity and the minimum notional divided by the mid at 00:00 UTC, rounded up to the step size, fixed per symbol day before replay, from the exchange information read on 2026-12-28. The minimum quantity alone can sit below the notional floor on cheap contracts. For equities one unit is one share.
 
 ## The traders
 
@@ -25,7 +25,7 @@ Written 2026-12-28 before the engine has produced any result. It follows the tra
 
 - A buy side trade above a resting order's price trades through it and fills what is left at the order's own limit.
 - A buy side trade at the order's price eats the queue ahead first and the rest fills the order, under the front, random and back rules of replay/queues.py, the same arithmetic as 01's passive leg. Changes in the size shown at the order's price move the queue under the same rules.
-- A bid that rises to or above a resting order with no trade doesn't fill it. That is how the draft reads, since only trades fill a resting order there. A real matching engine would have matched that buyer with my order at my price, so a switch (bid_through) fills the order at its limit in that case. Which one is the primary is a question for the preregistration.
+- A bid that rises to or above a resting order with no trade doesn't fill it. That is how the draft reads, since only trades fill a resting order there. A real matching engine would have matched that buyer with my order at my price, so a switch (bid_through) fills the order at its limit in that case. Decided 2026-12-28. Trades only is the primary, since μ counts taker orders and so the replay counts the buyers the model counts. bid_through is reported in full beside it in every table.
 
 ## Order of events at one timestamp
 
