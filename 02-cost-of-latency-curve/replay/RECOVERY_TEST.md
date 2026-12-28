@@ -14,7 +14,7 @@ Each episode gets its own book, and each delay its own set of episodes, because 
 
 ## The points
 
-- Goldman, from the model check: δ = 0.058, μ = 12.03 per minute, σ = 1.92 over a 23,400 s day, so r at 100 ms is about 0.068.
+- Goldman, from the model check, with δ = 0.058, μ = 12.03 per minute and σ = 1.92 over a 23,400 s day, so r at 100 ms is about 0.068.
 - Three more on the r grid, with Goldman's δ and μ and σ set so that r at 100 ms is 0.03, 0.15 and 0.35.
 - One more, reported with no pass rule. r at 100 ms of 0.15 with μ = 3.77 per second, about BTCUSDT on 2026-10-01, where μΔt is close to 1 at 250 ms and above it at 500 ms.
 
