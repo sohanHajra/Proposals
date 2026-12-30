@@ -30,7 +30,9 @@ Choices the engine notes leave open, made before the first real run.
 - The replay trader prices with Section 3 counting only. The model LC is written under both countings, since the draft puts Figure 6 beside every model value, not beside every replay.
 - The first episode starts at 00:00:00.000, before the opening snapshot lands, so it finds no book and is skipped on every symbol day.
 - LC uses the episodes where cross, zero latency and the trader all have a value, with V(0) under the same queue and fill rule.
-- ENGINE.md says the results file holds every episode's value. A day's values and full premia are too big to keep in the repository for every symbol day, so they go to data/replay_values outside git, as the recovery values do, and each results file keeps their SHA256, the means, LCs, counts and a summary of the premia.
+- ENGINE.md says the results file holds every episode's value. I keep each day's values and full premia in data/replay_values outside git instead, as with the recovery values, since they rebuild exactly from the committed code and data files (about 21<!--nc--> MB compressed for the 120<!--nc--> build symbol days). Each results file keeps their SHA256, the means, LCs, counts and a summary of the premia.
 - The random queue's draws are seeded by setting index, as in the engine, so they differ from the recovery run's. Front and back don't draw.
+
+- `summarize_replay.py` puts the counts, timings and medians of every results file in one summary.
 
 Still to come are the bootstrap and the equity loaders.
