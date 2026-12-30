@@ -18,7 +18,7 @@ TRADE, LEVEL = 0, 1
 T_DEFAULT = 10.0
 SPACING_S = 30
 ARRIVALS = ("walk", "limit")
-TRADERS = ("cross", "zero", "delay")
+TRADERS = ("cross", "zero", "delay", "reprice")
 
 
 class Book:
@@ -82,6 +82,8 @@ class Setting:
         bt = "/bid_through" if self.bid_through else ""
         if self.trader == "zero":
             return f"zero/{self.queue}{bt}"
+        if self.trader == "reprice":
+            return f"reprice/{self.delay_ms}ms/{self.queue}{bt}"
         return f"{self.delay_ms}ms/{self.queue}/{self.arrival}/{self.counting}{bt}"
 
 
@@ -241,6 +243,12 @@ def run_day(ev, day0, tick, delta, premia, settings, qty=1.0, T=T_DEFAULT, spaci
                 elif tr == "zero":
                     r.rest(bb + dticks, book)
                     push(t + T_us, "end", j)
+                elif tr == "reprice":
+                    r.rest(bb + dticks, book)
+                    dt = r.s.delay_ms * 1000
+                    for k in range(1, (T_us - 1) // dt + 1):
+                        push(t + k * dt, "reprice", j)
+                    push(t + T_us, "end", j)
                 else:
                     dt = r.s.delay_ms * 1000
                     u = premia[(r.s.delay_ms, r.s.counting)]
@@ -271,6 +279,11 @@ def run_day(ev, day0, tick, delta, premia, settings, qty=1.0, T=T_DEFAULT, spaci
                         u = premia[(r.s.delay_ms, r.s.counting)][k]
                         pt = premium_ticks(u, tick)
                         r.pending = pt if pt in (None, "market") else bb + pt
+        elif what == "reprice":
+            r = live[data]
+            bb = book.best_bid()
+            if not r.done and r.order is not None and bb >= 0 and bb + dticks != r.order[0]:
+                r.rest(bb + dticks, book)
         elif what == "end":
             if not live[data].finish(book):
                 short_book += 1

@@ -17,7 +17,7 @@ _level_change = njit(cache=True)(queues.level_change)
 _needs_draw = njit(cache=True)(queues.needs_draw)
 
 INF = np.iinfo(np.int64).max
-CROSS, ZERO, DELAY = 0, 1, 2
+CROSS, ZERO, DELAY, REPRICE = 0, 1, 2, 3
 P_NONE, P_MARKET, P_PRICE = 0, 1, 2
 U_BUF = 4096
 # g: episode now, next episode, close time, skipped, short book, no bid, in snapshot, best bid, best ask,
@@ -157,7 +157,15 @@ def run_chunk(ts, kind, side, px, q, snap, i0, final,
                 for s in range(ns):
                     while nxt[s] < tlim:
                         t0 = g[G_T0]
-                        if trader[s] == ZERO:
+                        if trader[s] == REPRICE and nxt[s] - t0 < T_us:
+                            if not done[s] and has[s]:
+                                bb = _best_bid(g, lo)
+                                if bb >= 0 and bb + dticks != opx[s]:
+                                    _rest(s, bb + dticks, ask, lo, done, has, opx, oA, oB)
+                            kk[s] += 1
+                            nxt[s] = min(t0 + kk[s] * dly[s], t0 + T_us)
+                            continue
+                        if trader[s] == ZERO or trader[s] == REPRICE:
                             nxt[s] = INF
                             has[s] = 0
                             if not done[s]:
@@ -241,6 +249,10 @@ def run_chunk(ts, kind, side, px, q, snap, i0, final,
                         elif trader[s] == ZERO:
                             _rest(s, bb + dticks, ask, lo, done, has, opx, oA, oB)
                             nxt[s] = t0 + T_us
+                        elif trader[s] == REPRICE:
+                            _rest(s, bb + dticks, ask, lo, done, has, opx, oA, oB)
+                            kk[s] = 1
+                            nxt[s] = min(t0 + dly[s], t0 + T_us)
                         else:
                             nxt[s] = t0
                     continue
@@ -320,7 +332,7 @@ class FastRun:
         self.g[[G_CUR, G_BB, G_BA, G_HI]] = -1
         self.g[G_LO] = int(size)
         self.vals = np.full((ns, len(self.eps)), np.nan)
-        code = {"cross": CROSS, "zero": ZERO, "delay": DELAY}
+        code = {"cross": CROSS, "zero": ZERO, "delay": DELAY, "reprice": REPRICE}
         self.trader = np.array([code[s.trader] for s in settings], np.int8)
         self.dly = np.array([s.delay_ms * 1000 for s in settings], np.int64)
         self.rule = np.array([s.rule for s in settings], np.int8)
