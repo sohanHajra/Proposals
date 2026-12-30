@@ -381,3 +381,12 @@ No downloads today. Tardis still has me over its free limit, so everything here 
   - *Not checked:* the dropped update check covers the drawn symbols on the build days only. Held out days get the same check when their files are read, after the lock.
   - *Dated plan:* the real day runner with the unit per symbol day, the repricing arm with no delay and the bootstrap come next, 2026-12-30 to 2027-01-02. At 74<!--nc--> CPU seconds a day, the 120<!--nc--> build symbol days would take under 2.5<!--nc--> CPU hours if none is heavier than BTCUSDT, which the first real runner will show.
   - *Kept outside the repo:* the per episode recovery values (about 30<!--nc--> files) stay on my machine since they rebuild exactly from the seeds. The cell files keep the measured and model LCs and their errors.
+
+## 2026-12-29 (Tue) · a vendor study of book walks on Polymarket
+
+- Read DepthFeed (2026), a study by a company that sells prediction market book data, of what a market order costs against the displayed book on Polymarket's short Up/Down crypto contracts over one month. Note in [library/depthfeed-2026-polymarket-1000-dollar-order.md](../library/depthfeed-2026-polymarket-1000-dollar-order.md). I read the page, its results files, its script and its query, and checked the page's numbers against the files.
+- It walks one snapshot per contract minute at zero delay, with no refill, so it measures the cost of immediacy for large orders, not the cost of latency. 02 sends the smallest order an exchange accepts and varies the delay, so nothing in it bears on an 02 number. Its line that the same order costs more late in a contract compares different, selected moments, which the note sets out.
+- **What this changes:** Nothing. No code, result or draft text moved, and I haven't added it to the literature review.
+- **Limits and gaps.**
+  - *Can't be checked without buying data:* the books are sold for internal use only, so I took every number from its files as printed and checked only that the page matches them.
+  - *Not read:* the two arXiv papers it cites as related work.

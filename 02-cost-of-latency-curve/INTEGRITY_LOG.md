@@ -220,3 +220,10 @@ What I found when I went back over each piece of work, what I fixed, and what is
 - **Checked, data:** The dropped update check was committed (6f815c1) before it ran. Only the drawn symbols' build day level 2 files were read, each through its committed manifest row, plus BTCUSDT 2026-10-01 for the windows and the timing. No held out, forward or test day was opened.
 - **Noted:** The recovery cells carry two code stamps, 6f815c1 and 08c1087, because a results only commit landed during the run. No code file differs between them.
 - **Open:** Whether the chi square sits low by chance or from something small and systematic in the simulated books. Not chased, since the run passed and a second run needs a decision.
+
+## 2026-12-29 · DepthFeed (2026) note
+
+- **Checked, source:** The note says the study is a vendor study with no named author, no DOI and no peer review, and that the company sells the data it uses. Reading depth names what I read (the page, its results files, script and query) and what I didn't (the books, two cited papers).
+- **Checked, fidelity:** Every number in the note's claims table was matched to the posted results files, and the fee rule in the script to Polymarket's fee page.
+- **Found:** The page's line that the same bitcoin order costs more at minute twelve than at minute four compares samples of different size and makeup, since only moments with the mid between ten and ninety cents are kept. Recorded in the note as the study's, not fixed by me.
+- **Checked, scope:** Every link to 01 and 02 in the note is marked context. Nothing in 02 rests on it.
