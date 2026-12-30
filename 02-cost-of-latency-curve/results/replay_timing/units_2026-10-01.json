@@ -1,0 +1,53 @@
+{
+ "day": "2026-10-01",
+ "symbols": 2,
+ "notional_binds": 1,
+ "units": {
+  "BTCUSDT": {
+   "mid": 83569.35,
+   "mid_ts_us": 1790812800728945,
+   "best_bid_ticks": 835693,
+   "best_ask_ticks": 835694,
+   "tick": 0.1,
+   "min_qty": "0.001",
+   "step": "0.001",
+   "min_notional": "50",
+   "unit": "0.001",
+   "unit_notional": 83.56935000000001,
+   "notional_binds": false
+  },
+  "MEUSDT": {
+   "mid": 0.07614,
+   "mid_ts_us": 1790812800608820,
+   "best_bid_ticks": 7613,
+   "best_ask_ticks": 7615,
+   "tick": 1e-05,
+   "min_qty": "0.1",
+   "step": "0.1",
+   "min_notional": "5",
+   "unit": "65.7",
+   "unit_notional": 5.002398,
+   "notional_binds": true
+  }
+ },
+ "provenance": {
+  "code_commit": "7e2b570",
+  "inputs": [
+   {
+    "file": "binance-futures_incremental_book_L2_2026-10-01_BTCUSDT.csv.gz",
+    "sha256": "c512dcd1c20675d85f3ebbe91d6c0ceeb573b907a8f6620aa729dfecdc759c42",
+    "manifest": "data/MANIFEST.md"
+   },
+   {
+    "file": "binance-futures_incremental_book_L2_2026-10-01_MEUSDT.csv.gz",
+    "sha256": "7431289ab83165914a0cf6f3ff59b5703e8589de99563776dabe4a937dc2901d",
+    "manifest": "data/MANIFEST.md"
+   },
+   {
+    "file": "fapi_v1_exchangeInfo_2026-12-28T182024Z.json",
+    "sha256": "5d78bf1df7b010229fd362bac3344e15901438059fcdf20733160ee5fd7238ca",
+    "manifest": "data/MANIFEST.md"
+   }
+  ]
+ }
+}
