@@ -21,8 +21,9 @@ CROSS, ZERO, DELAY = 0, 1, 2
 P_NONE, P_MARKET, P_PRICE = 0, 1, 2
 U_BUF = 4096
 # g: episode now, next episode, close time, skipped, short book, no bid, in snapshot, best bid, best ask,
-# dropped, t0, lowest and highest slot touched since the last clear
-G_CUR, G_NEXT, G_CLOSE, G_SKIP, G_SHORT, G_NOBID, G_SNAP, G_BB, G_BA, G_DROP, G_T0, G_LO, G_HI = range(13)
+# dropped, t0, lowest and highest slot touched since the last clear, levels shown on each side
+G_CUR, G_NEXT, G_CLOSE, G_SKIP, G_SHORT, G_NOBID, G_SNAP, G_BB, G_BA, G_DROP, G_T0, G_LO, G_HI, G_NB, G_NA = range(15)
+N_G = 15
 
 
 @njit(cache=True)
@@ -97,6 +98,7 @@ def _set_level(bid, ask, g, sd, j, q, snap):
             ask[g[G_LO]:g[G_HI] + 1] = 0.0
         g[G_LO], g[G_HI] = size, -1
         g[G_BB], g[G_BA] = -1, -1
+        g[G_NB], g[G_NA] = 0, 0
     g[G_SNAP] = 1 if snap else 0
     if j < 0 or j >= size:
         g[G_DROP] += 1
@@ -107,20 +109,26 @@ def _set_level(bid, ask, g, sd, j, q, snap):
     if j > g[G_HI]:
         g[G_HI] = j
     if sd == 0:
+        g[G_NB] += (v > 0.0) - (bid[j] > 0.0)
         bid[j] = v
         if v > 0.0:
             if j > g[G_BB]:
                 g[G_BB] = j
+        elif g[G_NB] == 0:
+            g[G_BB] = -1
         elif j == g[G_BB]:
             b = j - 1
             while b >= 0 and bid[b] <= 0.0:
                 b -= 1
             g[G_BB] = b
     else:
+        g[G_NA] += (v > 0.0) - (ask[j] > 0.0)
         ask[j] = v
         if v > 0.0:
             if g[G_BA] < 0 or j < g[G_BA]:
                 g[G_BA] = j
+        elif g[G_NA] == 0:
+            g[G_BA] = -1
         elif j == g[G_BA]:
             a = j + 1
             while a < size and ask[a] <= 0.0:
@@ -308,7 +316,7 @@ class FastRun:
             raise ValueError("episodes overlap")
         self.lo = int(lo)
         self.bid, self.ask = np.zeros(int(size)), np.zeros(int(size))
-        self.g = np.zeros(13, np.int64)
+        self.g = np.zeros(N_G, np.int64)
         self.g[[G_CUR, G_BB, G_BA, G_HI]] = -1
         self.g[G_LO] = int(size)
         self.vals = np.full((ns, len(self.eps)), np.nan)
