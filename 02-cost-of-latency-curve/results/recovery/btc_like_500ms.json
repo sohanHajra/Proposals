@@ -1,0 +1,134 @@
+{
+ "point": "btc_like",
+ "sigma": 0.027511815643464898,
+ "delta": 0.058,
+ "mu": 3.77,
+ "tick": 5.8e-05,
+ "delay_ms": 500,
+ "T": 10.0,
+ "n": 20,
+ "r": 0.33541019662496846,
+ "mu_dt": 1.885,
+ "under_pass_rule": false,
+ "episodes": 20000,
+ "skipped": 0,
+ "short_book": 0,
+ "no_bid_at_decision": 0,
+ "dropped": 0,
+ "lc": {
+  "500ms/front/walk/section3": {
+   "measured": 0.17793078136207585,
+   "model": 0.1881504100104463,
+   "se": 0.006562435645028041,
+   "z": -1.5572920179587957,
+   "episodes_used": 20000
+  },
+  "500ms/front/walk/figure6": {
+   "measured": 0.17766559133733217,
+   "model": 0.18565380527694686,
+   "se": 0.00672300606714397,
+   "z": -1.1881907973657673,
+   "episodes_used": 20000
+  },
+  "500ms/front/limit/section3": {
+   "measured": 0.17803216727558102,
+   "model": 0.1881504100104463,
+   "se": 0.006563256982601337,
+   "z": -1.541649635491635,
+   "episodes_used": 20000
+  },
+  "500ms/front/limit/figure6": {
+   "measured": 0.17772950637434004,
+   "model": 0.18565380527694686,
+   "se": 0.006723834908702834,
+   "z": -1.1785385884995767,
+   "episodes_used": 20000
+  },
+  "500ms/random/walk/section3": {
+   "measured": 0.17793078136207585,
+   "model": 0.1881504100104463,
+   "se": 0.006562435645028041,
+   "z": -1.5572920179587957,
+   "episodes_used": 20000
+  },
+  "500ms/random/walk/figure6": {
+   "measured": 0.17766559133733217,
+   "model": 0.18565380527694686,
+   "se": 0.00672300606714397,
+   "z": -1.1881907973657673,
+   "episodes_used": 20000
+  },
+  "500ms/random/limit/section3": {
+   "measured": 0.17803216727558102,
+   "model": 0.1881504100104463,
+   "se": 0.006563256982601337,
+   "z": -1.541649635491635,
+   "episodes_used": 20000
+  },
+  "500ms/random/limit/figure6": {
+   "measured": 0.17772950637434004,
+   "model": 0.18565380527694686,
+   "se": 0.006723834908702834,
+   "z": -1.1785385884995767,
+   "episodes_used": 20000
+  },
+  "500ms/back/walk/section3": {
+   "measured": 0.17793078136207585,
+   "model": 0.1881504100104463,
+   "se": 0.006562435645028041,
+   "z": -1.5572920179587957,
+   "episodes_used": 20000
+  },
+  "500ms/back/walk/figure6": {
+   "measured": 0.17766559133733217,
+   "model": 0.18565380527694686,
+   "se": 0.00672300606714397,
+   "z": -1.1881907973657673,
+   "episodes_used": 20000
+  },
+  "500ms/back/limit/section3": {
+   "measured": 0.17803216727558102,
+   "model": 0.1881504100104463,
+   "se": 0.006563256982601337,
+   "z": -1.541649635491635,
+   "episodes_used": 20000
+  },
+  "500ms/back/limit/figure6": {
+   "measured": 0.17772950637434004,
+   "model": 0.18565380527694686,
+   "se": 0.006723834908702834,
+   "z": -1.1785385884995767,
+   "episodes_used": 20000
+  }
+ },
+ "v0": {
+  "front": {
+   "mean": 0.058122472800000005,
+   "model": 0.058,
+   "se": 5.873432111642101e-05,
+   "z": 2.0851998911716567
+  },
+  "random": {
+   "mean": 0.058122472800000005,
+   "model": 0.058,
+   "se": 5.873432111642101e-05,
+   "z": 2.0851998911716567
+  },
+  "back": {
+   "mean": 0.058122472800000005,
+   "model": 0.058,
+   "se": 5.873432111642101e-05,
+   "z": 2.0851998911716567
+  }
+ },
+ "cpu_s": 2.0708580000000003,
+ "wall_s": 2.9244626519998747,
+ "peak_rss_mb": 495.6015625,
+ "provenance": {
+  "code_commit": "08c1087",
+  "episode_seeds": "SeedSequence([20261228, point, delay_ms, episode])",
+  "bootstrap": "500 draws over episodes, default_rng(20261128)",
+  "random_queue_seed": "engine default (20261128, setting index)",
+  "values_file": "btc_like_500ms.npz"
+ }
+}
