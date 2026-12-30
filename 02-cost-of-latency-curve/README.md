@@ -4,7 +4,7 @@ Does the cost of latency on real order books follow Moallemi and Sağlam (2013)?
 
 ## Status
 
-🟡 In progress. The feasibility check (Step 0) is done and the replay is being built. A second model, the same programme with a bid that moves in ticks, now sits beside the Brownian one, since on the build days the mid mostly sits still for a whole delay window and then jumps. The 60 crypto symbols are drawn, their build day inputs are measured, and the tick model has been run on them. A first replay engine is written, and on simulated paths it gives the same values as the model's trader worked out by hand. The faster version and the recovery test come next. No preregistration yet and no test data opened. Updated 2026-12-28.
+🟡 In progress. The feasibility check (Step 0) is done and the replay is being built. A second model, the same programme with a bid that moves in ticks, now sits beside the Brownian one, since on the build days the mid mostly sits still for a whole delay window and then jumps. The 60 crypto symbols are drawn, their build day inputs are measured, and the tick model has been run on them. The replay engine is written twice, plainly and compiled for whole days, and the two give identical values on simulated and real books. On books simulated from the model it gives back the model's LC within the rule I set before running it, and none of the level updates the book drops comes near the touch on any drawn symbol day. The runner for real days comes next. No preregistration yet and no test data opened. Updated 2026-12-29.
 
 - [Proposal](PROPOSAL.md)
 - [Literature review](LITERATURE_REVIEW.md)
@@ -13,7 +13,7 @@ Does the cost of latency on real order books follow Moallemi and Sağlam (2013)?
 - [Integrity log](INTEGRITY_LOG.md)
 - [Model check](model-check/README.md), with its [predictions](model-check/PREDICTIONS.md) written before any simulation code
 - [Solver](solver/README.md), the exact model for any parameters, with its [checks](solver/PREDICTIONS.md) written before the code, and the [tick model](solver/PREDICTIONS_tick.md) beside it
-- [Replay](replay/README.md), being built on build days only. So far the book, the Tardis loaders, the queue rules from 01, the build day inputs and a first engine
+- [Replay](replay/README.md), being built on build days only. So far the book, the Tardis loaders, the queue rules from 01, the build day inputs, the engine in plain and compiled form, and its [recovery test](replay/RECOVERY_TEST.md)
 
 ## Step 0. Is there anything to test?
 

@@ -17,4 +17,7 @@ The pieces of the 02 replay as they get built. So far there's the book, the load
 - `engine.py` is the replay in plain Python, written to be read, with its rules in [ENGINE.md](ENGINE.md). `fast_engine.py` is the same replay compiled with numba for whole days, fed in chunks that never split a timestamp. [tests/test_fast_engine.py](tests/test_fast_engine.py) needs the two to give identical values on books simulated from the model at all six delays and on ten real minutes of BTCUSDT, and `time_fast.py` times both on two real windows and the compiled one on a whole day.
 - `model_books.py` simulates books from Moallemi and Sağlam's Section 3 model for the [recovery test](RECOVERY_TEST.md). `episode_arrays` is the same episode built with numpy, checked against the loop.
 
+- `recovery.py` runs the recovery test one point and delay at a time and applies its pass rule ([results](../results/recovery/)). The per episode values stay outside git and rebuild from the seeds.
+- `dropped_check.py` measures how near the touch each level update the book drops comes, for every drawn symbol day ([results](../results/dropped/)).
+
 Still to come is the runner for real days.

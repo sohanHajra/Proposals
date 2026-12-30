@@ -1342,3 +1342,109 @@ tv2.btc10.path500:
   path: by_delay.500.tick.measured_jumps.path.lc.section3
   value: 0.113
   tol: 0.0005
+fe.w1.diff:
+  file: results/fast_engine/check_2026-12-29.json
+  path: windows.0.compare.max_abs_diff
+  value: 0.0
+  tol: 0
+fe.w1.dropped:
+  file: results/fast_engine/check_2026-12-29.json
+  path: windows.0.dropped_in_compiled_book
+  value: 8206
+  tol: 0
+fe.w2.dropped:
+  file: results/fast_engine/check_2026-12-29.json
+  path: windows.1.dropped_in_compiled_book
+  value: 8629
+  tol: 0
+fe.w1.plain:
+  file: results/fast_engine/check_2026-12-29.json
+  path: windows.0.plain_cpu_s
+  value: 44
+  tol: 0.5
+fe.w1.fast:
+  file: results/fast_engine/check_2026-12-29.json
+  path: windows.0.compiled_cpu_s
+  value: 0.84
+  tol: 0.005
+fe.w2.plain:
+  file: results/fast_engine/check_2026-12-29.json
+  path: windows.1.plain_cpu_s
+  value: 53
+  tol: 0.5
+fe.w2.fast:
+  file: results/fast_engine/check_2026-12-29.json
+  path: windows.1.compiled_cpu_s
+  value: 0.64
+  tol: 0.005
+fe.day.settings:
+  file: results/fast_engine/check_2026-12-29.json
+  path: whole_day.settings
+  value: 79
+  tol: 0
+fe.day.cpu:
+  file: results/fast_engine/check_2026-12-29.json
+  path: whole_day.cpu_s
+  value: 74
+  tol: 0.5
+fe.day.engine:
+  file: results/fast_engine/check_2026-12-29.json
+  path: whole_day.engine_wall_s
+  value: 30
+  tol: 0.5
+fe.day.peak:
+  file: results/fast_engine/check_2026-12-29.json
+  path: whole_day.peak_rss_mb
+  value: 1.0
+  tol: 0.05
+  scale: 0.0009765625
+rec.cells:
+  file: results/recovery/summary.json
+  path: cells
+  value: 24
+  tol: 0
+rec.maxz:
+  file: results/recovery/summary.json
+  path: max_abs_z
+  value: 2.6
+  tol: 0.05
+rec.n2:
+  file: results/recovery/summary.json
+  path: count_abs_z_above_2
+  value: 2
+  tol: 0
+rec.chi2:
+  file: results/recovery/summary.json
+  path: chi2
+  value: 39.8
+  tol: 0.05
+rec.p:
+  file: results/recovery/summary.json
+  path: p
+  value: 0.022
+  tol: 0.0005
+rec.r035.10:
+  file: results/recovery/r0.35_10ms.json
+  path: lc.10ms/front/walk/section3.z
+  value: -2.6
+  tol: 0.05
+rec.limit.r035.500:
+  file: results/recovery/r0.35_500ms.json
+  path: lc.500ms/front/limit/section3.z
+  value: 8.0
+  tol: 0.05
+drop.pass.oct:
+  file: results/dropped/run_2026-10-01.json
+  path: passed
+  value: 60
+  tol: 0
+drop.pass.nov:
+  file: results/dropped/run_2026-11-01.json
+  path: passed
+  value: 60
+  tol: 0
+drop.min:
+  file: results/dropped/2026-11-01_LSKUSDT.json
+  path: min_fraction_of_touch
+  value: 0.78
+  tol: 0.005

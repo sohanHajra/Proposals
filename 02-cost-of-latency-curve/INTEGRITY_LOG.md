@@ -210,3 +210,13 @@ What I found when I went back over each piece of work, what I fixed, and what is
 - **Closed, data:** The listed tick sizes fit every level price of the drawn symbols on both build days, which settles the open tick item from this morning for them.
 - **Open, design:** The size of one unit, and whether a bid moving through a resting order fills it. Both before the lock.
 - **Noted:** The tick_v2 and tick_draw stamps say "+changes" because the replay README was edited but not committed while they ran. No code file differed from 8a72537.
+
+## 2026-12-29 · compiled engine, recovery run, dropped updates
+
+- **Checked, logic:** The compiled engine gives the same floats as engine.py in every episode, bit for bit, on simulated model books at all six delays and on three real BTCUSDT windows (ten minutes in the tests, two of 20 minutes timed). The equality test was written and passing before the compiled engine was used for anything. A chunked feed gives the same values as one feed.
+- **Found and fixed:** The compiled book scanned its whole array whenever a side emptied, about 200 times slower on the simulated books. Caught timing the recovery run before it started, fixed by counting levels per side; the equality tests passed again before the run. Values didn't change, so this isn't a fix after a failed run.
+- **Checked, bias:** The recovery run went once, with the seeds, episode count and rule in RECOVERY_TEST.md, and the speed timing beforehand used other seeds and printed only times. Its pass is reported with its weak spot, a chi square p of 0.022 against a floor of 0.01. Fill at limit's large z at r 0.35 is reported in full beside the primary.
+- **Checked, scope:** The recovery books can't tell the three queue rules apart (one unit at the ask, every cancel takes the level). Written down as a limit rather than read as agreement.
+- **Checked, data:** The dropped update check was committed (6f815c1) before it ran. Only the drawn symbols' build day level 2 files were read, each through its committed manifest row, plus BTCUSDT 2026-10-01 for the windows and the timing. No held out, forward or test day was opened.
+- **Noted:** The recovery cells carry two code stamps, 6f815c1 and 08c1087, because a results only commit landed during the run. No code file differs between them.
+- **Open:** Whether the chi square sits low by chance or from something small and systematic in the simulated books. Not chased, since the run passed and a second run needs a decision.
