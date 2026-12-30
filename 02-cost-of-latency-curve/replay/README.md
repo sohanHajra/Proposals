@@ -14,4 +14,7 @@ The pieces of the 02 replay as they get built. So far there's the book, the load
 
 `python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt`. The lock includes the Databento client (0.94.0) for the equity loaders still to come; nothing here calls it yet. Then run `.venv/bin/python -m pytest -q tests`.
 
-Still to come are the queues, the arrival rule, the horizon and the runner that refuses a day whose results already exist.
+- `engine.py` is the replay in plain Python, written to be read, with its rules in [ENGINE.md](ENGINE.md). `fast_engine.py` is the same replay compiled with numba for whole days, fed in chunks that never split a timestamp. [tests/test_fast_engine.py](tests/test_fast_engine.py) needs the two to give identical values on books simulated from the model at all six delays and on ten real minutes of BTCUSDT, and `time_fast.py` times both on two real windows and the compiled one on a whole day.
+- `model_books.py` simulates books from Moallemi and Sağlam's Section 3 model for the [recovery test](RECOVERY_TEST.md). `episode_arrays` is the same episode built with numpy, checked against the loop.
+
+Still to come is the runner for real days.
