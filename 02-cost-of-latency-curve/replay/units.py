@@ -3,7 +3,8 @@ accepts, the larger of minQty and the minimum notional over the 00:00 UTC mid, r
 
     python units.py DAY --raw DIR --info exchangeInfo.json --out results/replay
 
-The mid is the touch of the level 2 file's opening snapshot. Refuses to write over a units file that exists.
+The mid is the touch after the level 2 file's first timestamp: the opening snapshot and any updates sharing
+its timestamp. Refuses to write over a units file that exists.
 """
 
 import argparse
@@ -12,9 +13,6 @@ import subprocess
 import sys
 from decimal import ROUND_CEILING, Decimal
 from pathlib import Path
-
-import numpy as np
-import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -39,20 +37,30 @@ def unit(mid, min_qty, step, notional):
     return q, by_notional > Decimal(min_qty)
 
 
+def touch_after_first(ts, snap, side, pidx, amt):
+    """Timestamp, best bid and best ask (tick indices) of the book after every row of the first timestamp,
+    which opens with the day's snapshot and can carry updates after it."""
+    t0 = ts[0]
+    if not snap[0]:
+        raise ValueError("file does not open with a snapshot")
+    book = ({}, {})
+    for i in range(len(ts)):
+        if ts[i] != t0:
+            break
+        b = book[int(side[i])]
+        if amt[i] > 0:
+            b[int(pidx[i])] = amt[i]
+        else:
+            b.pop(int(pidx[i]), None)
+    else:
+        raise ValueError("first timestamp fills the whole chunk")
+    return int(t0), max(book[0]), min(book[1])
+
+
 def opening_touch(path, tick):
-    """Timestamp, best bid and best ask (tick indices) of the file's first timestamp."""
-    df = next(pd.read_csv(path, usecols=tardis.L2_COLS, chunksize=500_000,
-                          dtype={"local_timestamp": np.int64, "side": "category", "price": np.float64,
-                                 "amount": np.float64}, true_values=["true"], false_values=["false"]))
-    t0 = int(df["local_timestamp"].iloc[0])
-    d = df[(df["local_timestamp"] == t0) & (df["amount"] > 0)]
-    if not d["is_snapshot"].all():
-        raise ValueError("first timestamp is not a snapshot")
-    pidx, _ = tardis.ticks(d["price"].to_numpy(), tick)
-    ask = (d["side"] == "ask").to_numpy()
-    if len(d) == len(df):
-        raise ValueError("opening snapshot fills the whole first chunk")
-    return t0, int(pidx[~ask].max()), int(pidx[ask].min())
+    ts, snap, side, price, amt = next(tardis.l2_chunks(path, 500_000))
+    pidx, _ = tardis.ticks(price, tick)
+    return touch_after_first(ts, snap, side, pidx, amt)
 
 
 def main():

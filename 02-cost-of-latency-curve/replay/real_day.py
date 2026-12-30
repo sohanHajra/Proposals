@@ -29,6 +29,7 @@ import engine as E  # noqa: E402
 import fast_engine as F  # noqa: E402
 import real_window as RW  # noqa: E402
 import tardis  # noqa: E402
+import units  # noqa: E402
 
 ROOT = HERE.parent
 MANIFEST = ROOT / "data" / "MANIFEST.md"
@@ -157,7 +158,10 @@ def run_one(day, sym, raw, out_dir, values_dir, inputs_file, unit_row, unit_file
     def checked(fs):
         for ev, last, first in fs:
             if not first_mid:
-                first_mid.append(RW.first_touch_mid(ev, tick))
+                lv = ev["kind"] == E.LEVEL
+                _, bb, ba = units.touch_after_first(ev["ts"][lv], ev["snap"][lv], ev["side"][lv], ev["px"][lv],
+                                                    ev["q"][lv])
+                first_mid.append((bb + ba) / 2 * tick)
                 if abs(first_mid[0] - unit_row["mid"]) > 1e-9 * unit_row["mid"]:
                     raise ValueError("opening mid differs from the units file")
             yield ev, last, first

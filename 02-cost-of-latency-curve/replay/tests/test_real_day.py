@@ -90,3 +90,12 @@ def test_settings_cover_both_fill_rules_and_the_repricing_arm():
     keys = [s.key() for s in RD.settings()]
     assert len(keys) == len(set(keys)) == 1 + 2 * (3 + 6 * 3 * 2 + 6 * 3)
     assert "500ms/back/limit/section3/bid_through" in keys and "reprice/1ms/random/bid_through" in keys
+
+
+def test_opening_touch_takes_updates_that_share_the_snapshot_timestamp():
+    ts = np.array([5, 5, 5, 5, 5, 5, 6])
+    snap = np.array([True, True, True, True, False, False, False])
+    side = np.array([0, 0, 1, 1, 1, 0, 0])
+    px = np.array([100, 99, 102, 103, 102, 101, 104])
+    amt = np.array([1.0, 1.0, 1.0, 1.0, 0.0, 2.0, 1.0])
+    assert U.touch_after_first(ts, snap, side, px, amt) == (5, 101, 103)
