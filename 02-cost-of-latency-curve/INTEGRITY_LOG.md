@@ -227,3 +227,16 @@ What I found when I went back over each piece of work, what I fixed, and what is
 - **Checked, fidelity:** Every number in the note's claims table was matched to the posted results files, and the fee rule in the script to Polymarket's fee page.
 - **Found:** The page's line that the same bitcoin order costs more at minute twelve than at minute four compares samples of different size and makeup, since only moments with the mid between ten and ninety cents are kept. Recorded in the note as the study's, not fixed by me.
 - **Checked, scope:** Every link to 01 and 02 in the note is marked context. Nothing in 02 rests on it.
+
+## 2026-12-30 · runner for real days, repricing arm, 120 build symbol days
+
+- **Checked, bias:** The repricing arm's price rule and the runner's open choices were written in the replay README and committed before the first real run. The units were committed before any replay read them. Nothing was tuned after the build day numbers came in. The summary's count of days where V(0) isn't above V(cross) was added after I saw such days in the first files, and its commit says so. It only counts.
+- **Checked, logic:** The runner gives the recovery values episode for episode on the recovery books, at three points and delays. The repricing trader matches zero latency exactly where the model says it should, and both engines agree on it to the last digit. The dropped level updates in the runner, 3,518,533<!--nc--> over the 120 days, match the dropped update check's 3.52<!--nc--> million.
+- **Found and fixed:** The opening touch first assumed the first timestamp held only snapshot rows. REZUSDT on 2026-10-01 breaks that. Caught by the units run stopping on it, before any replay. Fixed to take every row of that timestamp, with a test, and the 2026-10-01 units were written by the fixed code.
+- **Open, design:** 45<!--nc--> of 120<!--nc--> symbol days have V(0) at or below V(cross) under front, 48<!--nc--> under random and back, so their LC has no meaning as defined. The 1<!--nc--> ms premium rounds to zero ticks on 10<!--nc--> days. Measured LC sits far above the model at 1<!--nc--> ms on the days where it is defined. Reported as possible replay problems, not fixed.
+- **Open, design:** The per episode values sit outside git in data/replay_values, hashed in each results file, while ENGINE.md says the results file holds every value. The departure is written in the replay README. Not settled.
+- **Open, data:** The count of 117<!--nc--> of 123<!--nc--> for the notional floor in my working notes from 2026-12-28 doesn't reproduce. It is 116<!--nc--> of 120<!--nc--> with the 00:00 UTC mid. The 123<!--nc--> may have counted three files that aren't symbol days. Unchecked.
+- **Open, all of the above:** each needs a decision before the lock. None is resolved in this entry.
+- **Noted:** The 2026-11-01 units file carries an earlier code stamp (6b64731) than the 2026-10-01 one (7e2b570). The fix between them only changes files whose first timestamp also has updates, and none of the 2026-11-01 files does, since that run went through without stopping.
+- **Checked, data:** Only the drawn symbols' build day files and BTCUSDT and MEUSDT on 2026-10-01 were read, each through its committed manifest row. No held out, forward or test day was downloaded or opened.
+

@@ -4,7 +4,7 @@ Does the cost of latency on real order books follow Moallemi and Sağlam (2013)?
 
 ## Status
 
-🟡 In progress. The feasibility check (Step 0) is done and the replay is being built. A second model, the same programme with a bid that moves in ticks, now sits beside the Brownian one, since on the build days the mid mostly sits still for a whole delay window and then jumps. The 60 crypto symbols are drawn, their build day inputs are measured, and the tick model has been run on them. The replay engine is written twice, plainly and compiled for whole days, and the two give identical values on simulated and real books. On books simulated from the model it gives back the model's LC within the rule I set before running it, though the chi square p of 0.022 sits close to the 0.01 floor, and none of the level updates the book drops comes near the touch on any drawn symbol day. The runner for real days comes next. No preregistration yet and no test data opened. Updated 2026-12-30.
+🟡 In progress. The feasibility check (Step 0) is done and the replay is being built. A second model, the same programme with a bid that moves in ticks, now sits beside the Brownian one, since on the build days the mid mostly sits still for a whole delay window and then jumps. The 60 crypto symbols are drawn, their build day inputs are measured, and the tick model has been run on them. The replay engine is written twice, plainly and compiled for whole days, and the two give identical values on simulated and real books. On books simulated from the model it gives back the model's LC within the rule I set before running it, though the chi square p of 0.022 sits close to the 0.01 floor, and none of the level updates the book drops comes near the touch on any drawn symbol day. The runner for real days now exists, with the repricing arm beside it, and has replayed all 120<!--nc--> drawn symbols' build days. On 45<!--c:rp.v0.front--> of them the zero latency trader does no better than selling at the bid, so LC has no positive denominator there, and where it does the measured LC sits well above the model even at 1<!--nc--> ms. Both point at the replay before they say anything about latency. They and the other open points in the [notebook](LAB_NOTEBOOK.md) need a decision before the lock. No preregistration yet and no test data opened. Updated 2026-12-30.
 
 - [Proposal](PROPOSAL.md)
 - [Literature review](LITERATURE_REVIEW.md)
@@ -13,7 +13,7 @@ Does the cost of latency on real order books follow Moallemi and Sağlam (2013)?
 - [Integrity log](INTEGRITY_LOG.md)
 - [Model check](model-check/README.md), with its [predictions](model-check/PREDICTIONS.md) written before any simulation code
 - [Solver](solver/README.md), the exact model for any parameters, with its [checks](solver/PREDICTIONS.md) written before the code, and the [tick model](solver/PREDICTIONS_tick.md) beside it
-- [Replay](replay/README.md), being built on build days only. So far the book, the Tardis loaders, the queue rules from 01, the build day inputs, the engine in plain and compiled form, and its [recovery test](replay/RECOVERY_TEST.md)
+- [Replay](replay/README.md), being built on build days only. So far the book, the Tardis loaders, the queue rules from 01, the build day inputs, the engine in plain and compiled form, its [recovery test](replay/RECOVERY_TEST.md), and the runner for real days
 
 ## Step 0. Is there anything to test?
 

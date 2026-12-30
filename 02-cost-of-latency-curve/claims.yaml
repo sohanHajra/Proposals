@@ -1448,3 +1448,133 @@ drop.min:
   path: min_fraction_of_touch
   value: 0.78
   tol: 0.005
+rp.days:
+  file: results/replay/summary.json
+  path: symbol_days
+  value: 120
+  tol: 0
+rp.skipped:
+  file: results/replay/summary.json
+  path: counts.skipped
+  value: 120
+  tol: 0
+rp.short:
+  file: results/replay/summary.json
+  path: counts.short_book
+  value: 0
+  tol: 0
+rp.cpu:
+  file: results/replay/summary.json
+  path: timing.cpu_s_total
+  value: 2939
+  tol: 0.5
+rp.wall:
+  file: results/replay/summary.json
+  path: timing.wall_s_total
+  value: 1646
+  tol: 0.5
+rp.median:
+  file: results/replay/summary.json
+  path: timing.cpu_s_median
+  value: 26
+  tol: 0.5
+rp.max:
+  file: results/replay/summary.json
+  path: timing.cpu_s_max
+  value: 34
+  tol: 0.5
+rp.min:
+  file: results/replay/summary.json
+  path: timing.cpu_s_min
+  value: 2.7
+  tol: 0.05
+rp.peak:
+  file: results/replay/summary.json
+  path: timing.peak_rss_mb_max
+  value: 845
+  tol: 0.5
+rp.btc.cpu:
+  file: results/replay_timing/2026-10-01_BTCUSDT.json
+  path: cpu_s
+  value: 80
+  tol: 0.5
+rp.btc.peak:
+  file: results/replay_timing/2026-10-01_BTCUSDT.json
+  path: peak_rss_mb
+  value: 911
+  tol: 0.5
+rp.binds.oct:
+  file: results/replay/units_2026-10-01.json
+  path: notional_binds
+  value: 58
+  tol: 0
+rp.binds.nov:
+  file: results/replay/units_2026-11-01.json
+  path: notional_binds
+  value: 58
+  tol: 0
+rp.v0.front:
+  file: results/replay/summary.json
+  path: v0_not_above_cross_count.trades_only.front
+  value: 45
+  tol: 0
+rp.v0.oct:
+  file: results/replay/summary.json
+  path: v0_not_above_cross_front_by_day.2026-10-01
+  value: 24
+  tol: 0
+rp.v0.nov:
+  file: results/replay/summary.json
+  path: v0_not_above_cross_front_by_day.2026-11-01
+  value: 21
+  tol: 0
+rp.v0.back:
+  file: results/replay/summary.json
+  path: v0_not_above_cross_count.trades_only.back
+  value: 48
+  tol: 0
+rp.onetick:
+  file: results/replay/summary.json
+  path: zero_latency_one_tick_above_bid
+  value: 73
+  tol: 0
+rp.zeroprem.1:
+  file: results/replay/summary.json
+  path: first_premium_zero_ticks.1
+  value: 10
+  tol: 0
+rp.kept:
+  file: results/replay/summary.json
+  path: medians_where_v0_above_cross.trades_only.symbol_days
+  value: 75
+  tol: 0
+rp.kept.1.meas:
+  file: results/replay/summary.json
+  path: medians_where_v0_above_cross.trades_only.by_delay.1.front/walk
+  value: 0.23
+  tol: 0.005
+rp.kept.1.model:
+  file: results/replay/summary.json
+  path: medians_where_v0_above_cross.trades_only.by_delay.1.model_section3
+  value: 0.024
+  tol: 0.0005
+rp.kept.500.meas:
+  file: results/replay/summary.json
+  path: medians_where_v0_above_cross.trades_only.by_delay.500.front/walk
+  value: 0.49
+  tol: 0.005
+rp.kept.500.model:
+  file: results/replay/summary.json
+  path: medians_where_v0_above_cross.trades_only.by_delay.500.model_section3
+  value: 0.33
+  tol: 0.005
+rp.rep.500:
+  file: results/replay/summary.json
+  path: medians_where_v0_above_cross.trades_only.by_delay.500.reprice/front
+  value: 0.070
+  tol: 0.0005
+rp.rep.100:
+  file: results/replay/summary.json
+  path: medians_where_v0_above_cross.trades_only.by_delay.100.reprice/front
+  value: 0.036
+  tol: 0.0005
