@@ -61,6 +61,14 @@ def main():
     for rule, bt in (("trades_only", ""), ("bid_through", "/bid_through")):
         res["v0_not_above_cross"][rule] = {q: [f"{d['day']} {d['symbol']}" for d in days if gap(d, q, bt) <= 0]
                                            for q in ("front", "random", "back")}
+    res["v0_not_above_cross_count"] = {r: {q: len(v) for q, v in x.items()} for r, x in res["v0_not_above_cross"].items()}
+    res["v0_not_above_cross_front_by_day"] = {k: sum(v.startswith(k) for v in res["v0_not_above_cross"]["trades_only"]["front"])
+                                              for k in res["by_day"]}
+    res["zero_latency_one_tick_above_bid"] = sum(d["inputs"]["delta_ticks"] == 1 for d in days)
+    res["first_premium_zero_ticks"] = {dl: sum((d["premia"][dl]["first_ticks"] or 0) <= 0 for d in days) for dl in DELAYS}
+    runs = [json.loads(f.read_text()) for f in sorted(Path(a.dir).glob("run_*.json"))]
+    res["timing"]["wall_s_total"] = float(sum(r["wall_s"] for r in runs))
+    res["timing"]["jobs"] = sorted({r["jobs"] for r in runs})
     res["medians_where_v0_above_cross"] = {}
     for rule, bt in (("trades_only", ""), ("bid_through", "/bid_through")):
         keep = [d for d in days if gap(d, "front", bt) > 0]
