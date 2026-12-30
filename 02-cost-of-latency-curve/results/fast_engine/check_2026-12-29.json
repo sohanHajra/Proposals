@@ -1,0 +1,105 @@
+{
+ "symbol_day": "BTCUSDT 2026-10-01",
+ "inputs": {
+  "sigma": 5.442835313510759,
+  "delta": 0.10098782425765215,
+  "mu": 3.7667592592592594,
+  "tick": 0.1
+ },
+ "windows": [
+  {
+   "from_us": 1790812800000000,
+   "to_us": 1790814000000000,
+   "events": 1604345,
+   "episodes": 40,
+   "qty": 0.001,
+   "settings": 151,
+   "dropped_in_compiled_book": 8206,
+   "compare": {
+    "identical": true,
+    "max_abs_diff": 0.0,
+    "nan_mismatch": 0,
+    "values": 5889,
+    "skipped": [
+     1,
+     1
+    ],
+    "short_book": [
+     0,
+     0
+    ],
+    "no_bid_at_decision": [
+     0,
+     0
+    ]
+   },
+   "plain_cpu_s": 44.381212999999995,
+   "plain_wall_s": 44.39167616600025,
+   "compiled_cpu_s": 0.8366169999999995,
+   "compiled_wall_s": 0.8368063859998074
+  },
+  {
+   "from_us": 1790861400000000,
+   "to_us": 1790862600000000,
+   "events": 4783630,
+   "episodes": 40,
+   "qty": 0.001,
+   "settings": 151,
+   "dropped_in_compiled_book": 8629,
+   "compare": {
+    "identical": true,
+    "max_abs_diff": 0.0,
+    "nan_mismatch": 0,
+    "values": 6040,
+    "skipped": [
+     0,
+     0
+    ],
+    "short_book": [
+     0,
+     0
+    ],
+    "no_bid_at_decision": [
+     0,
+     0
+    ]
+   },
+   "plain_cpu_s": 53.08500000000001,
+   "plain_wall_s": 53.09370769099996,
+   "compiled_cpu_s": 0.6447759999999931,
+   "compiled_wall_s": 0.6447795280000719
+  }
+ ],
+ "whole_day": {
+  "settings": 79,
+  "qty": 0.001,
+  "episodes": 2880,
+  "skipped": 1,
+  "short_book": 0,
+  "no_bid_at_decision": 0,
+  "dropped": 621051,
+  "values_nan": 79,
+  "values": 227520,
+  "feeds": 74,
+  "cpu_s": 74.248651,
+  "wall_s": 74.2577840949998,
+  "engine_wall_s": 30.157952250000108,
+  "peak_rss_mb": 1034.20703125
+ },
+ "provenance": {
+  "code_commit": "6f815c1",
+  "machine": "2 cores, 7 GB",
+  "inputs": [
+   {
+    "file": "binance-futures_incremental_book_L2_2026-10-01_BTCUSDT.csv.gz",
+    "sha256": "c512dcd1c20675d85f3ebbe91d6c0ceeb573b907a8f6620aa729dfecdc759c42",
+    "manifest": "data/MANIFEST.md"
+   },
+   {
+    "file": "binance-futures_trades_2026-10-01_BTCUSDT.csv.gz",
+    "sha256": "340154b7b0c23e93bc600a318004ef805716c6a94a676421369e3f7df4d16cb3",
+    "manifest": "data/MANIFEST.md"
+   }
+  ]
+ }
+}
