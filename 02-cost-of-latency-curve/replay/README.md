@@ -35,4 +35,6 @@ Choices the engine notes leave open, made before the first real run.
 
 - `summarize_replay.py` puts the counts, timings and medians of every results file in one summary.
 
+- `diag_kernel.py` is the compiled engine with counters added, for the zero latency trader and the delayed trader under front, walk the book, trades only fills. `diag_1ms.py` runs the ten 1<!--nc--> ms checks from [STRESS_TESTS.md](../STRESS_TESTS.md) with it, and stops on any symbol day where its values differ from the stored replay values. `diag_snap.py` counts how many timestamps each snapshot spans. Results in [results/diag_1ms](../results/diag_1ms/).
+
 Still to come are the bootstrap and the equity loaders.

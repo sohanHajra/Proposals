@@ -1578,3 +1578,260 @@ rp.rep.100:
   path: medians_where_v0_above_cross.trades_only.by_delay.100.reprice/front
   value: 0.036
   tol: 0.0005
+
+# 1 ms diagnostic, 2026-12-31
+dg.match:
+  file: results/diag_1ms/summary.json
+  path: values_match_stored
+  value: 120
+  tol: 0
+dg.c1.below1:
+  file: results/diag_1ms/summary.json
+  path: check1.1.days_with_any_below
+  value: 31
+  tol: 0
+dg.c1.all1:
+  file: results/diag_1ms/summary.json
+  path: check1.1.days_all_priced_below
+  value: 17
+  tol: 0
+dg.c1.floor1:
+  file: results/diag_1ms/summary.json
+  path: check1.1.below_by_floor_only_days
+  value: 1
+  tol: 0
+dg.c1.loss1:
+  file: results/diag_1ms/summary.json
+  path: check1.1.mean_floor_loss_ticks_median
+  value: 0.4
+  tol: 0.005
+dg.c1.kept50:
+  file: results/diag_1ms/summary.json
+  path: check1.50.below_share_median_kept
+  value: 0.73
+  tol: 0.005
+dg.c2.same1:
+  file: results/diag_1ms/summary.json
+  path: check2.1ms.same_price_relandings_per_episode_median
+  value: 6702
+  tol: 0.5
+dg.c2.share1:
+  file: results/diag_1ms/summary.json
+  path: check2.1ms.same_price_share_of_rested_landings_median
+  value: 0.9997
+  tol: 0.00005
+dg.c2.add1:
+  file: results/diag_1ms/summary.json
+  path: check2.1ms.queue_added_per_same_price_relanding_units_median
+  value: 0.0042
+  tol: 0.00005
+dg.c2.age1:
+  file: results/diag_1ms/summary.json
+  path: check2.1ms.order_age_ms_median_median_over_days
+  value: 0.51
+  tol: 0.005
+dg.c2.agez:
+  file: results/diag_1ms/summary.json
+  path: check2.zero.order_age_ms_median_median_over_days
+  value: 2159
+  tol: 0.5
+dg.c2.keepz:
+  file: results/diag_1ms/summary.json
+  path: check2.zero.keeps_place_per_episode_median
+  value: 42
+  tol: 0.5
+dg.c3.fz:
+  file: results/diag_1ms/summary.json
+  path: check3.zero.fills_total
+  value: 146673
+  tol: 0
+dg.c3.tz:
+  file: results/diag_1ms/summary.json
+  path: check3.zero.through_total
+  value: 76296
+  tol: 0
+dg.c3.f1:
+  file: results/diag_1ms/summary.json
+  path: check3.1ms.fills_total
+  value: 97780
+  tol: 0
+dg.c3.t1:
+  file: results/diag_1ms/summary.json
+  path: check3.1ms.through_total
+  value: 88543
+  tol: 0
+dg.c3.askz:
+  file: results/diag_1ms/summary.json
+  path: check3.zero.order_at_best_ask_median_all
+  value: 0.59
+  tol: 0.005
+dg.c3.clrz:
+  file: results/diag_1ms/summary.json
+  path: check3.zero.ask_level_cleared_median_all
+  value: 0.41
+  tol: 0.005
+dg.c3.mz:
+  file: results/diag_1ms/summary.json
+  path: check3.zero.mid_move_100ms_ticks_mean_median_all
+  value: 1.15
+  tol: 0.005
+dg.c3.upz:
+  file: results/diag_1ms/summary.json
+  path: check3.zero.mid_up_100ms_share_median_all
+  value: 0.65
+  tol: 0.005
+dg.c3.dnz:
+  file: results/diag_1ms/summary.json
+  path: check3.zero.mid_down_100ms_share_median_all
+  value: 0.03
+  tol: 0.005
+dg.c3.m1:
+  file: results/diag_1ms/summary.json
+  path: check3.1ms.mid_move_100ms_ticks_mean_median_all
+  value: 1.41
+  tol: 0.005
+dg.c3.up1:
+  file: results/diag_1ms/summary.json
+  path: check3.1ms.mid_up_100ms_share_median_all
+  value: 0.67
+  tol: 0.005
+dg.c4.n:
+  file: results/diag_1ms/summary.json
+  path: check4.buy_trades
+  value: 10117701
+  tol: 0
+dg.c4.m:
+  file: results/diag_1ms/summary.json
+  path: check4.matched_within_10ms
+  value: 2457729
+  tol: 0
+dg.c4.tf:
+  file: results/diag_1ms/summary.json
+  path: check4.exchange_order.trade_first
+  value: 1987349
+  tol: 0
+dg.c4.df:
+  file: results/diag_1ms/summary.json
+  path: check4.exchange_order.drop_first
+  value: 402385
+  tol: 0
+dg.c4.ldb:
+  file: results/diag_1ms/summary.json
+  path: check4.local_order.drop_before_trade
+  value: 550851
+  tol: 0
+dg.c4.above:
+  file: results/diag_1ms/summary.json
+  path: check4.trade_above_best_ask
+  value: 4415356
+  tol: 0
+dg.c4.empty:
+  file: results/diag_1ms/summary.json
+  path: check4.trade_at_empty_ask_level
+  value: 411424
+  tol: 0
+dg.c5.n:
+  file: results/diag_1ms/summary.json
+  path: check5.later_snapshots
+  value: 180
+  tol: 0
+dg.c5.days:
+  file: results/diag_1ms/summary.json
+  path: check5.days_with_later_snapshot
+  value: 60
+  tol: 0
+dg.c5.in:
+  file: results/diag_1ms/summary.json
+  path: check5.later_inside_episode
+  value: 120
+  tol: 0
+dg.c5.rest:
+  file: results/diag_1ms/summary.json
+  path: check5.rests_during_snapshot
+  value: 8108
+  tol: 0
+dg.c5.dec:
+  file: results/diag_1ms/summary.json
+  path: check5.decisions_during_snapshot
+  value: 22768
+  tol: 0
+dg.c6.z:
+  file: results/diag_1ms/summary.json
+  path: check6.days_zero_latency_at_bid
+  value: 0
+  tol: 0
+dg.c6.d1:
+  file: results/diag_1ms/summary.json
+  path: check6.1ms.days_with_zero_tick_decisions
+  value: 17
+  tol: 0
+dg.c6.m1:
+  file: results/diag_1ms/summary.json
+  path: check6.1ms.zero_tick_landings_marketable
+  value: 38562
+  tol: 0
+dg.c8.mk1:
+  file: results/diag_1ms/summary.json
+  path: check8.1.marketable_share_of_landings_median
+  value: 0.000026
+  tol: 0.0000005
+dg.c8.mk500:
+  file: results/diag_1ms/summary.json
+  path: check8.500.marketable_share_of_landings_median
+  value: 0.022
+  tol: 0.0005
+dg.c8.arr1:
+  file: results/diag_1ms/summary.json
+  path: check8.1.arrival_share_of_units_median
+  value: 0.19
+  tol: 0.005
+dg.c8.arr1k:
+  file: results/diag_1ms/summary.json
+  path: check8.1.arrival_share_of_units_median_kept
+  value: 0.1
+  tol: 0.005
+dg.c9.pos:
+  file: results/diag_1ms/summary.json
+  path: check9.front.days_positive
+  value: 75
+  tol: 0
+dg.c9.med:
+  file: results/diag_1ms/summary.json
+  path: check9.front.median_positive
+  value: 0.16
+  tol: 0.005
+dg.c9.u10:
+  file: results/diag_1ms/summary.json
+  path: check9.front.[positive_under_0.1_tick]
+  value: 29
+  tol: 0
+dg.c9.u05:
+  file: results/diag_1ms/summary.json
+  path: check9.front.[positive_under_0.05_tick]
+  value: 19
+  tol: 0
+dg.c9.d1:
+  file: results/diag_1ms/summary.json
+  path: check9.front.v0_minus_v1ms_walk_median_positive_days
+  value: 0.031
+  tol: 0.0005
+dg.c10.r1k:
+  file: results/diag_1ms/summary.json
+  path: check10.1.rounded_median_kept
+  value: 0.119
+  tol: 0.0005
+dg.c10.r1a:
+  file: results/diag_1ms/summary.json
+  path: check10.1.rounded_median_all
+  value: 0.177
+  tol: 0.0005
+dg.c10.g1a:
+  file: results/diag_1ms/summary.json
+  path: check10.1.registered_median_all
+  value: 0.028
+  tol: 0.0005
+dg.c5.span:
+  file: results/diag_1ms/check5_snapshot_spans.json
+  path: later_spanning_more_than_one_timestamp
+  value: 0
+  tol: 0
