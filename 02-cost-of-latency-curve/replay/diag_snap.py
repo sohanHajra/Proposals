@@ -39,7 +39,7 @@ def spans(path):
                 tt = t[a:b]
                 if cur is None:
                     cur = [int(tt[0]), 0, set(), 0]
-                cur[1] += b - a
+                cur[1] += int(b - a)
                 cur[2].update(np.unique(tt).tolist())
                 cur[3] = int(tt[-1])
             elif cur is not None:
