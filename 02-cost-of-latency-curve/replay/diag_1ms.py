@@ -547,9 +547,13 @@ def summary(out_dir):
                          "zero_tick_decisions": int(sum(v["zero_tick_decisions"] for v in x)),
                          "zero_tick_landings_marketable": int(sum(v["zero_tick_landings_marketable"] for v in x))}
     S["check6"] = c6
-    c7 = {"last_market_offset_us": {str(dl): [min(p[f"{dl}ms"]["last_market_offset_us_min"] for p in P),
+    # -1 is a day where every episode sold out before the last market order
+    c7 = {"last_market_offset_us": {str(dl): [min(p[f"{dl}ms"]["last_market_offset_us_min"] for p in P
+                                                  if p[f"{dl}ms"]["last_market_offset_us_min"] >= 0),
                                              max(p[f"{dl}ms"]["last_market_offset_us_max"] for p in P)]
                                     for dl in DELAYS_MS},
+          "days_sold_out_before_last_market_order": {str(dl): sum(p[f"{dl}ms"]["last_market_offset_us_min"] < 0
+                                                                  for p in P) for dl in DELAYS_MS},
           "premia_count_plus_one_equals_slots_all_days": all(
               d["check1"][str(dl)]["decisions"] + 1 == int(round(T * 1000 / dl)) for d in D for dl in DELAYS_MS)}
     S["check7_real_days"] = c7
