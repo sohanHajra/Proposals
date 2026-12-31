@@ -240,3 +240,10 @@ What I found when I went back over each piece of work, what I fixed, and what is
 - **Noted:** The 2026-11-01 units file carries an earlier code stamp (6b64731) than the 2026-10-01 one (7e2b570). The fix between them only changes files whose first timestamp also has updates, and none of the 2026-11-01 files does, since that run went through without stopping.
 - **Checked, data:** Only the drawn symbols' build day files and BTCUSDT and MEUSDT on 2026-10-01 were read, each through its committed manifest row. No held out, forward or test day was downloaded or opened.
 
+
+## 2026-12-30 (evening) · guards against bias before the 1 ms diagnostic
+
+- **Checked, bias:** The plan for the 1<!--nc--> ms diagnostic, its stop rule and what counts as a fix are in STRESS_TESTS.md before any check has run. A fix can't be chosen by where LC lands, and every variant goes in the notebook with its numbers.
+- **Checked, bias:** The rules for days where V(0) is at or below V(cross) and for zero tick premia were set after the build day replay. They are labelled as set after a look, dated 2026-12-30, and fixed before the lock. Tick gaps on all days go beside the LC ratio so the left out days stay visible.
+- **Checked, data:** Nothing ran for this entry. No held out, forward or test day was downloaded or opened.
+- **Open:** All ten diagnostic checks, and whether the gap at 1<!--nc--> ms survives them.

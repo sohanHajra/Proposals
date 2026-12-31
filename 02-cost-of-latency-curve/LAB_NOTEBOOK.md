@@ -399,6 +399,20 @@ No downloads today. Tardis still has me over its free limit, so everything here 
   - *Extrapolated, not measured:* the whole run estimate beyond the 120<!--nc--> build days and two timing days, and all of the equity part.
   - *Kept outside the repo:* per episode values and full premia, hashed in each file, pending the decision above.
 
+## 2026-12-30 (Wed, evening) · guards against bias, written before the 1<!--nc--> ms diagnostic
+
+- **Written before anything runs:** the 2026-12-30 section of [STRESS_TESTS.md](STRESS_TESTS.md). It sets ten checks for the gap at 1<!--nc--> ms, in a fixed order, each run once on the build days, with a stop rule, what counts as a fix, and the rule that a fix is never judged by LC moving toward the model. It also has guards for the days left out of the LC ratio, the two rules set after this morning's look, floor rounding, and the values kept outside git, plus a general one against overfitting for the rest of Phase 2<!--nc-->. Nothing was run for this entry and no new number was looked at.
+- **Four decisions on the open items from the 120<!--c:rp.days--> build symbol days:**
+  - Days where V(0) is at or below V(cross), 45<!--c:rp.v0.front--> under front and 48<!--c:rp.v0.back--> under random and back, get their own count and raw value gaps in ticks, and stay out of the LC ratio. Since that ratio then only covers days where quoting beats crossing, the tick gaps on all days go beside it in every table.
+  - Floor rounding of the premium stays. The 10<!--c:rp.zeroprem.1--> days where the 1<!--nc--> ms premium rounds to zero ticks are flagged and counted, not corrected.
+  - The 1<!--nc--> ms diagnostic runs before any build number is read as a result.
+  - The per episode values stay in data/replay_values outside git, as a logged departure from ENGINE.md, with each file pinned by its hash.
+- *Limits and gaps*
+  - *Set after a look:* the first two decisions came after the build day replay. They are labelled that way, dated 2026-12-30, and fixed before the lock. No held out or forward day has been opened.
+  - *Not done:* the diagnostic itself, planned for 2026-12-31 to 2027-01-02 before the bootstrap. Until it is done, the gap between a median LC of 0.23<!--c:rp.kept.1.meas--> and the model's 0.024<!--c:rp.kept.1.model--> at 1<!--nc--> ms is unexplained.
+  - *Can't be ruled out by writing:* a check list fixed in advance can still miss the real cause. If it does, what remains is reported as a limit, and anything found later gets a dated line and an exploratory label.
+  - *Not checked:* the guards are only as good as following them. The next entries should show each check run once, with its numbers, whatever they say.
+
 ## 2026-12-29 (Tue) · a vendor study of book walks on Polymarket
 
 - Read DepthFeed (2026), a study by a company that sells prediction market book data, of what a market order costs against the displayed book on Polymarket's short Up/Down crypto contracts over one month. Note in [library/depthfeed-2026-polymarket-1000-dollar-order.md](../library/depthfeed-2026-polymarket-1000-dollar-order.md). I read the page, its results files, its script and its query, and checked the page's numbers against the files.
