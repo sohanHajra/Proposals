@@ -37,7 +37,7 @@ Choices the engine notes leave open, made before the first real run.
 
 - `diag_kernel.py` is the compiled engine with counters added, for the zero latency trader and the delayed trader under front, walk the book, trades only fills. `diag_1ms.py` runs the ten 1<!--nc--> ms checks from [STRESS_TESTS.md](../STRESS_TESTS.md) with it, and stops on any symbol day where its values differ from the stored replay values. `diag_snap.py` counts how many timestamps each snapshot spans. Results in [results/diag_1ms](../results/diag_1ms/).
 
-Still to come are the bootstrap and the equity loaders.
+Still to come are the equity loaders. The bootstrap ran on 2027-01-01, below.
 
 ## Decided 2026-12-31 after the 1 ms checks
 
@@ -68,6 +68,16 @@ Two rules chosen after the ten checks in [STRESS_TESTS.md](../STRESS_TESTS.md) (
 - The B sensitivity at W of 1<!--nc--> and 10<!--nc--> ms, for the zero latency trader under three queues and the delayed trader (rule i) at six delays under three queues, walk the book and trades only fills, 42<!--nc--> settings.
 
 No trim. The earlier run took 2,939<!--nc--> CPU seconds for 115<!--nc--> settings, most of it in the delayed trader, and this list has two and a half times as many delayed settings, so about two hours of CPU and about an hour of wall time two at a time. Each file also keeps four counters per setting, same price landings that end with an order resting, fills at the order's own price, fills from a trade above it, and dedupes. [summarize_replay_v2.py](summarize_replay_v2.py) builds the summary.
+
+## Set after a look on 2026-12-30
+
+Three rules for reading the replay, decided with Sohan after looking at build day results and written here on 2027-01-01, before the lock. The first two were agreed on 2026-12-30 (STRESS_TESTS.md, b and d). None of them changes the engine, a setting or a result.
+
+**Zero tick days.** Floor rounding of the premium stays. A symbol day is flagged at a delay when any priced decision there has a premium that rounds down to zero ticks, so that the delayed trader prices at the bid and a landing can sell at once. Flagged days are counted and reported with their LC, and nothing about them is corrected. At 1<!--nc--> ms that is 17<!--c:dg.c6.d1--> of the 120<!--nc--> build symbol days (check 6). An earlier count gave 10<!--c:rp.zeroprem.1--> days, and the two measure different things. On 10<!--c:rp.zeroprem.1--> days every priced 1<!--nc--> ms decision rounds to zero ticks, which on these days is the same as the first decision of the horizon doing so, the count summarize_replay.py writes. On 17<!--c:dg.c6.d1--> days at least one does. The flag takes the wider count and the narrower one is reported beside it. Check 1's 17<!--c:dg.c1.all1--> days where every decision sits below the zero latency price is a third quantity, a different set of days of the same size.
+
+**Days where V(0) isn't above V(cross).** On these days LC has no positive denominator, so they stay out of the LC ratio and get their own count, 45<!--c:r2.k.v0.front--> under front and 48<!--c:r2.k.v0.back--> under random and back on the build days. On every symbol day, those and the rest, the raw value gaps V(0) minus V(cross) and V(0) minus V(Δt) are reported in ticks, outside the ratio. Leaving those days out makes the ratio speak only for days where quoting pays, which is why the tick gaps over the whole sample go beside it.
+
+**Keep and reset.** Rule (i), keep, was chosen after the 1<!--nc--> ms checks, a look at the build days on 2026-12-31, for its mechanism and before the replay that measured its LC. Rule (ii), reset, is reported beside it in every table.
 
 ## Bootstrap, written 2027-01-01 before the run
 
