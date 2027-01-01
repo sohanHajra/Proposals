@@ -68,3 +68,19 @@ Two rules chosen after the ten checks in [STRESS_TESTS.md](../STRESS_TESTS.md) (
 - The B sensitivity at W of 1<!--nc--> and 10<!--nc--> ms, for the zero latency trader under three queues and the delayed trader (rule i) at six delays under three queues, walk the book and trades only fills, 42<!--nc--> settings.
 
 No trim. The earlier run took 2,939<!--nc--> CPU seconds for 115<!--nc--> settings, most of it in the delayed trader, and this list has two and a half times as many delayed settings, so about two hours of CPU and about an hour of wall time two at a time. Each file also keeps four counters per setting, same price landings that end with an order resting, fills at the order's own price, fills from a trade above it, and dedupes. [summarize_replay_v2.py](summarize_replay_v2.py) builds the summary.
+
+## Bootstrap, written 2027-01-01 before the run
+
+`bootstrap_v2.py` is the noise floor from the preregistration draft, run on [results/replay_v2](../results/replay_v2/), the replay that stands after the 2026-12-31 rules. It writes to a new folder, results/bootstrap_v2, and refuses to start if that folder exists or replay/ has uncommitted changes.
+
+- Draws. 500<!--nc--> draws with seed 20261128<!--nc-->, one numpy generator, draws in order and symbol days in file name order inside each draw. Before any draw it checks every values file in data/replay_values_v2 against the SHA256 in its results file, recomputes every stored LC and V(0) minus V(cross) from the values, and stops on any difference.
+- What is resampled. Within each symbol day all 2,880<!--nc--> episode slots are drawn with replacement, the same draw for every setting, and the day's LC is computed as in real_day.py, over the episodes where cross, zero latency and the trader all have a value. Front queue, walk the book, trades only fills, at all six delays, under rule (i) keep, the primary, and rule (ii) reset beside it.
+- What it reports. The SE of measured LC for every symbol day and delay, the standard deviation over the draws, against model LC, with the count of days where model LC is below twice the SE. The median LC over the 75<!--c:r2.kept--> days kept in the full sample, taken in every draw, with its 2.5<!--nc--> and 97.5<!--nc--> percentiles as a 95<!--nc-->% interval. The kept set stays those days in every draw. How many draws turn a kept day's V(0) to at or below V(cross), or an excluded day's to above it, is reported beside it.
+
+**Reading rule, agreed with Sohan on 2027-01-01 before the run.** It reads the interval on the keep median at 1<!--nc--> ms, -0.009<!--c:r2.k.1.front-->, and at 10<!--nc--> ms, -0.0001<!--c:r2.k.10.front-->.
+
+- a. The interval contains 0<!--nc-->. The median can't be told apart from zero at the build days' episode noise and is reported as at zero within noise. If the interval leaves out the model median, 0.024<!--c:r2.model.1--> at 1<!--nc--> ms and 0.065<!--c:r2.model.10--> at 10<!--nc--> ms, it still sits below the model.
+- b. The interval is wholly below 0<!--nc-->. The negative median is a real feature of this replay on the build days. It stays an open finding and goes in the limits, with no fix and no rule change.
+- c. The interval is wholly above 0<!--nc-->. It is reported as such, with no new reading of the point estimate.
+- d. Whether the interval contains the model median is reported in every case. Nothing in a to d changes a rule, the kept set, a setting or the replay, and nothing is run again. These are build days only, so this says how noisy the replay is and doesn't test the model.
+- What follows. Under a, one BACKLOG line and no further look. Under b, at most one bounded exploratory look, only with Sohan's go, with its rule and stop point written here first. Under c, nothing further.
