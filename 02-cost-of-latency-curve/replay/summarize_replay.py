@@ -30,6 +30,14 @@ def main():
     out = Path(a.out)
     if out.exists():
         sys.exit(f"{out} exists; not writing over it")
+    res = build(a.dir, a.timing)
+    out.write_text(json.dumps(res, indent=1))
+    print(json.dumps({k: res[k] for k in ("symbol_days", "counts", "timing")}, indent=1))
+
+
+def build(dir_, timing=None):
+    """The summary of every results file in dir_, as a dict."""
+    a = argparse.Namespace(dir=dir_, timing=timing)
     files = sorted(Path(a.dir).glob("2026-*.json"))
     days = [json.loads(f.read_text()) for f in files]
     units = {}
@@ -100,8 +108,7 @@ def main():
     res["provenance"] = {"code_commit": c.stdout.strip(), "inputs": [],
                          "results_read": [{"file": f.name, "sha256": hashlib.sha256(f.read_bytes()).hexdigest()}
                                           for f in files]}
-    out.write_text(json.dumps(res, indent=1))
-    print(json.dumps({k: res[k] for k in ("symbol_days", "counts", "timing")}, indent=1))
+    return res
 
 
 if __name__ == "__main__":

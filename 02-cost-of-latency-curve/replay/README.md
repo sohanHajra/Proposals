@@ -59,3 +59,11 @@ Two rules chosen after the ten checks in [STRESS_TESTS.md](../STRESS_TESTS.md) (
 **How the rules are run.** The 120<!--nc--> build symbol days are replayed once under these rules into a new folder, [results/replay_v2](../results/replay_v2/), with per episode values in data/replay_values_v2 outside git and their SHA256 in each results file. results/replay stays as it is. The numbers are reported whichever way LC moves, movement toward the model isn't read as confirmation, and a gap that stays is written up as a finding or a limit. The settings list goes here before the run.
 
 **Recovery test.** Rule (i) becomes the delayed trader's default in recovery.py too. Before anything else I work out from the code and the simulated books whether it can change any recovery episode. If it provably can't, the reason and a check on a few seeds go here. If it can, the recovery test isn't run again without Sohan's go.
+
+**Settings for the one replay, written before it runs.** `real_day.py --v2`, 229<!--nc--> settings per symbol day, in this order so the first 115<!--nc--> keep the random queue seeds of the earlier run.
+
+- The 115<!--nc--> settings of results/replay, with the delayed trader under rule (i). Cross, zero latency under three queues, the delayed trader at six delays under three queues, walk the book and fill at limit, and the repricing arm at six delays under three queues, each under trades only fills and again with bid_through.
+- Rule (ii) beside it, `resend="reset"`, for every one of the 72<!--nc--> delayed settings above.
+- The B sensitivity at W of 1<!--nc--> and 10<!--nc--> ms, for the zero latency trader under three queues and the delayed trader (rule i) at six delays under three queues, walk the book and trades only fills, 42<!--nc--> settings.
+
+No trim. The earlier run took 2,939<!--nc--> CPU seconds for 115<!--nc--> settings, most of it in the delayed trader, and this list has two and a half times as many delayed settings, so about two hours of CPU and about an hour of wall time two at a time. Each file also keeps four counters per setting, same price landings that end with an order resting, fills at the order's own price, fills from a trade above it, and dedupes. [summarize_replay_v2.py](summarize_replay_v2.py) builds the summary.
