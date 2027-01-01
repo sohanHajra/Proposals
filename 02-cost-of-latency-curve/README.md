@@ -35,7 +35,7 @@ The catch is who those symbols are. Of the 154<!--c:s0.thu.busy.symbols--> busie
 Each limit says how it ends, fixed, planned with a date, or why it can't be fixed. The full list, entry by entry, is in the [lab notebook](LAB_NOTEBOOK.md) under 2026-12-27.
 
 From Step 0
-- Whether the cost of latency is big enough to measure above the noise, since thin books mean few fills. The noise floor on the build days answers it before the lock, by 2027-01-19.
+- Whether the cost of latency is big enough to measure above the noise, since thin books mean few fills. The noise floor on the build days, run on 2027-01-01, puts 1<!--nc--> to 100<!--nc--> ms below what the replay resolves, with model LC under twice the bootstrap error on most symbol days, and 250<!--nc--> and 500<!--nc--> ms above it. The draft then asks for a longer horizon or more episodes, decided before the lock, by 2027-01-19. Details in the notebook.
 - More than one venue, or more than two days. The Nasdaq and NYSE arms start with the first equity build day, bought 2027-01-02 to 01-05, and the two days are now build days, never test days. A second crypto venue would come after release.
 - Exact tick sizes, inferred from the prices seen that day. They get checked against Binance's contract data when the symbols are drawn, 2026-12-28.
 - The order of events in git. I wrote the rules before running anything but committed them afterwards. Can't be fixed, it's history.
