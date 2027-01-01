@@ -1835,6 +1835,181 @@ dg.c10.g1a:
   path: check10.1.registered_median_all
   value: 0.028
   tol: 0.0005
+r2.k.v0.front:
+  file: results/replay_v2/summary.json
+  path: trades_only_walk.keep.v0_not_above_cross_count.front
+  value: 45
+  tol: 0
+r2.k.v0.back:
+  file: results/replay_v2/summary.json
+  path: trades_only_walk.keep.v0_not_above_cross_count.back
+  value: 48
+  tol: 0
+r2.kept:
+  file: results/replay_v2/summary.json
+  path: trades_only_walk.keep.days_v0_above_cross_front
+  value: 75
+  tol: 0
+r2.k.1.front:
+  file: results/replay_v2/summary.json
+  path: trades_only_walk.keep.by_delay_where_v0_above_cross.1.front/walk
+  value: -0.009
+  tol: 0.0005
+r2.k.10.front:
+  file: results/replay_v2/summary.json
+  path: trades_only_walk.keep.by_delay_where_v0_above_cross.10.front/walk
+  value: -0.0001
+  tol: 0.00005
+r2.k.100.front:
+  file: results/replay_v2/summary.json
+  path: trades_only_walk.keep.by_delay_where_v0_above_cross.100.front/walk
+  value: 0.15
+  tol: 0.005
+r2.k.500.front:
+  file: results/replay_v2/summary.json
+  path: trades_only_walk.keep.by_delay_where_v0_above_cross.500.front/walk
+  value: 0.32
+  tol: 0.005
+r2.r.1.front:
+  file: results/replay_v2/summary.json
+  path: trades_only_walk.reset.by_delay_where_v0_above_cross.1.front/walk
+  value: 0.23
+  tol: 0.005
+r2.r.100.front:
+  file: results/replay_v2/summary.json
+  path: trades_only_walk.reset.by_delay_where_v0_above_cross.100.front/walk
+  value: 0.41
+  tol: 0.005
+r2.r.500.front:
+  file: results/replay_v2/summary.json
+  path: trades_only_walk.reset.by_delay_where_v0_above_cross.500.front/walk
+  value: 0.49
+  tol: 0.005
+r2.d1.1.front:
+  file: results/replay_v2/summary.json
+  path: trades_only_walk.dedupe_1ms.by_delay_where_v0_above_cross.1.front/walk
+  value: -0.009
+  tol: 0.0005
+r2.d1.500.front:
+  file: results/replay_v2/summary.json
+  path: trades_only_walk.dedupe_1ms.by_delay_where_v0_above_cross.500.front/walk
+  value: 0.32
+  tol: 0.005
+r2.d10.1.front:
+  file: results/replay_v2/summary.json
+  path: trades_only_walk.dedupe_10ms.by_delay_where_v0_above_cross.1.front/walk
+  value: -0.009
+  tol: 0.0005
+r2.d10.500.front:
+  file: results/replay_v2/summary.json
+  path: trades_only_walk.dedupe_10ms.by_delay_where_v0_above_cross.500.front/walk
+  value: 0.32
+  tol: 0.005
+r2.model.1:
+  file: results/replay_v2/summary.json
+  path: trades_only_walk.keep.by_delay_where_v0_above_cross.1.model_section3
+  value: 0.024
+  tol: 0.0005
+r2.model.100:
+  file: results/replay_v2/summary.json
+  path: trades_only_walk.keep.by_delay_where_v0_above_cross.100.model_section3
+  value: 0.17
+  tol: 0.005
+r2.model.500:
+  file: results/replay_v2/summary.json
+  path: trades_only_walk.keep.by_delay_where_v0_above_cross.500.model_section3
+  value: 0.33
+  tol: 0.005
+r2.rep.1:
+  file: results/replay_v2/summary.json
+  path: trades_only_walk.keep.by_delay_where_v0_above_cross.1.reprice/front
+  value: 0.0
+  tol: 0.0005
+r2.rep.500:
+  file: results/replay_v2/summary.json
+  path: trades_only_walk.keep.by_delay_where_v0_above_cross.500.reprice/front
+  value: 0.07
+  tol: 0.0005
+r2.same1.k:
+  file: results/replay_v2/summary.json
+  path: counters_trades_only.1ms/front/walk/keep.same_price_landings_resting_per_episode_median
+  value: 6561
+  tol: 0.5
+r2.same1.r:
+  file: results/replay_v2/summary.json
+  path: counters_trades_only.1ms/front/walk/reset.same_price_landings_resting_per_episode_median
+  value: 6702
+  tol: 0.5
+r2.own.z:
+  file: results/replay_v2/summary.json
+  path: counters_trades_only.zero/front.totals.fills_at_own_price
+  value: 70377
+  tol: 0
+r2.own.k:
+  file: results/replay_v2/summary.json
+  path: counters_trades_only.1ms/front/walk/keep.totals.fills_at_own_price
+  value: 48697
+  tol: 0
+r2.own.r:
+  file: results/replay_v2/summary.json
+  path: counters_trades_only.1ms/front/walk/reset.totals.fills_at_own_price
+  value: 9237
+  tol: 0
+r2.abv.z:
+  file: results/replay_v2/summary.json
+  path: counters_trades_only.zero/front.totals.fills_from_above
+  value: 76296
+  tol: 0
+r2.abv.k:
+  file: results/replay_v2/summary.json
+  path: counters_trades_only.1ms/front/walk/keep.totals.fills_from_above
+  value: 73647
+  tol: 0
+r2.abv.r:
+  file: results/replay_v2/summary.json
+  path: counters_trades_only.1ms/front/walk/reset.totals.fills_from_above
+  value: 88543
+  tol: 0
+r2.dd.z1:
+  file: results/replay_v2/summary.json
+  path: counters_trades_only.zero/front/dd1.totals.dedupes
+  value: 482
+  tol: 0
+r2.dd.z10:
+  file: results/replay_v2/summary.json
+  path: counters_trades_only.zero/front/dd10.totals.dedupes
+  value: 663
+  tol: 0
+r2.dd.k1:
+  file: results/replay_v2/summary.json
+  path: counters_trades_only.1ms/front/walk/keep/dd1.totals.dedupes
+  value: 318
+  tol: 0
+r2.dd.k10:
+  file: results/replay_v2/summary.json
+  path: counters_trades_only.1ms/front/walk/keep/dd10.totals.dedupes
+  value: 437
+  tol: 0
+r2.neg1:
+  file: results/replay_v2/summary.json
+  path: negative_lc.trades_only.1.front/walk
+  value: 58
+  tol: 0
+r2.days:
+  file: results/replay_v2/summary.json
+  path: symbol_days
+  value: 120
+  tol: 0
+r2.cpu:
+  file: results/replay_v2/summary.json
+  path: timing.cpu_s_total
+  value: 3407
+  tol: 0.5
+r2.wall:
+  file: results/replay_v2/summary.json
+  path: timing.wall_s_total
+  value: 1873
+  tol: 0.5
 dg.c5.span:
   file: results/diag_1ms/check5_snapshot_spans.json
   path: later_spanning_more_than_one_timestamp

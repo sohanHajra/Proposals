@@ -4,9 +4,9 @@ Does the cost of latency on real order books follow Moallemi and Sağlam (2013)?
 
 ## Status
 
-🟡 In progress, updated 2026-12-31. No preregistration yet and no test data opened.
+🟡 In progress, updated 2027-01-01. No preregistration yet and no test data opened.
 
-The replay engine is built and checked. It gives back the model's LC on books simulated from the model, and it has replayed the build days of all 120<!--nc--> drawn symbols. On those days the measured LC sits well above the model even at 1<!--nc--> ms, and on 45<!--c:rp.v0.front--> of them LC has no positive denominator, so both point at the replay before they say anything about latency. Ten checks on that gap, fixed in advance in [STRESS_TESTS.md](STRESS_TESTS.md), ran once. The two biggest things they found are the floor rounding of the premium, which on its own moves the model a long way toward the replay, and a queue rule the engine notes leave open, where the delayed trader loses its place every time it resends an order at the same price. Nothing has been changed or replayed since, and the open choices are in the [notebook](LAB_NOTEBOOK.md).
+The replay engine is built and checked. It gives back the model's LC on books simulated from the model, and it has replayed the build days of all 120<!--nc--> drawn symbols. Ten checks on the gap to the model, fixed in advance in [STRESS_TESTS.md](STRESS_TESTS.md), found two things that count against the replay. The premium is rounded down to the tick, which alone moves the model a long way toward the replay, and the delayed trader lost its queue place on every same price resend. A rule set before the rerun fixes the second. In that one rerun the median LC at 1<!--nc--> ms on days with a positive denominator went from 0.23<!--c:rp.kept.1.meas--> to -0.009<!--c:r2.k.1.front-->, against the model's 0.024<!--c:r2.model.1-->, a new gap. On 45<!--c:r2.k.v0.front--> days LC still has no positive denominator. Details are in the [notebook](LAB_NOTEBOOK.md).
 
 - [Proposal](PROPOSAL.md)
 - [Literature review](LITERATURE_REVIEW.md)
