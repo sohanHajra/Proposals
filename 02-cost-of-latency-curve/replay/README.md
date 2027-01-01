@@ -38,3 +38,24 @@ Choices the engine notes leave open, made before the first real run.
 - `diag_kernel.py` is the compiled engine with counters added, for the zero latency trader and the delayed trader under front, walk the book, trades only fills. `diag_1ms.py` runs the ten 1<!--nc--> ms checks from [STRESS_TESTS.md](../STRESS_TESTS.md) with it, and stops on any symbol day where its values differ from the stored replay values. `diag_snap.py` counts how many timestamps each snapshot spans. Results in [results/diag_1ms](../results/diag_1ms/).
 
 Still to come are the bootstrap and the equity loaders.
+
+## Decided 2026-12-31 after the 1 ms checks
+
+Two rules chosen after the ten checks in [STRESS_TESTS.md](../STRESS_TESTS.md) (b089c0b) and before any replay under either. Both are departures from ENGINE.md, which stays as written.
+
+**A. Same price resend.** ENGINE.md says the zero latency trader's same price keeps its place, and this README says the same for the repricing arm. For the delayed trader ENGINE.md only says each landing replaces the order before it. In engine.py `Run.land` clears the order and `Run.rest` reads the displayed size again, and the landing branch of `run_chunk` in fast_engine.py does the same, so a landing at an unchanged price goes to the back of the queue. At 1<!--nc--> ms that happened 6702<!--nc--> times an episode on the median build day (check 2).
+
+- Primary, rule (i). When a delayed trader's landing has the same limit price as its resting order, nothing is sent, and the order keeps its place in the queue and what is left of it, as the zero latency trader's does. The trader knows what it last sent, so this needs nothing it doesn't know. A marketable landing, a pull (+∞) and a market order (−∞) work as before.
+- Beside it, rule (ii), the old one. Every landing is a cancel and a new order at the back of the queue. It stays selectable as `Setting(..., resend="reset")` and is reported beside the primary in every table.
+- Why (i). Moallemi and Sağlam's model has no queue, so the paper doesn't decide it. Rule (i) treats every trader the same way, which is the third condition for a fix in STRESS_TESTS.md. It was chosen before any replay under it, and it is never to be argued for by which way LC moves.
+
+**B. A drop followed by its matching trade.** Check 4 found 550851<!--nc--> of 2457729<!--nc--> matched buy trades where a drop in the displayed ask at the trade's price arrives by local time before the trade, within 10<!--nc--> ms, so the queue ahead shrinks twice for one fill, once as a cancel and once as the trade. A real fix needs order ids, which the free Tardis Binance files don't carry.
+
+- Primary unchanged. The double count is a stated limit.
+- One sensitivity. When a drop in the ask size at the resting order's price is followed within W ms, by local time, by a buy trade at that price whose size matches the drop, the shrink counts once. The trade doesn't eat the queue ahead again for the part the drop already took from it. W is 1<!--nc--> ms and 10<!--nc--> ms, fixed here before any run. It is `Setting(..., dedupe_ms=1)` or `dedupe_ms=10`, off by default, and it is reported beside the primary, never as the primary.
+- How the engines apply it. The trade acts as a trade of its size less what the drop took from the queue ahead, so the fill and the queue ahead come out as if the trade alone had happened. Only the latest drop at the order's price is kept, one trade uses it once, sizes match to one part in a billion, and a new order starts with no drop kept.
+- Limit, with a dated plan. The equity arm's Databento MBO data carries order ids, so the double count can be checked directly on the first equity build day, 2027-01-02 to 01-05.
+
+**How the rules are run.** The 120<!--nc--> build symbol days are replayed once under these rules into a new folder, [results/replay_v2](../results/replay_v2/), with per episode values in data/replay_values_v2 outside git and their SHA256 in each results file. results/replay stays as it is. The numbers are reported whichever way LC moves, movement toward the model isn't read as confirmation, and a gap that stays is written up as a finding or a limit. The settings list goes here before the run.
+
+**Recovery test.** Rule (i) becomes the delayed trader's default in recovery.py too. Before anything else I work out from the code and the simulated books whether it can change any recovery episode. If it provably can't, the reason and a check on a few seeds go here. If it can, the recovery test isn't run again without Sohan's go.

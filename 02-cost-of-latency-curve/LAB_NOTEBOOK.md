@@ -431,6 +431,12 @@ No downloads today. Tardis still has me over its free limit, so everything here 
   - *Added during the round:* the snapshot span count (replay/diag_snap.py) was written after the counted replay, because the counter could flag a snapshot but not see how many timestamps it spanned. It answers part of check 5 as written, not a new question.
   - *Can't be fixed by more checks on these days:* per the stop rule there is no second round here. What remains goes in the report.
 
+## 2026-12-31 (Thu, night) · same price resend and drop then trade, and one replay
+
+- **Rules first:** written in the [replay README](replay/README.md) under "Decided 2026-12-31 after the 1 ms checks" before any engine code changed. A, a delayed trader's landing at the price of its resting order sends nothing and keeps its place (rule i, the primary), with the old cancel and resend (rule ii) beside it in every table. B, a drop in the ask at the order's price followed within W ms by a buy trade there of the same size counts once, as a sensitivity at W of 1<!--nc--> and 10<!--nc--> ms, with the primary unchanged. The 120<!--nc--> build symbol days then run once into results/replay_v2, reported whichever way LC moves.
+- *Limits and gaps*
+  - *Stated limit, with a dated plan:* one fill can count twice in the queue ahead when the book shows its size drop before the trade (check 4). A real fix needs order ids, which the free Tardis Binance files don't carry, so the primary keeps the double count and B is only a sensitivity. The equity arm's Databento MBO data carries order ids, so the double count gets checked directly on the first equity build day, 2027-01-02 to 01-05.
+
 ## 2026-12-29 (Tue) · a vendor study of book walks on Polymarket
 
 - Read DepthFeed (2026), a study by a company that sells prediction market book data, of what a market order costs against the displayed book on Polymarket's short Up/Down crypto contracts over one month. Note in [library/depthfeed-2026-polymarket-1000-dollar-order.md](../library/depthfeed-2026-polymarket-1000-dollar-order.md). I read the page, its results files, its script and its query, and checked the page's numbers against the files.

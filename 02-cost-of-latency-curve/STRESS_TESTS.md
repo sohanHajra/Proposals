@@ -87,3 +87,7 @@ Each check in section a of 2026-12-30 ran once, in order, on the 120<!--c:rp.day
 - No fix is proposed from checks 1, 3, 5, 6, 7, 8, 9 or 10. Rounding (1, 6, 10) stays as decided on 2026-12-30.
 
 **What remains.** The gap between the replay and the registered model at 1<!--nc--> ms is not closed by this round and LC wasn't read. Rounding is the largest single thing the checks found in the model's own terms (check 10). The queue rule in check 2 is the largest thing found in the engine, and its size can only be measured by replaying once with A under reading (i), if Sohan chooses it. Small denominators (check 9) mean the ratio at 1<!--nc--> ms swings on a few hundredths of a tick. Per the stop rule there is no second round on these days.
+
+## 2026-12-31, night · the two candidate fixes decided
+
+A is taken as the primary under reading (i), a same price landing keeps its place, with reading (ii) reported beside it. B stays a limit, with one sensitivity at windows of 1<!--nc--> and 10<!--nc--> ms fixed before any run. Both are written out in the replay README under "Decided 2026-12-31 after the 1 ms checks". The four conditions for a fix in section a of 2026-12-30 apply to both, and the 120<!--nc--> build days are replayed once into a new results folder.
