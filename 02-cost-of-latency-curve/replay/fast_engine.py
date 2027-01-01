@@ -24,6 +24,8 @@ U_BUF = 4096
 # dropped, t0, lowest and highest slot touched since the last clear, levels shown on each side
 G_CUR, G_NEXT, G_CLOSE, G_SKIP, G_SHORT, G_NOBID, G_SNAP, G_BB, G_BA, G_DROP, G_T0, G_LO, G_HI, G_NB, G_NA = range(15)
 N_G = 15
+# counters per setting: same price landings that rest, fills at the order's price, fills from above, dedupes
+N_C = 4
 
 
 @njit(cache=True)
@@ -142,7 +144,7 @@ def run_chunk(ts, kind, side, px, q, snap, i0, final,
               trader, dly, rule, arr, bt, m, ptk, pkd,
               qty, tick, dticks, T_us, close_off,
               left, cash, done, has, opx, oA, oB, pk, ppx, b0, nxt, kk,
-              U, upos, uend):
+              U, upos, uend, keep, ddw, dT, dQ, dR, cnt):
     """Runs events from i0 on. Returns (index reached, 1 when a uniform buffer needs refilling first)."""
     n = ts.shape[0]
     ns = trader.shape[0]
@@ -162,6 +164,7 @@ def run_chunk(ts, kind, side, px, q, snap, i0, final,
                                 bb = _best_bid(g, lo)
                                 if bb >= 0 and bb + dticks != opx[s]:
                                     _rest(s, bb + dticks, ask, lo, done, has, opx, oA, oB)
+                                    dT[s] = -1
                             kk[s] += 1
                             nxt[s] = min(t0 + kk[s] * dly[s], t0 + T_us)
                             continue
@@ -176,8 +179,17 @@ def run_chunk(ts, kind, side, px, q, snap, i0, final,
                         k = kk[s]
                         if k >= 1:
                             # land the pending order
-                            has[s] = 0
-                            if done[s] == 0 and pk[s] != P_NONE:
+                            prior, prior_px = has[s], opx[s]
+                            same = prior == 1 and pk[s] == P_PRICE and ppx[s] != -1 and ppx[s] == prior_px
+                            kept = False
+                            if same and done[s] == 0 and keep[s] == 1:
+                                bb = _best_bid(g, lo)
+                                if not (bb >= 0 and ppx[s] <= bb):
+                                    kept = True
+                                    cnt[s, 0] += 1
+                            if not kept:
+                                has[s] = 0
+                            if not kept and done[s] == 0 and pk[s] != P_NONE:
                                 if pk[s] == P_MARKET or ppx[s] == -1:
                                     _cross_now(s, bid, g, lo, qty, left, cash, done, False, 0)
                                 else:
@@ -192,6 +204,9 @@ def run_chunk(ts, kind, side, px, q, snap, i0, final,
                                             _cross_now(s, bid, g, lo, qty, left, cash, done, True, p)
                                     if not lim_sold and done[s] == 0:
                                         _rest(s, p, ask, lo, done, has, opx, oA, oB)
+                                        dT[s] = -1
+                                        if same:
+                                            cnt[s, 0] += 1
                             if k == m[s] + 1:
                                 has[s] = 0
                                 if not done[s]:
@@ -248,9 +263,11 @@ def run_chunk(ts, kind, side, px, q, snap, i0, final,
                             _cross_now(s, bid, g, lo, qty, left, cash, done, False, 0)
                         elif trader[s] == ZERO:
                             _rest(s, bb + dticks, ask, lo, done, has, opx, oA, oB)
+                            dT[s] = -1
                             nxt[s] = t0 + T_us
                         elif trader[s] == REPRICE:
                             _rest(s, bb + dticks, ask, lo, done, has, opx, oA, oB)
+                            dT[s] = -1
                             kk[s] = 1
                             nxt[s] = min(t0 + dly[s], t0 + T_us)
                         else:
@@ -275,12 +292,21 @@ def run_chunk(ts, kind, side, px, q, snap, i0, final,
                             continue
                         op = opx[s]
                         if p > op:
+                            cnt[s, 2] += 1
                             _sell(s, left[s], op, qty, left, cash, done, has)
                         elif p == op:
-                            take = min(oA[s], q[e])
+                            qe = q[e]
+                            if ddw[s] > 0 and dT[s] >= 0:
+                                dq = dQ[s]
+                                if 0 < ts[i] - dT[s] <= ddw[s] and abs(qe - dq) <= 1e-9 * max(1.0, dq):
+                                    qe = max(0.0, qe - dR[s])
+                                    dT[s] = -1
+                                    cnt[s, 3] += 1
+                            take = min(oA[s], qe)
                             oA[s] = oA[s] - take
-                            f = min(q[e] - take, left[s])
+                            f = min(qe - take, left[s])
                             if f > 0:
+                                cnt[s, 1] += 1
                                 _sell(s, f, op, qty, left, cash, done, has)
         changed = False
         for e in range(i, j):
@@ -296,6 +322,7 @@ def run_chunk(ts, kind, side, px, q, snap, i0, final,
                     p = bbp + dticks
                     if bbp >= 0 and p != opx[s]:
                         _rest(s, p, ask, lo, done, has, opx, oA, oB)
+                        dT[s] = -1
                         continue
                 op = opx[s]
                 if bt[s] and bbp >= op:
@@ -308,7 +335,10 @@ def run_chunk(ts, kind, side, px, q, snap, i0, final,
                     if _needs_draw(A, B, qobs, rule[s]):
                         u = U[s, upos[s]]
                         upos[s] += 1
-                    oA[s], oB[s] = _level_change(A, B, qobs, rule[s], u)
+                    nA, nB = _level_change(A, B, qobs, rule[s], u)
+                    if ddw[s] > 0 and qobs < A + B:
+                        dT[s], dQ[s], dR[s] = ts[i], A + B - qobs, A - nA
+                    oA[s], oB[s] = nA, nB
         i = j
 
 
@@ -357,6 +387,11 @@ class FastRun:
         self.oA, self.oB = np.zeros(ns), np.zeros(ns)
         self.opx, self.ppx, self.b0, self.kk = (np.zeros(ns, np.int64) for _ in range(4))
         self.nxt = np.full(ns, INF, np.int64)
+        self.keep = np.array([1 if s.trader == "delay" and s.resend == "keep" else 0 for s in settings], np.int8)
+        self.ddw = np.array([int(s.dedupe_ms) * 1000 if s.dedupe_ms else 0 for s in settings], np.int64)
+        self.dT = np.full(ns, -1, np.int64)
+        self.dQ, self.dR = np.zeros(ns), np.zeros(ns)
+        self.cnt = np.zeros((ns, N_C), np.int64)
         self.rngs = [np.random.default_rng(np.random.SeedSequence(list(seed) + [i])) for i in range(ns)]
         self.U = np.zeros((ns, U_BUF))
         self.upos = np.zeros(ns, np.int64)
@@ -380,7 +415,8 @@ class FastRun:
                                 self.trader, self.dly, self.rule, self.arr, self.bt, self.m, self.ptk, self.pkd,
                                 self.qty, self.tick, self.dticks, self.T_us, self.close_off,
                                 self.left, self.cash, self.done, self.has, self.opx, self.oA, self.oB,
-                                self.pk, self.ppx, self.b0, self.nxt, self.kk, self.U, self.upos, self.uend)
+                                self.pk, self.ppx, self.b0, self.nxt, self.kk, self.U, self.upos, self.uend,
+                                self.keep, self.ddw, self.dT, self.dQ, self.dR, self.cnt)
             if not need:
                 return
             self._refill()
@@ -389,7 +425,8 @@ class FastRun:
         g = self.g
         return {"values": {k: list(self.vals[s]) for s, k in enumerate(self.keys)}, "episodes": len(self.eps),
                 "skipped": int(g[G_SKIP]), "short_book": int(g[G_SHORT]), "no_bid_at_decision": int(g[G_NOBID]),
-                "dropped": int(g[G_DROP])}
+                "dropped": int(g[G_DROP]),
+                "counts": {k: [int(x) for x in self.cnt[s]] for s, k in enumerate(self.keys)}}
 
 
 def run_day(ev, day0, tick, delta, premia, settings, qty=1.0, T=T_DEFAULT, spacing_s=SPACING_S, episodes=None,

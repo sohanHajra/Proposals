@@ -32,6 +32,18 @@ def all_settings(delays):
     return st
 
 
+def settings_v2(delays):
+    """Every trader under the 2026-12-31 options: resend reset beside keep, dedupe at 1 and 10 ms."""
+    st = [E.Setting("cross")]
+    for bt in (False, True):
+        for w in (None, 1, 10):
+            st += [E.Setting("zero", queue=q, bid_through=bt, dedupe_ms=w) for q in E.RULES]
+            st += [E.Setting("reprice", d, q, bid_through=bt, dedupe_ms=w) for d in delays for q in E.RULES]
+            st += [E.Setting("delay", d, q, a, "section3", bt, r, w) for d in delays for q in E.RULES
+                   for a in E.ARRIVALS for r in E.RESENDS]
+    return st
+
+
 def same(a, b):
     """Every key, every episode: identical floats, NaN in the same places."""
     assert a["values"].keys() == b["values"].keys()
@@ -44,6 +56,7 @@ def same(a, b):
         assert np.array_equal(x[ok], y[ok]), (k, worst)
     for k in ("episodes", "skipped", "short_book", "no_bid_at_decision"):
         assert a[k] == b[k], k
+    assert a["counts"] == b["counts"]
     return worst
 
 
@@ -71,6 +84,69 @@ def test_same_values_as_engine_on_simulated_books(point, d):
     a = E.run_day(ev, 0, TICK, DELTA, prem, st, episodes=starts)
     b = F.run_day(ev, 0, TICK, DELTA, prem, st, episodes=starts, lo=900_000, size=200_000)
     assert same(a, b) == 0.0
+
+
+@pytest.mark.parametrize("d", [1, 10, 50, 100, 250, 500])
+def test_same_values_with_resend_and_dedupe_on_simulated_books(d):
+    n_eps = 4 if d < 50 else 20
+    ev, starts, prem = simulated("btc_like", d, n_eps, 20261231 + d)
+    st = settings_v2((d,))
+    a = E.run_day(ev, 0, TICK, DELTA, prem, st, episodes=starts)
+    b = F.run_day(ev, 0, TICK, DELTA, prem, st, episodes=starts, lo=900_000, size=200_000)
+    assert same(a, b) == 0.0
+
+
+def busy_book(seed, n_eps):
+    """A book built to exercise both options. The bid wanders a tick at a time, the ask sizes near it drop
+    and grow, and half the drops are followed within 8 ms by a buy trade of the same size at that price."""
+    rng = np.random.default_rng(seed)
+    rows, starts = [], []
+    for e in range(n_eps):
+        t0 = T0 + e * 20_000_000
+        bid = 1_000_000
+        asks = {bid + k: float(rng.integers(5, 20)) for k in range(1, 6)}
+        rows += [(t0 - 1, E.LEVEL, 0, bid, 50.0, True)] + [(t0 - 1, E.LEVEL, 1, p, q, True) for p, q in asks.items()]
+        t = t0
+        while t < t0 + 10_500_000:
+            t += int(rng.integers(50, 3000))
+            u = rng.random()
+            if u < 0.003:
+                nb = bid + int(rng.choice([-1, 1]))
+                if asks.get(nb, 0.0) > 0:
+                    asks[nb] = 0.0
+                    rows.append((t, E.LEVEL, 1, nb, 0.0, False))
+                if asks.get(nb + 1, 0.0) <= 0:
+                    asks[nb + 1] = 5.0
+                    rows.append((t, E.LEVEL, 1, nb + 1, 5.0, False))
+                rows += [(t, E.LEVEL, 0, bid, 0.0, False), (t, E.LEVEL, 0, nb, 50.0, False)]
+                bid = nb
+            elif u < 0.8:
+                p = bid + int(rng.integers(1, 4))
+                old = asks.get(p, 0.0)
+                new = max(0.0, old + float(rng.choice([-2.0, -1.0, -0.5, 1.0, 2.0])))
+                asks[p] = new
+                rows.append((t, E.LEVEL, 1, p, new, False))
+                if new < old and rng.random() < 0.3:
+                    rows.append((t + int(rng.integers(100, 8000)), E.TRADE, 1, p, old - new, False))
+            else:
+                rows.append((t, E.TRADE, 1, bid + 1, float(rng.choice([0.5, 1.0, 3.0])), False))
+        starts.append(t0)
+    return MB.events(rows), starts
+
+
+@pytest.mark.parametrize("d", [1, 10, 50, 100, 250, 500])
+def test_same_values_with_resend_and_dedupe_on_busy_books(d):
+    ev, starts = busy_book(20261231 + d, 4 if d < 50 else 10 if d < 500 else 30)
+    n = 10_000 // d - 1
+    u = np.array([math.inf if k % 7 == 3 else 3.0 - (k // 50) % 2 for k in range(n)], float)
+    prem = {(d, "section3"): u}
+    st = settings_v2((d,))
+    a = E.run_day(ev, 0, 1.0, 2.0, prem, st, episodes=starts)
+    b = F.run_day(ev, 0, 1.0, 2.0, prem, st, episodes=starts, lo=900_000, size=200_000)
+    assert same(a, b) == 0.0
+    c = b["counts"]
+    assert sum(v[3] for v in c.values()) > 0
+    assert sum(v[0] for k, v in c.items() if "/reset" not in k and "ms/" in k) > 0
 
 
 def test_chunked_feeds_give_the_same_values():
@@ -103,8 +179,8 @@ def test_same_values_on_ten_real_minutes():
                              RAW / "binance-futures_trades_2026-10-01_BTCUSDT.csv.gz", 0.1, DAY0,
                              DAY0 + 600_000_000)
     prem, _ = RW.premia(5.442835313510759, 0.10098782425765215, 3.7667592592592594, delays=(10, 100, 500))
-    st = all_settings((10, 100, 500))
     eps = [DAY0 + k * 30_000_000 for k in range(19)]
-    a = E.run_day(ev, DAY0, 0.1, 0.10098782425765215, prem, st, qty=0.001, episodes=eps)
-    b = F.run_day(ev, DAY0, 0.1, 0.10098782425765215, prem, st, qty=0.001, episodes=eps, lo=lo, size=size)
-    assert same(a, b) == 0.0
+    for st in (all_settings((10, 100, 500)), settings_v2((10, 100, 500))):
+        a = E.run_day(ev, DAY0, 0.1, 0.10098782425765215, prem, st, qty=0.001, episodes=eps)
+        b = F.run_day(ev, DAY0, 0.1, 0.10098782425765215, prem, st, qty=0.001, episodes=eps, lo=lo, size=size)
+        assert same(a, b) == 0.0

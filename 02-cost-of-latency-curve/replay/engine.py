@@ -19,6 +19,7 @@ T_DEFAULT = 10.0
 SPACING_S = 30
 ARRIVALS = ("walk", "limit")
 TRADERS = ("cross", "zero", "delay", "reprice")
+RESENDS = ("keep", "reset")
 
 
 class Book:
@@ -69,22 +70,32 @@ class Book:
 
 
 class Setting:
-    def __init__(self, trader, delay_ms=0, queue="front", arrival="walk", counting="section3", bid_through=False):
-        if trader not in TRADERS or queue not in RULES or arrival not in ARRIVALS:
-            raise ValueError((trader, queue, arrival))
+    """resend: the delayed trader's landing at its resting price keeps its place ("keep") or goes to the back
+    ("reset"), decided 2026-12-31. dedupe_ms: a drop at the order's price followed within this many ms by a
+    buy trade of the same size there counts once (None is off). Both are in the replay README."""
+
+    def __init__(self, trader, delay_ms=0, queue="front", arrival="walk", counting="section3", bid_through=False,
+                 resend="keep", dedupe_ms=None):
+        if trader not in TRADERS or queue not in RULES or arrival not in ARRIVALS or resend not in RESENDS:
+            raise ValueError((trader, queue, arrival, resend))
+        if dedupe_ms is not None and (int(dedupe_ms) != dedupe_ms or dedupe_ms <= 0):
+            raise ValueError(dedupe_ms)
         self.trader, self.delay_ms, self.queue, self.arrival = trader, delay_ms, queue, arrival
         self.counting, self.bid_through = counting, bid_through
+        self.resend, self.dedupe_ms = resend, dedupe_ms
         self.rule = RULES.index(queue)
 
     def key(self):
         if self.trader == "cross":
             return "cross"
         bt = "/bid_through" if self.bid_through else ""
+        dd = f"/dd{self.dedupe_ms}" if self.dedupe_ms else ""
         if self.trader == "zero":
-            return f"zero/{self.queue}{bt}"
+            return f"zero/{self.queue}{bt}{dd}"
         if self.trader == "reprice":
-            return f"reprice/{self.delay_ms}ms/{self.queue}{bt}"
-        return f"{self.delay_ms}ms/{self.queue}/{self.arrival}/{self.counting}{bt}"
+            return f"reprice/{self.delay_ms}ms/{self.queue}{bt}{dd}"
+        rs = "/reset" if self.resend == "reset" else ""
+        return f"{self.delay_ms}ms/{self.queue}/{self.arrival}/{self.counting}{bt}{rs}{dd}"
 
 
 def default_settings(delays_ms=(1, 10, 50, 100, 250, 500), queues=RULES, arrivals=ARRIVALS,
@@ -105,6 +116,8 @@ class Run:
         self.order = None          # [price, A, B]
         self.pending = None        # price decided, not landed yet: a tick index, None for no order, -1 market
         self.done = False
+        self.drop = None           # last drop at my price: (time, size, part taken from the queue ahead)
+        self.counts = [0, 0, 0, 0]  # same price landings that rest, fills at my price, fills from above, dedupes
 
     def sell(self, q, px):
         self.left -= q
@@ -116,6 +129,7 @@ class Run:
 
     def rest(self, px, book):
         self.order = [px, book.ask_size(px), 0.0] if not self.done else None
+        self.drop = None
 
     def cross_now(self, book, limit=None):
         sold, cash, low = book.walk_bids(self.left, limit)
@@ -138,6 +152,13 @@ class Run:
 
     def land(self, book, px):
         """An order at tick px lands. px None pulls the old one; px -1 is a market order."""
+        prior = self.order
+        same = prior is not None and px is not None and px != -1 and px == prior[0]
+        if same and not self.done and self.s.resend == "keep":
+            bb = book.best_bid()
+            if not (bb >= 0 and px <= bb):
+                self.counts[0] += 1
+                return
         self.order = None
         if self.done or px is None:
             return
@@ -152,20 +173,30 @@ class Run:
             self.cross_now(book, px)
         if not self.done:
             self.rest(px, book)
+            if same:
+                self.counts[0] += 1
 
-    def on_trade(self, buy, px, q):
+    def on_trade(self, buy, px, q, t=0):
         if self.done or self.order is None or not buy:
             return
         p, A, B = self.order
         if px > p:
+            self.counts[2] += 1
             self.sell(self.left, p)
         elif px == p:
+            if self.s.dedupe_ms and self.drop is not None:
+                td, dq, taken = self.drop
+                if 0 < t - td <= self.s.dedupe_ms * 1000 and abs(q - dq) <= 1e-9 * max(1.0, dq):
+                    q = max(0.0, q - taken)
+                    self.drop = None
+                    self.counts[3] += 1
             A, f = trade_at_price(A, q, self.left)
             self.order[1] = A
             if f > 0:
+                self.counts[1] += 1
                 self.sell(f, p)
 
-    def on_book(self, book):
+    def on_book(self, book, t=0):
         if self.done or self.order is None:
             return
         p, A, B = self.order
@@ -175,7 +206,10 @@ class Run:
         qobs = book.ask_size(p)
         if qobs != A + B:
             u = self.rng.random() if needs_draw(A, B, qobs, self.s.rule) else 0.0
-            self.order[1], self.order[2] = level_change(A, B, qobs, self.s.rule, u)
+            nA, nB = level_change(A, B, qobs, self.s.rule, u)
+            if self.s.dedupe_ms and qobs < A + B:
+                self.drop = (t, A + B - qobs, A - nA)
+            self.order[1], self.order[2] = nA, nB
 
     def value(self, tick):
         if not self.done:
@@ -206,6 +240,7 @@ def run_day(ev, day0, tick, delta, premia, settings, qty=1.0, T=T_DEFAULT, spaci
     keys = [s.key() for s in settings]
     rngs = [np.random.default_rng(np.random.SeedSequence(list(seed) + [i])) for i in range(len(settings))]
     vals = {k: [] for k in keys}
+    counts = {k: [0, 0, 0, 0] for k in keys}
     skipped, short_book, no_bid = 0, 0, 0
 
     acts = []                    # (time, order, kind, data)
@@ -290,6 +325,7 @@ def run_day(ev, day0, tick, delta, premia, settings, qty=1.0, T=T_DEFAULT, spaci
         elif what == "close":
             for k, r in zip(keys, live):
                 vals[k].append(r.value(tick))
+                counts[k] = [a + b for a, b in zip(counts[k], r.counts)]
             live = []
 
     while i < n or acts:
@@ -306,7 +342,7 @@ def run_day(ev, day0, tick, delta, premia, settings, qty=1.0, T=T_DEFAULT, spaci
         for e in range(i, j):
             if kind[e] == TRADE:
                 for r in live:
-                    r.on_trade(bool(side[e]), int(px[e]), float(q[e]))
+                    r.on_trade(bool(side[e]), int(px[e]), float(q[e]), int(t_next))
         for e in range(i, j):
             if kind[e] == LEVEL:
                 book.set(int(side[e]), int(px[e]), float(q[e]), bool(snap[e]))
@@ -318,11 +354,11 @@ def run_day(ev, day0, tick, delta, premia, settings, qty=1.0, T=T_DEFAULT, spaci
                     if book.best_bid() >= 0 and p != r.order[0]:
                         r.rest(p, book)
                         continue
-                r.on_book(book)
+                r.on_book(book, int(t_next))
         i = j
 
     return {"values": {k: v for k, v in vals.items()}, "episodes": len(episodes), "skipped": skipped,
-            "short_book": short_book, "no_bid_at_decision": no_bid}
+            "short_book": short_book, "no_bid_at_decision": no_bid, "counts": counts}
 
 
 def lc(values, delay_key, zero_key, cross_key="cross"):

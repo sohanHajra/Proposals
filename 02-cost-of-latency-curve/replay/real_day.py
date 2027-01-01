@@ -1,7 +1,10 @@
 """The replay on real build days, one symbol day per process: premia from the day's own sigma, delta and mu,
 the unit fixed beforehand in units_DAY.json, every episode at the six delays under both resting fill rules.
 
-    python real_day.py DAY --raw DIR --out results/replay [--symbols S ...] [--jobs 2]
+    python real_day.py DAY --raw DIR --out results/replay [--symbols S ...] [--jobs 2] [--v2]
+
+--v2 adds the settings decided on 2026-12-31 (replay README): the old resend rule beside every delayed
+setting and the drop then trade sensitivity at 1 and 10 ms.
 
 Writes DAY_SYMBOL.json (LCs, means, counts, premia summary, stamp) and the per episode values with the full
 premia to --values, outside git, hashed in the JSON. Refuses to start if any output it would write exists.
@@ -37,6 +40,7 @@ INPUTS = ROOT / "results" / "build_inputs_v4"
 DELAYS_MS = (1, 10, 50, 100, 250, 500)
 T = 10.0
 COUNTING = "section3"
+DEDUPE_MS = (1, 10)
 
 
 def settings(delays=DELAYS_MS):
@@ -45,6 +49,19 @@ def settings(delays=DELAYS_MS):
         st += [E.Setting("zero", queue=q, bid_through=bt) for q in E.RULES]
         st += [E.Setting("delay", d, q, a, COUNTING, bt) for d in delays for q in E.RULES for a in E.ARRIVALS]
         st += [E.Setting("reprice", d, q, bid_through=bt) for d in delays for q in E.RULES]
+    return st
+
+
+def settings_v2(delays=DELAYS_MS):
+    """The 115 settings above, then resend="reset" for every delayed one, then dedupe at 1 and 10 ms for the
+    zero latency and delayed traders under walk the book and trades only fills."""
+    st = settings(delays)
+    for bt in (False, True):
+        st += [E.Setting("delay", d, q, a, COUNTING, bt, resend="reset") for d in delays for q in E.RULES
+               for a in E.ARRIVALS]
+    for w in DEDUPE_MS:
+        st += [E.Setting("zero", queue=q, dedupe_ms=w) for q in E.RULES]
+        st += [E.Setting("delay", d, q, "walk", COUNTING, dedupe_ms=w) for d in delays for q in E.RULES]
     return st
 
 
@@ -62,9 +79,10 @@ def premia(sigma, delta, mu, delays=DELAYS_MS):
 
 def zero_key(k):
     parts = k.split("/")
-    bt = "/bid_through" if parts[-1] == "bid_through" else ""
+    bt = "/bid_through" if "bid_through" in parts else ""
+    dd = "".join(f"/{x}" for x in parts if x.startswith("dd"))
     q = parts[2] if parts[0] == "reprice" else parts[1]
-    return f"zero/{q}{bt}"
+    return f"zero/{q}{bt}{dd}"
 
 
 def measure(values, keys):
@@ -121,7 +139,7 @@ def commit_stamp():
     return c.stdout.strip() + ("+changes" if d.stdout.strip() else "")
 
 
-def run_one(day, sym, raw, out_dir, values_dir, inputs_file, unit_row, unit_file):
+def run_one(day, sym, raw, out_dir, values_dir, inputs_file, unit_row, unit_file, v2=False):
     c0, w0 = time.process_time(), time.time()
     out = Path(out_dir) / f"{day}_{sym}.json"
     vf = Path(values_dir) / f"{day}_{sym}.npz"
@@ -149,7 +167,7 @@ def run_one(day, sym, raw, out_dir, values_dir, inputs_file, unit_row, unit_file
     qty = float(unit_row["unit"])
     day0 = int(dt.datetime.strptime(day, "%Y-%m-%d").replace(tzinfo=dt.timezone.utc).timestamp()) * 1_000_000
     eps = [day0 + k * E.SPACING_S * 1_000_000 for k in range(86400 // E.SPACING_S)]
-    st = settings()
+    st = settings_v2() if v2 else settings()
     keys = [s.key() for s in st]
     trades = RW.trades_with_amount(Path(raw) / names[1])
     feeds = F.stream(tardis.l2_chunks(Path(raw) / names[0]), trades, tick)
@@ -185,6 +203,11 @@ def run_one(day, sym, raw, out_dir, values_dir, inputs_file, unit_row, unit_file
             "model": {str(d): model[d] for d in DELAYS_MS},
             "premia": {str(d): premia_summary(prem[(d, COUNTING)], tick) for d in DELAYS_MS},
             "means": means, "lc": lcs,
+            "counts": {"columns": ["same_price_landings_resting", "fills_at_own_price", "fills_from_above",
+                                   "dedupes"],
+                       "episodes_run": res["episodes"] - res["skipped"], "by_setting": res["counts"]},
+            "rules": {"settings": "v2" if v2 else "base", "delayed_resend_default": "keep",
+                      "dedupe_ms": list(DEDUPE_MS) if v2 else []},
             "cpu_s": time.process_time() - c0, "solve_cpu_s": t_solve, "replay_cpu_s": t_rep,
             "wall_s": time.time() - w0, "peak_rss_mb": ru.ru_maxrss / 1024,
             "input_bytes": sum((Path(raw) / n).stat().st_size for n in names),
@@ -208,6 +231,7 @@ def main():
     p.add_argument("--jobs", type=int, default=2)
     p.add_argument("--inputs", default=str(INPUTS))
     p.add_argument("--units", help="default OUT/units_DAY.json")
+    p.add_argument("--v2", action="store_true")
     a = p.parse_args()
     out = Path(a.out)
     unit_file = Path(a.units) if a.units else out / f"units_{a.day}.json"
@@ -223,7 +247,8 @@ def main():
         sys.exit("code has uncommitted changes; commit before a run")
     w0 = time.time()
     with ProcessPoolExecutor(a.jobs, max_tasks_per_child=1) as ex:
-        futs = [ex.submit(run_one, a.day, s, a.raw, out, a.values, Path(a.inputs) / f"{a.day}_{s}.json", units[s], unit_file)
+        futs = [ex.submit(run_one, a.day, s, a.raw, out, a.values, Path(a.inputs) / f"{a.day}_{s}.json", units[s], unit_file,
+                          a.v2)
                 for s in todo]
         done = []
         for s, f in zip(todo, futs):
