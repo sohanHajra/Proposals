@@ -578,6 +578,7 @@ No downloads today. Tardis still has me over its free limit, so everything here 
   - *Random queue seeds:* the 10<!--nc--> and 20<!--nc--> s grids take their own seeds, set before the run. Front, the primary, doesn't draw.
   - *Not rerun:* the ten 1<!--nc--> ms checks, the exploratory look at negative LC and the recovery test. The recovery test never used this grid, its episodes are simulated one at a time 20<!--nc--> s apart.
   - *Build days only:* no test day has been opened.
+  - *Slot model, fixed on 2027-01-01:* solver/msdp/tick.py has no default slot model since 282d290, so a call that leaves it out fails. Every caller that relied on net now names it. The solver tests and both tick checks give the same values as before, bit for bit, and the slot model check matches [results/tick_slot_models.json](solver/results/tick_slot_models.json) apart from its commit stamp and timings.
 
 ## 2026-12-29 (Tue) · a vendor study of book walks on Polymarket
 

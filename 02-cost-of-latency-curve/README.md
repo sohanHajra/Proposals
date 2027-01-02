@@ -46,7 +46,7 @@ From the build so far
 - The taker order count can merge two orders in one millisecond. Can't be fixed with the free files, which carry no order id.
 - NYSE's start of day is read from Databento's docs only. The first NYSE build day file settles it, 2027-01-02 to 01-05.
 - The two failing solver checks, B2 and B5, are found but not explained. I'll try for a worked explanation before the lock, 2027-01-10 to 01-13.
-- The tick runner and the solver default to different slot models. replay/tick_inputs.py runs the path model unless told otherwise, fixed on 2026-12-28 to match the primary in the draft. solver/msdp/tick.py still defaults to net, so a call that leaves the slot model out gets net, and the solver's tick checks and the first tick run, results/tick, ran on it. Switching that default would change what those checks compute, so it isn't switched. The plan, once Sohan agrees, is to make the slot model a required argument by 2027-01-07, with every caller that relies on net naming it and the tests giving the same values.
+- The tick runner and the solver used to default to different slot models. replay/tick_inputs.py runs the path model unless told otherwise, fixed on 2026-12-28 to match the primary in the draft. solver/msdp/tick.py defaulted to net, and the solver's tick checks and the first tick run, results/tick, ran on it. Fixed on 2027-01-01 in 282d290. The solver has no default slot model now, so a call that leaves it out fails, and every caller that relied on net names it. The solver tests and both tick checks give the same values as before, bit for bit.
 
 ## Rerunning Step 0
 
