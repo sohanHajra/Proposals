@@ -1,0 +1,1563 @@
+{
+ "label": "noise floor method from 2027-01-01 (1 h blocks, 10 min beside), run once, build days only",
+ "draws": 500,
+ "seed": 20261128,
+ "blocks": [
+  60,
+  360
+ ],
+ "symbol_days": 120,
+ "kept_days": 85,
+ "setting": "front queue, walk the book, trades only fills",
+ "resample": "non overlapping blocks of consecutive episode slots with replacement within each symbol day, same draw for every setting, block length 60 first then 360 on one generator",
+ "single_episode_noise_floor_kept": {
+  "1": {
+   "keep": 68,
+   "reset": 76
+  },
+  "10": {
+   "keep": 47,
+   "reset": 51
+  },
+  "50": {
+   "keep": 35,
+   "reset": 37
+  },
+  "100": {
+   "keep": 32,
+   "reset": 35
+  },
+  "250": {
+   "keep": 25,
+   "reset": 29
+  },
+  "500": {
+   "keep": 23,
+   "reset": 24
+  }
+ },
+ "by_block": {
+  "60": {
+   "by_delay": {
+    "1": {
+     "model_median_kept": 0.024093643539286558,
+     "keep": {
+      "median_kept": -0.0036766236429494736,
+      "lo_2_5": -0.01645053902732836,
+      "hi_97_5": 0.00034102427550098644,
+      "contains_zero": true,
+      "contains_model": false,
+      "se_ratio_kept": {
+       "n": 84,
+       "q1": 0.9318649833880204,
+       "median": 1.025029733805547,
+       "q3": 1.1200918320550488
+      },
+      "se_median_kept": 0.034668956213805,
+      "model_below_2se_kept": 69,
+      "model_below_2se_all": 90
+     },
+     "reset": {
+      "median_kept": 0.26946484428124423,
+      "lo_2_5": 0.19720858663972365,
+      "hi_97_5": 0.29721909100442545,
+      "contains_zero": false,
+      "contains_model": false,
+      "se_ratio_kept": {
+       "n": 84,
+       "q1": 0.9568622067042429,
+       "median": 1.0722706795207093,
+       "q3": 1.2335023164519798
+      },
+      "se_median_kept": 0.0477287953920514,
+      "model_below_2se_kept": 75,
+      "model_below_2se_all": 100
+     }
+    },
+    "10": {
+     "model_median_kept": 0.0656884820117033,
+     "keep": {
+      "median_kept": 0.002315285134453887,
+      "lo_2_5": -0.005119312921886635,
+      "hi_97_5": 0.02411576141777337,
+      "contains_zero": true,
+      "contains_model": false,
+      "se_ratio_kept": {
+       "n": 85,
+       "q1": 0.9437631272274215,
+       "median": 1.0581357740042114,
+       "q3": 1.1920640951953978
+      },
+      "se_median_kept": 0.04344175931264392,
+      "model_below_2se_kept": 48,
+      "model_below_2se_all": 62
+     },
+     "reset": {
+      "median_kept": 0.3066265700311994,
+      "lo_2_5": 0.2269728213587896,
+      "hi_97_5": 0.32328491276674287,
+      "contains_zero": false,
+      "contains_model": false,
+      "se_ratio_kept": {
+       "n": 85,
+       "q1": 0.9740726958926682,
+       "median": 1.0952933026852292,
+       "q3": 1.2423350518130543
+      },
+      "se_median_kept": 0.0522502117576421,
+      "model_below_2se_kept": 55,
+      "model_below_2se_all": 73
+     }
+    },
+    "50": {
+     "model_median_kept": 0.12957553099590424,
+     "keep": {
+      "median_kept": 0.09135158827191632,
+      "lo_2_5": 0.06542201357870873,
+      "hi_97_5": 0.14812822760140432,
+      "contains_zero": false,
+      "contains_model": true,
+      "se_ratio_kept": {
+       "n": 85,
+       "q1": 0.9857544059196526,
+       "median": 1.0790534337796962,
+       "q3": 1.2553906448081702
+      },
+      "se_median_kept": 0.052928973412095674,
+      "model_below_2se_kept": 38,
+      "model_below_2se_all": 50
+     },
+     "reset": {
+      "median_kept": 0.4006938719543751,
+      "lo_2_5": 0.3022647781614359,
+      "hi_97_5": 0.39500840160115497,
+      "contains_zero": false,
+      "contains_model": false,
+      "se_ratio_kept": {
+       "n": 85,
+       "q1": 0.986503823892702,
+       "median": 1.1072372177640915,
+       "q3": 1.2776924650864507
+      },
+      "se_median_kept": 0.058133453849575294,
+      "model_below_2se_kept": 42,
+      "model_below_2se_all": 57
+     }
+    },
+    "100": {
+     "model_median_kept": 0.17316376991575588,
+     "keep": {
+      "median_kept": 0.13625121697504922,
+      "lo_2_5": 0.11314612532096224,
+      "hi_97_5": 0.1779545790454713,
+      "contains_zero": false,
+      "contains_model": true,
+      "se_ratio_kept": {
+       "n": 85,
+       "q1": 0.9818426623998914,
+       "median": 1.0976910603745398,
+       "q3": 1.2413288647434917
+      },
+      "se_median_kept": 0.05301177562272798,
+      "model_below_2se_kept": 35,
+      "model_below_2se_all": 47
+     },
+     "reset": {
+      "median_kept": 0.3800845256880506,
+      "lo_2_5": 0.3019770775063036,
+      "hi_97_5": 0.40209248715852236,
+      "contains_zero": false,
+      "contains_model": false,
+      "se_ratio_kept": {
+       "n": 85,
+       "q1": 0.9879831794063356,
+       "median": 1.1108571391141395,
+       "q3": 1.271596095062553
+      },
+      "se_median_kept": 0.06367513552094446,
+      "model_below_2se_kept": 38,
+      "model_below_2se_all": 51
+     }
+    },
+    "250": {
+     "model_median_kept": 0.25286656540488284,
+     "keep": {
+      "median_kept": 0.1743523495351988,
+      "lo_2_5": 0.14000561247967638,
+      "hi_97_5": 0.21786114238351192,
+      "contains_zero": false,
+      "contains_model": false,
+      "se_ratio_kept": {
+       "n": 85,
+       "q1": 0.9749753241494645,
+       "median": 1.081494870780912,
+       "q3": 1.241988943808594
+      },
+      "se_median_kept": 0.05542303292018787,
+      "model_below_2se_kept": 28,
+      "model_below_2se_all": 40
+     },
+     "reset": {
+      "median_kept": 0.4022180740089475,
+      "lo_2_5": 0.33553951030687684,
+      "hi_97_5": 0.42823310904233475,
+      "contains_zero": false,
+      "contains_model": false,
+      "se_ratio_kept": {
+       "n": 85,
+       "q1": 0.9983352138122844,
+       "median": 1.1009227958843846,
+       "q3": 1.2667217867804774
+      },
+      "se_median_kept": 0.0689553482256345,
+      "model_below_2se_kept": 30,
+      "model_below_2se_all": 43
+     }
+    },
+    "500": {
+     "model_median_kept": 0.33564303744236834,
+     "keep": {
+      "median_kept": 0.25120561157387084,
+      "lo_2_5": 0.19496601039153283,
+      "hi_97_5": 0.28574385074218533,
+      "contains_zero": false,
+      "contains_model": false,
+      "se_ratio_kept": {
+       "n": 85,
+       "q1": 0.9820523213131085,
+       "median": 1.105248315232189,
+       "q3": 1.256629367376676
+      },
+      "se_median_kept": 0.06997782063164469,
+      "model_below_2se_kept": 25,
+      "model_below_2se_all": 36
+     },
+     "reset": {
+      "median_kept": 0.4381258699279348,
+      "lo_2_5": 0.358707165745238,
+      "hi_97_5": 0.45411714666422925,
+      "contains_zero": false,
+      "contains_model": false,
+      "se_ratio_kept": {
+       "n": 85,
+       "q1": 0.998793338062785,
+       "median": 1.134097913943493,
+       "q3": 1.2472205335248514
+      },
+      "se_median_kept": 0.07314494841804196,
+      "model_below_2se_kept": 28,
+      "model_below_2se_all": 40
+     }
+    }
+   }
+  },
+  "360": {
+   "by_delay": {
+    "1": {
+     "model_median_kept": 0.024093643539286558,
+     "keep": {
+      "median_kept": -0.0036766236429494736,
+      "lo_2_5": -0.017447899799708254,
+      "hi_97_5": 0.00042933632570644033,
+      "contains_zero": true,
+      "contains_model": false,
+      "se_ratio_kept": {
+       "n": 84,
+       "q1": 0.8532542210823635,
+       "median": 1.0790253086392783,
+       "q3": 1.3476406822287361
+      },
+      "se_median_kept": 0.036808152367294324,
+      "model_below_2se_kept": 70,
+      "model_below_2se_all": 93
+     },
+     "reset": {
+      "median_kept": 0.26946484428124423,
+      "lo_2_5": 0.19258624767497948,
+      "hi_97_5": 0.296082729171126,
+      "contains_zero": false,
+      "contains_model": false,
+      "se_ratio_kept": {
+       "n": 84,
+       "q1": 0.9750546010803265,
+       "median": 1.216415774211833,
+       "q3": 1.46069097707311
+      },
+      "se_median_kept": 0.056823395058578814,
+      "model_below_2se_kept": 76,
+      "model_below_2se_all": 101
+     }
+    },
+    "10": {
+     "model_median_kept": 0.0656884820117033,
+     "keep": {
+      "median_kept": 0.002315285134453887,
+      "lo_2_5": -0.004546487988839472,
+      "hi_97_5": 0.02621776651682948,
+      "contains_zero": true,
+      "contains_model": false,
+      "se_ratio_kept": {
+       "n": 85,
+       "q1": 0.9252780649166805,
+       "median": 1.1465089205298398,
+       "q3": 1.3461127762952172
+      },
+      "se_median_kept": 0.04243230600730477,
+      "model_below_2se_kept": 46,
+      "model_below_2se_all": 62
+     },
+     "reset": {
+      "median_kept": 0.3066265700311994,
+      "lo_2_5": 0.22406547042676261,
+      "hi_97_5": 0.3237133629993557,
+      "contains_zero": false,
+      "contains_model": false,
+      "se_ratio_kept": {
+       "n": 85,
+       "q1": 0.9710051137417253,
+       "median": 1.2254729234559587,
+       "q3": 1.498969655664546
+      },
+      "se_median_kept": 0.058395590723832984,
+      "model_below_2se_kept": 59,
+      "model_below_2se_all": 78
+     }
+    },
+    "50": {
+     "model_median_kept": 0.12957553099590424,
+     "keep": {
+      "median_kept": 0.09135158827191632,
+      "lo_2_5": 0.07147089989394388,
+      "hi_97_5": 0.15038446054934185,
+      "contains_zero": false,
+      "contains_model": true,
+      "se_ratio_kept": {
+       "n": 85,
+       "q1": 0.9359448748239092,
+       "median": 1.151181925945648,
+       "q3": 1.4921393100890241
+      },
+      "se_median_kept": 0.05168620407266773,
+      "model_below_2se_kept": 38,
+      "model_below_2se_all": 52
+     },
+     "reset": {
+      "median_kept": 0.4006938719543751,
+      "lo_2_5": 0.2952977956393735,
+      "hi_97_5": 0.40135740577532536,
+      "contains_zero": false,
+      "contains_model": false,
+      "se_ratio_kept": {
+       "n": 85,
+       "q1": 1.0490367251811028,
+       "median": 1.2605068743395464,
+       "q3": 1.549509736592355
+      },
+      "se_median_kept": 0.07237005678289048,
+      "model_below_2se_kept": 44,
+      "model_below_2se_all": 60
+     }
+    },
+    "100": {
+     "model_median_kept": 0.17316376991575588,
+     "keep": {
+      "median_kept": 0.13625121697504922,
+      "lo_2_5": 0.11113122993224929,
+      "hi_97_5": 0.18056570246376047,
+      "contains_zero": false,
+      "contains_model": true,
+      "se_ratio_kept": {
+       "n": 85,
+       "q1": 0.9555882075870032,
+       "median": 1.1216582228398924,
+       "q3": 1.3833221108784488
+      },
+      "se_median_kept": 0.052006916009149314,
+      "model_below_2se_kept": 36,
+      "model_below_2se_all": 48
+     },
+     "reset": {
+      "median_kept": 0.3800845256880506,
+      "lo_2_5": 0.30174091063709385,
+      "hi_97_5": 0.4058310105772521,
+      "contains_zero": false,
+      "contains_model": false,
+      "se_ratio_kept": {
+       "n": 85,
+       "q1": 0.9739624684242533,
+       "median": 1.2661532470132653,
+       "q3": 1.564088514695817
+      },
+      "se_median_kept": 0.07309947410133398,
+      "model_below_2se_kept": 39,
+      "model_below_2se_all": 53
+     }
+    },
+    "250": {
+     "model_median_kept": 0.25286656540488284,
+     "keep": {
+      "median_kept": 0.1743523495351988,
+      "lo_2_5": 0.1424751747048632,
+      "hi_97_5": 0.22472824302795835,
+      "contains_zero": false,
+      "contains_model": false,
+      "se_ratio_kept": {
+       "n": 85,
+       "q1": 0.9549048263921526,
+       "median": 1.170564869857933,
+       "q3": 1.5366990303772663
+      },
+      "se_median_kept": 0.0596196088560493,
+      "model_below_2se_kept": 32,
+      "model_below_2se_all": 44
+     },
+     "reset": {
+      "median_kept": 0.4022180740089475,
+      "lo_2_5": 0.3234526263123443,
+      "hi_97_5": 0.43606094544070667,
+      "contains_zero": false,
+      "contains_model": false,
+      "se_ratio_kept": {
+       "n": 85,
+       "q1": 0.995193760394551,
+       "median": 1.210479782798948,
+       "q3": 1.62911047939222
+      },
+      "se_median_kept": 0.07655725403812168,
+      "model_below_2se_kept": 32,
+      "model_below_2se_all": 45
+     }
+    },
+    "500": {
+     "model_median_kept": 0.33564303744236834,
+     "keep": {
+      "median_kept": 0.25120561157387084,
+      "lo_2_5": 0.20245989339718223,
+      "hi_97_5": 0.30297819949029353,
+      "contains_zero": false,
+      "contains_model": false,
+      "se_ratio_kept": {
+       "n": 85,
+       "q1": 0.9839290868147875,
+       "median": 1.154042001252917,
+       "q3": 1.539330592005853
+      },
+      "se_median_kept": 0.076169681270663,
+      "model_below_2se_kept": 27,
+      "model_below_2se_all": 38
+     },
+     "reset": {
+      "median_kept": 0.4381258699279348,
+      "lo_2_5": 0.35735860802045927,
+      "hi_97_5": 0.46582172682979434,
+      "contains_zero": false,
+      "contains_model": false,
+      "se_ratio_kept": {
+       "n": 85,
+       "q1": 0.9713887645546998,
+       "median": 1.2448080009065592,
+       "q3": 1.5241114612853166
+      },
+      "se_median_kept": 0.08299896893695301,
+      "model_below_2se_kept": 28,
+      "model_below_2se_all": 41
+     }
+    }
+   }
+  }
+ },
+ "cpu_s": 128.51885644,
+ "wall_s": 128.6709496974945,
+ "provenance": {
+  "code_commit": "d8e0da2",
+  "inputs": [],
+  "results_read": [
+   {
+    "file": "2026-10-01_1000BONKUSDT.json",
+    "sha256": "e885d7337669a3b449805133b7ceb50bb77813703e5d1c0a3b30e2f9cc34f75d"
+   },
+   {
+    "file": "2026-10-01_1000CHEEMSUSDT.json",
+    "sha256": "f6f4516dd5804043fca0f4f37f86eb254f997cb7f4f9b414da14748fcb693c7b"
+   },
+   {
+    "file": "2026-10-01_1INCHUSDT.json",
+    "sha256": "c44d8c2800900dba2a34409b1e275e5f317900cfb7fea456ceb992aa21c201ef"
+   },
+   {
+    "file": "2026-10-01_AGLDUSDT.json",
+    "sha256": "86425b02bd9d4dcede6ffffd0c49f2b209a1376ed472244e94bdec3295e4a575"
+   },
+   {
+    "file": "2026-10-01_ALLOUSDT.json",
+    "sha256": "757cc190fb4fc374de60ffac33c56cb9ea6d7ce260a023a9d2132e28267c81d5"
+   },
+   {
+    "file": "2026-10-01_ARIAUSDT.json",
+    "sha256": "e9011f78c6a0459dd738b5e8b7e820e4085161e4d7a95a3dfb851824e269fb0a"
+   },
+   {
+    "file": "2026-10-01_ATUSDT.json",
+    "sha256": "d486839d52d7480120b01b4ae4c7f7162fae1a3af2a83333adf52747d4fd4b56"
+   },
+   {
+    "file": "2026-10-01_AWEUSDT.json",
+    "sha256": "848af8069fa8fbb172cffb03c53efe0dc55751a59ca7ab7186628614343b8f48"
+   },
+   {
+    "file": "2026-10-01_BABYUSDT.json",
+    "sha256": "a418d5b654a1ef55a2356a6eeda6f38654950816e2da87817f591c9a6bcf5b3d"
+   },
+   {
+    "file": "2026-10-01_BASEDUSDT.json",
+    "sha256": "b2290e6b6a35c5cd90fc82d91a9240ef6c035980defdaa4b73e0ebaab872de2c"
+   },
+   {
+    "file": "2026-10-01_BATUSDT.json",
+    "sha256": "788c73a4b3fd786a0a53f37dde1cd43fcec97ca209ad33005532a264a3ebeca1"
+   },
+   {
+    "file": "2026-10-01_BBUSDT.json",
+    "sha256": "a407e22f051a116e2cd33e6fd8f90d7998613d4f5434695c3c816c365a0fec1d"
+   },
+   {
+    "file": "2026-10-01_BEATUSDT.json",
+    "sha256": "d7711d601aa01ca2c6a83d3909ad3d38b897e6decf1ceb8c34cdd44224fabbeb"
+   },
+   {
+    "file": "2026-10-01_BELUSDT.json",
+    "sha256": "b5b4796955d024858b3f2c9d977cb6a3e2d5767924c67e441c7cb4fb1916b093"
+   },
+   {
+    "file": "2026-10-01_BNBUSDT.json",
+    "sha256": "77d1ff675a8fca53d005072922aa180f4343e511e2335998dcda3e657d778188"
+   },
+   {
+    "file": "2026-10-01_BROCCOLI714USDT.json",
+    "sha256": "fe40c27919b23c4fdeb4ce50f3c2118048c67ccdf6a7d651a1cf977ede36b800"
+   },
+   {
+    "file": "2026-10-01_BUSDT.json",
+    "sha256": "afb02ae67083c1786c3d44081910fc5a4800a3be175d7cae40c8105051288ffd"
+   },
+   {
+    "file": "2026-10-01_CAKEUSDT.json",
+    "sha256": "ca9ba3abc1c3eefbdf2b880dd624d567cfd75b1eec92fddddcb119cc1e4bbd63"
+   },
+   {
+    "file": "2026-10-01_CGPTUSDT.json",
+    "sha256": "19e83d2f43cb2c9c8148b7ec949a398bcd8efff1473ee030b15bb521637879fe"
+   },
+   {
+    "file": "2026-10-01_COWUSDT.json",
+    "sha256": "17a31a3efcce07a4815b6b8b6f9d9c616c86861d3b9ea7a556d7139245d92820"
+   },
+   {
+    "file": "2026-10-01_EGLDUSDT.json",
+    "sha256": "9f83b55ef1b6e11dadb7c9e0208ba3d7b016d6929e7c17f86026c223379cf0b2"
+   },
+   {
+    "file": "2026-10-01_ERAUSDT.json",
+    "sha256": "2125582ca1c0096d4e3ba6af61fe1e561b5716fff0431238db7e5a0d244aafc0"
+   },
+   {
+    "file": "2026-10-01_FOGOUSDT.json",
+    "sha256": "5adddb308cd26fabc133a43fba514c858bf9ddc817839d697438c192315310df"
+   },
+   {
+    "file": "2026-10-01_GLMUSDT.json",
+    "sha256": "5c2c881981b49c3b0768fac42b3105ce7376e10f8c58c82e75008f6831d15670"
+   },
+   {
+    "file": "2026-10-01_GRASSUSDT.json",
+    "sha256": "d6c2fdaa53d99f9447d6c5b4e08d89abeae589d2f78a7a6e969ebc8015c51408"
+   },
+   {
+    "file": "2026-10-01_HUMAUSDT.json",
+    "sha256": "03050d9818a72e3f259b9ea1913031d6e8e319e68373c1510e94cf503e813fcd"
+   },
+   {
+    "file": "2026-10-01_IDUSDT.json",
+    "sha256": "878709deda6807e8883b060951dd231e4c825f2468a80b51e8e9fb3779ad534d"
+   },
+   {
+    "file": "2026-10-01_ILVUSDT.json",
+    "sha256": "cd85bdb067f8300683261ee6f4b5c3d067091a8460bf2e464e7e85ed91f74e89"
+   },
+   {
+    "file": "2026-10-01_INJUSDT.json",
+    "sha256": "6cfb084e81340f2e52a2b9735f318d0d971da13f71d3e0cb6517b09a5a6aa4a0"
+   },
+   {
+    "file": "2026-10-01_LABUSDT.json",
+    "sha256": "cc5fd30e8bc7f2dcebe3fd2e3063d66c2caa943ae56114e84c7474eef1129aaf"
+   },
+   {
+    "file": "2026-10-01_LIGHTUSDT.json",
+    "sha256": "db589a474074db94e19f139e9e73934640abdebbc398eab58be3cdf6b86d8035"
+   },
+   {
+    "file": "2026-10-01_LSKUSDT.json",
+    "sha256": "52a7918305b82469a03f8ef7661656a9ffd2d51dfb7f9669cab928b2b396ceb2"
+   },
+   {
+    "file": "2026-10-01_MARSCOINUSDT.json",
+    "sha256": "d68bf43643ef6afeceed86ba0633c853835940398e78d58c6a9864e1f601abf9"
+   },
+   {
+    "file": "2026-10-01_MASKUSDT.json",
+    "sha256": "b7e04bce6a1e6a1d30be4f9be338898d653a581bb5e375e1a6eb3b104353bf7c"
+   },
+   {
+    "file": "2026-10-01_MINAUSDT.json",
+    "sha256": "9b57833ce1856e9ac97f78150a28248b3f92daca56f7b3ad8fb8653b21d92b11"
+   },
+   {
+    "file": "2026-10-01_MUSDT.json",
+    "sha256": "e35860c87ab642535c03733659e3205b2336fc42e5ce9ea7faaa590391835470"
+   },
+   {
+    "file": "2026-10-01_NMRUSDT.json",
+    "sha256": "de63435338401cca8d75cfd0a83655135f2bb846060a29b5c252c5bfb0113f8b"
+   },
+   {
+    "file": "2026-10-01_NOTUSDT.json",
+    "sha256": "913e647d7e779df301bcec500cf02a3822910eb183d1bb01a3b1f45715c648c4"
+   },
+   {
+    "file": "2026-10-01_OGNUSDT.json",
+    "sha256": "dfd4868709ef0a185b2ba7c64f0eab76c1854bf63723ded1e100935283e71386"
+   },
+   {
+    "file": "2026-10-01_OPUSDT.json",
+    "sha256": "5580e0bc0fdbd4294f5801838b03c5a5f3bc9e460fd69a13d8c4af697f61864d"
+   },
+   {
+    "file": "2026-10-01_PHAROSUSDT.json",
+    "sha256": "29e0c487fc7dacd5025e07cf8dbf8f5a7e33adeba88447db0acf66515547e1e8"
+   },
+   {
+    "file": "2026-10-01_PIPPINUSDT.json",
+    "sha256": "1b9d79d8859a1f8ff2340cfaa859b9950cbcda50571594616f114cec6dc1e579"
+   },
+   {
+    "file": "2026-10-01_POLUSDT.json",
+    "sha256": "b7a5d96fa3f51fca179dcbac8566f955fe8ebf51defeb57ecfecc0b41ed09b7e"
+   },
+   {
+    "file": "2026-10-01_PORTALUSDT.json",
+    "sha256": "cfe413296e4c642a10dfb6a54589d25b1fd3cd490290d13ad031784c0f9224a7"
+   },
+   {
+    "file": "2026-10-01_REZUSDT.json",
+    "sha256": "e16d3318749dcf6af9950fbc05fa80357d89fc1368d1b8976106387b0fa45dc9"
+   },
+   {
+    "file": "2026-10-01_RVNUSDT.json",
+    "sha256": "4dd39ef50f6505cce12ae527a9f68e8912f0d1fc5f54583a927718bd4ac7f3ef"
+   },
+   {
+    "file": "2026-10-01_SKLUSDT.json",
+    "sha256": "cd0371362faefa3146763523dd27e92efa9d30524fc6e0ac055a95f66ce15f2d"
+   },
+   {
+    "file": "2026-10-01_SOPHUSDT.json",
+    "sha256": "dda5d2444033e5ddd60d699d57f0a03b6309f1ce0b17fad68cc99f71a6b82034"
+   },
+   {
+    "file": "2026-10-01_SPELLUSDT.json",
+    "sha256": "8025f0c2f0dc358c3ccb071d8ea30fc4305a804a59b1775788972032b23fb2a6"
+   },
+   {
+    "file": "2026-10-01_TACUSDT.json",
+    "sha256": "a59b112117d32e007d8806c1ba79868574176870c5af89f75169b6b823b1378f"
+   },
+   {
+    "file": "2026-10-01_THETAUSDT.json",
+    "sha256": "9f620f2b7818f7d25464b13b9780d32d766f74783451ed4c28dfd81d0e370e3e"
+   },
+   {
+    "file": "2026-10-01_TRADOORUSDT.json",
+    "sha256": "598f97d8b36d594ae1fd92704c3045a7fa0ad5a185ea7e4d94e358db46622360"
+   },
+   {
+    "file": "2026-10-01_TRUMPUSDT.json",
+    "sha256": "6dc8ffc2f250e90d383a7191015a3950a24faad5031fe2e07eda21e30e7b43d5"
+   },
+   {
+    "file": "2026-10-01_TRUTHUSDT.json",
+    "sha256": "2355433964d83269f3346064403afb91c50bb377773e7ef3fd5b20243a40dea6"
+   },
+   {
+    "file": "2026-10-01_TURTLEUSDT.json",
+    "sha256": "537c2a6c37d227142879006b1889b64bb82c7d45320fd33c3df6f125740d1307"
+   },
+   {
+    "file": "2026-10-01_UNIUSDT.json",
+    "sha256": "22fcb5040542772dc29a54d57d18054befcabff656f6095b551f4240fe28ff6a"
+   },
+   {
+    "file": "2026-10-01_USDCUSDT.json",
+    "sha256": "2c56dce54d6640e19b081bf86fc85525a5ab6c50fdb38086b0e666be6a263ed4"
+   },
+   {
+    "file": "2026-10-01_WOOUSDT.json",
+    "sha256": "2d9eb0b49f6c7880b455403878148475e96e241da58a15baa64da1d564ba4836"
+   },
+   {
+    "file": "2026-10-01_YGGUSDT.json",
+    "sha256": "dd501121180c93d45111be1fcd3d0c0f9e03dc659cbd62431e6b7b3253aad727"
+   },
+   {
+    "file": "2026-10-01_ZKCUSDT.json",
+    "sha256": "2b459c840da6f59c8456feff25c0702b1db940ce446c289eb08c47d9a78e7d17"
+   },
+   {
+    "file": "2026-11-01_1000BONKUSDT.json",
+    "sha256": "d3655964758864121cc372839077b3301e5df77a376a83d0d61a8ba8142c95d4"
+   },
+   {
+    "file": "2026-11-01_1000CHEEMSUSDT.json",
+    "sha256": "9a6a755e53616e9c72f0b80ce8a6f2698294abbb1d067ca5886765e1c53e7971"
+   },
+   {
+    "file": "2026-11-01_1INCHUSDT.json",
+    "sha256": "6154eedf8521a72454027eeb3306a1915fd1aa042ff2e7fc62b13df41b2bcb91"
+   },
+   {
+    "file": "2026-11-01_AGLDUSDT.json",
+    "sha256": "206d9a5ac81d080ed480bcb646e473fa78b3df5111bf242306db999edd0bab43"
+   },
+   {
+    "file": "2026-11-01_ALLOUSDT.json",
+    "sha256": "0a5823bdd1d34f138318523a6ae3ce757a52a68286476cb4d0ee56b70e53fd45"
+   },
+   {
+    "file": "2026-11-01_ARIAUSDT.json",
+    "sha256": "98ee3d09bbb0a715cecd85706e4557f4fc5419fda7140d76045b3e8845721eb3"
+   },
+   {
+    "file": "2026-11-01_ATUSDT.json",
+    "sha256": "b2beef0e88ac762f10374f568e63293969003819229676ef96afc70aae0bd4f6"
+   },
+   {
+    "file": "2026-11-01_AWEUSDT.json",
+    "sha256": "7ada9119043fc82f80fbed6d46a2dab7adf7f09b6714cdf0d927fc2a8476909d"
+   },
+   {
+    "file": "2026-11-01_BABYUSDT.json",
+    "sha256": "3c77903938d4fc173a64b6fdfe33e84d2785b4a1dccab452841cf63ed23b9768"
+   },
+   {
+    "file": "2026-11-01_BASEDUSDT.json",
+    "sha256": "db8939fd29155902514ab405df69644518f5217e7f0b14f7d44b73ba53ed3987"
+   },
+   {
+    "file": "2026-11-01_BATUSDT.json",
+    "sha256": "867da26ed6fca159a7c7da05d31b34f69b011c71f1a3f16f90c2768355c12506"
+   },
+   {
+    "file": "2026-11-01_BBUSDT.json",
+    "sha256": "bc911419661c07213aa72cb838984ed43634dee596a07dccb333800e940a3bd9"
+   },
+   {
+    "file": "2026-11-01_BEATUSDT.json",
+    "sha256": "4c00f6c445ecb48766f2e3135aa62422aefaae95ba77139a79979050db73a715"
+   },
+   {
+    "file": "2026-11-01_BELUSDT.json",
+    "sha256": "be7d107573252888464a5eb6cb1ba001c71eccd8340b502b2e4aff6eb65de551"
+   },
+   {
+    "file": "2026-11-01_BNBUSDT.json",
+    "sha256": "50afa1d97fd52cf7bfc5953a6ad335152f8224bb62844910e37e8adb206241d2"
+   },
+   {
+    "file": "2026-11-01_BROCCOLI714USDT.json",
+    "sha256": "b4bd818ed5bb6f9e93a76f473ed10cd12145986fc256f07a7714ae1c628af1cf"
+   },
+   {
+    "file": "2026-11-01_BUSDT.json",
+    "sha256": "400522ecf4566be98cd3cb9fe3fa0e5fe4466dff0818fcd1e98fbdbe84bb511e"
+   },
+   {
+    "file": "2026-11-01_CAKEUSDT.json",
+    "sha256": "cf367497264af0b60ae1f6aede90bcde312106cf486defd8100a062065024479"
+   },
+   {
+    "file": "2026-11-01_CGPTUSDT.json",
+    "sha256": "8efddcf1ddd6db4405c5f9de802dee65bec52b47520288d6d989821dd2cabd26"
+   },
+   {
+    "file": "2026-11-01_COWUSDT.json",
+    "sha256": "d387d64758a57c9a37c52292e14eb799b882ad1e34564da43aa2a09c8cbb20d7"
+   },
+   {
+    "file": "2026-11-01_EGLDUSDT.json",
+    "sha256": "17bf2fbbf0093ee2aec3618c6f1f6783dc6af4dcd60f55f34c015a1c3aa04782"
+   },
+   {
+    "file": "2026-11-01_ERAUSDT.json",
+    "sha256": "2bfcf25dd1a7b33ae9a6d0030f863f86ccb0e5dc38d61e6e8f6f4de578f7681d"
+   },
+   {
+    "file": "2026-11-01_FOGOUSDT.json",
+    "sha256": "eee516726910305ba5c6f073376aff11e14d4c892d2818e330c7055b06ca36ac"
+   },
+   {
+    "file": "2026-11-01_GLMUSDT.json",
+    "sha256": "aae7aadddb65365e5c0ebe0073b5e92c93bdddc774bb6b4beebba30a330cce4f"
+   },
+   {
+    "file": "2026-11-01_GRASSUSDT.json",
+    "sha256": "5e6a7f839b9128097d32245ca7a4e56f0fb3323547a3e7fa7e8e1cedf7914bbf"
+   },
+   {
+    "file": "2026-11-01_HUMAUSDT.json",
+    "sha256": "a872198432d0a270db79b601999933e80d5b4ea3bebf52ad5057db08a9471351"
+   },
+   {
+    "file": "2026-11-01_IDUSDT.json",
+    "sha256": "a5d6805e5ad42ad0b75d1b2c3c33c7fd7b69d06946c743286b9bb36f79d14f7f"
+   },
+   {
+    "file": "2026-11-01_ILVUSDT.json",
+    "sha256": "26b5e7046996f76e60d027f580b9fc735c4b8d8b9e29f2587687f0d237f338b5"
+   },
+   {
+    "file": "2026-11-01_INJUSDT.json",
+    "sha256": "e5706c603894fc439648594edfd0b7175bbe23cc996b5fb4a6da668e38ab6e59"
+   },
+   {
+    "file": "2026-11-01_LABUSDT.json",
+    "sha256": "c9819e8be27c0bca729a804edf6c2b4914bff29841573cdfbe9eafa5b6d4c0ac"
+   },
+   {
+    "file": "2026-11-01_LIGHTUSDT.json",
+    "sha256": "e78f49155920dc2029d08627fdd94776e14d1ad676ca47a34aef67874ef5f679"
+   },
+   {
+    "file": "2026-11-01_LSKUSDT.json",
+    "sha256": "c87fae282dec318c067fd221699dfc6e4fbfbb3b1d677de519f531064fff2128"
+   },
+   {
+    "file": "2026-11-01_MARSCOINUSDT.json",
+    "sha256": "73d02c862a29e374b06a2fbb07c22f9edf96cddfa5dcf06d242f5e6715c931a1"
+   },
+   {
+    "file": "2026-11-01_MASKUSDT.json",
+    "sha256": "2c02a721b67b06e16ff76165b94abd4f70b4d3841584d4b394bf10d5541f10ed"
+   },
+   {
+    "file": "2026-11-01_MINAUSDT.json",
+    "sha256": "6103694d0d6c23695e93a6ebc7a46176817d906d5b75943496d8df59a6f6f968"
+   },
+   {
+    "file": "2026-11-01_MUSDT.json",
+    "sha256": "f5a0937777749d8a3b40b8827ca391e143395ca24434d1503a0e5c43eb4c0f54"
+   },
+   {
+    "file": "2026-11-01_NMRUSDT.json",
+    "sha256": "01fe1c8db1862116976cf5a383bebd8ba332aa84a999a6a05f700bf4d05003ac"
+   },
+   {
+    "file": "2026-11-01_NOTUSDT.json",
+    "sha256": "2187c084aa83f0b7c4555627eab4fd35a4dfb51e45b3bd671ff73ce2a1a68e84"
+   },
+   {
+    "file": "2026-11-01_OGNUSDT.json",
+    "sha256": "10c7f4dc02b72567895ca622d9f4b544b7152443573a5c77df85b2b867239421"
+   },
+   {
+    "file": "2026-11-01_OPUSDT.json",
+    "sha256": "2b95d72139d7331246e9e66b6d8a681e01190c6ea91b6d0942c808dedc027200"
+   },
+   {
+    "file": "2026-11-01_PHAROSUSDT.json",
+    "sha256": "1799529da3f38c2b0335d44454462bc9a9ecf3ecb998ebbf84610944496d538f"
+   },
+   {
+    "file": "2026-11-01_PIPPINUSDT.json",
+    "sha256": "df997c38e52b87fc682bb6310d14e3fe28ba6f15ede8e64b7be34137e441c9a2"
+   },
+   {
+    "file": "2026-11-01_POLUSDT.json",
+    "sha256": "8b52752d9b5aab2a77e0ec138591f8ccb38fd7b7e700c9e8773a6ede82a2e898"
+   },
+   {
+    "file": "2026-11-01_PORTALUSDT.json",
+    "sha256": "fe1a8cf71dc7408c44a9be8f5a0cb4fb082a61b77ef6b6d05f030c02162ca944"
+   },
+   {
+    "file": "2026-11-01_REZUSDT.json",
+    "sha256": "e7afbdcc290d03fa8cb26f0edfaaccb2f5d869eff14b3dc674ec6ca9b8fe5a7a"
+   },
+   {
+    "file": "2026-11-01_RVNUSDT.json",
+    "sha256": "8a1267e0be1222c23f2128ebbe3699e4c2bca9c923ea56f66b279b6f9589a51e"
+   },
+   {
+    "file": "2026-11-01_SKLUSDT.json",
+    "sha256": "89cae840f22f32022889f15b4544f1f8eb3771691e49af823d7b7c3fc1f83490"
+   },
+   {
+    "file": "2026-11-01_SOPHUSDT.json",
+    "sha256": "0866ec3e8b2ba3dd27a19b1503dfd175a63e095f74f3f9fefd5088fdf1815f5b"
+   },
+   {
+    "file": "2026-11-01_SPELLUSDT.json",
+    "sha256": "a74b32729cc40b3a2b4863747eef8e17a2769cc174d9a8f86cbf16b69df37639"
+   },
+   {
+    "file": "2026-11-01_TACUSDT.json",
+    "sha256": "33768589dd7e2191e68b309702ba67ade99272d2c197f42e7fe0eaf279b5fc90"
+   },
+   {
+    "file": "2026-11-01_THETAUSDT.json",
+    "sha256": "6ec92bd8e54718875671d3ea1a92cfae67a4717cbb0635aceb54f30b3dafa1d4"
+   },
+   {
+    "file": "2026-11-01_TRADOORUSDT.json",
+    "sha256": "7d6b664151bbf368388417cd16b4ecf8eb2461106ebc877a9e91a068dfa10d08"
+   },
+   {
+    "file": "2026-11-01_TRUMPUSDT.json",
+    "sha256": "913c2afee505b20e13e34fb9def72be6607bc7eefafedf60692cdcc5844937d4"
+   },
+   {
+    "file": "2026-11-01_TRUTHUSDT.json",
+    "sha256": "e8f06e3b200788662a0eb44a7736d974d386b7f81f65ccd892348243d5a5f092"
+   },
+   {
+    "file": "2026-11-01_TURTLEUSDT.json",
+    "sha256": "92e307bc763097b99fd3a2783eff53c28e6d3e5c2b85d471e6cb240419ddfbbe"
+   },
+   {
+    "file": "2026-11-01_UNIUSDT.json",
+    "sha256": "83a1cd5debabfda1770086a98a1cb16c68419194d64c787b10fc26f61c796f1d"
+   },
+   {
+    "file": "2026-11-01_USDCUSDT.json",
+    "sha256": "05ff9854ce4cf736ce495c618d5dc034ecea5f3e0814fadece429e612860ccaa"
+   },
+   {
+    "file": "2026-11-01_WOOUSDT.json",
+    "sha256": "c63882d6213af6e273d8997e7bf0ee3b145114142dd118601da1295fd120dc55"
+   },
+   {
+    "file": "2026-11-01_YGGUSDT.json",
+    "sha256": "d75feaf3dff01db68414c6f6766dd081c49b79795c13d052e8c21e0c2f581cc6"
+   },
+   {
+    "file": "2026-11-01_ZKCUSDT.json",
+    "sha256": "514279686a5767d9f78856a496dd1fd7fc628cf83abd5e9c2310444c12b1beb2"
+   },
+   {
+    "file": "results/bootstrap_v3/per_day.json",
+    "sha256": "c09d5307d0450198abb3fca3f1f08cf49a2f4d9c422842abc3657a9a34aa1acb"
+   }
+  ],
+  "values_read": [
+   {
+    "file": "2026-10-01_1000BONKUSDT.npz",
+    "sha256": "d9119b3e74fd9334f08e59904cd3387a5a7102472a4af848423fe1cc5a2a1a74",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-10-01_1000CHEEMSUSDT.npz",
+    "sha256": "3cc7e2bdb716e1176439bf13843dc97fde6461f0f0503e1b4ef06962574e6600",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-10-01_1INCHUSDT.npz",
+    "sha256": "64b29849a514987722d9d6ac3058fa39f33d944e8e26a6df4df7fcc8d9fc880c",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-10-01_AGLDUSDT.npz",
+    "sha256": "9d0ef463635dd8ad361f9e6bcef504049c350610322b2ad7aec8e7cbb5a0ec74",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-10-01_ALLOUSDT.npz",
+    "sha256": "a802443a40c70754f01265c967715fe6cdc6ed3491cdc60a91e21e0109c1e8a1",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-10-01_ARIAUSDT.npz",
+    "sha256": "80e4bc45c64a4e0d65109f1757d5360badf347358f3c33d75bb558ecc8f7f417",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-10-01_ATUSDT.npz",
+    "sha256": "7ef606d3345a454419783d0b779984069eb9dc7421c94f4156a1ea991eecec07",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-10-01_AWEUSDT.npz",
+    "sha256": "98c9a650fe656900337bd619a8f2d17bc3b376215b6a347b263276c5a9e163e0",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-10-01_BABYUSDT.npz",
+    "sha256": "f71b53ef2a7e4ebae813279d866c171a066e5d6023d16be895e3eb5c7912a447",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-10-01_BASEDUSDT.npz",
+    "sha256": "f9b6116f047f3e6eda849aa690fa27d971b420896f1dd72d65193e73cd6eb153",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-10-01_BATUSDT.npz",
+    "sha256": "acecc7589f8b2ab1c8ff3843605b2468da47551e4e7fc42d5af682c42cdf39e4",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-10-01_BBUSDT.npz",
+    "sha256": "735b0cef7a896af76e1f694c7346f83ba519b816bb263421b816f69ced31223e",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-10-01_BEATUSDT.npz",
+    "sha256": "0204b75524c5bc50527056d60abdebb634b89bb8e047ad229b624d9a94cf781a",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-10-01_BELUSDT.npz",
+    "sha256": "d0e37bea60e4fa253ecb3050ab5f98b0ff35c4c714230fdc290673eb32094482",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-10-01_BNBUSDT.npz",
+    "sha256": "73aeb50bafe5dd80e9bf5b30fbee6670e982940b5104c346ba36b95eb0f4e9c6",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-10-01_BROCCOLI714USDT.npz",
+    "sha256": "98e477e3b35a723ba66af778f40c32fe59c36ebb24f7ee41758aabeb008b109e",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-10-01_BUSDT.npz",
+    "sha256": "e19c66a556731c3dcc58a20be022718057353f82de3b6029cacd1a072b41bf18",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-10-01_CAKEUSDT.npz",
+    "sha256": "99b2c81e39191b1a63010dc708e3aff8fe6a5106d16c24eb2d00144782c4c72d",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-10-01_CGPTUSDT.npz",
+    "sha256": "2b6749ca3f25e3ffaa64703abb93c51a066a997172276d7ffc28f9b6596e750a",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-10-01_COWUSDT.npz",
+    "sha256": "0357efd00c039056db3ea408531bf7d8f426fe303498415b143bf5b05d0896d8",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-10-01_EGLDUSDT.npz",
+    "sha256": "99d8d5131bd8eb4fdc0469900f64982a9c5aea6a2b6d88d6911263ba3070b710",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-10-01_ERAUSDT.npz",
+    "sha256": "f4675d5ea867eefdef4ab2e83c6688dbdbfeb632b84df0ff42aa56b3cacf79db",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-10-01_FOGOUSDT.npz",
+    "sha256": "93dc4851f66264554b80ed4bc99320c66f61120c220bd1352264d188eb304b6d",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-10-01_GLMUSDT.npz",
+    "sha256": "33d9a12c5b453f7b85393b3fc489e8d7f13ec597f54c20b354c0588e44d78c84",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-10-01_GRASSUSDT.npz",
+    "sha256": "c5896bc4a0f7005c9d4a4d250e7e824dfd311178854584ab258a295eeebc1636",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-10-01_HUMAUSDT.npz",
+    "sha256": "20f0650294b391b870b57175ca759cdbe579e4a8f42398ab72f08dd376e42827",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-10-01_IDUSDT.npz",
+    "sha256": "a527d4d4f47199bbfee7821ef2e6a13d108cebf1fb082a5bda722df73efe71ca",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-10-01_ILVUSDT.npz",
+    "sha256": "00c24d3abf8e2a4c78c264e22311106b19600a1454d5352a108c369f0589e2ae",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-10-01_INJUSDT.npz",
+    "sha256": "b75ed1470f324dadaa230a13d18d01f094bb909576e9a9adfada69e7353883d5",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-10-01_LABUSDT.npz",
+    "sha256": "cf2bc1b19fdae9e7b4546d5d2a9ef47592804710ee03105946f148699145b6b2",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-10-01_LIGHTUSDT.npz",
+    "sha256": "c6ffd2a10095c351ed7969718d7104cd44aa0d4162e1b58a26d1925c90efc39b",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-10-01_LSKUSDT.npz",
+    "sha256": "8b386245680613442874afd516ef1109a0b259e3e0597624bba15e04ff74af41",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-10-01_MARSCOINUSDT.npz",
+    "sha256": "84d6db3e2ba4524237762a55c1826197f69ec657858f8eadbee4d4f55133c2db",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-10-01_MASKUSDT.npz",
+    "sha256": "2777df9cd119c5f6f56e2ca4ca4560e7987eb4b63388aafd879761c8a607b00e",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-10-01_MINAUSDT.npz",
+    "sha256": "ae83d1238df31745498bff4e0240b67cce3accb4e003e2c37cd732c4e3f1a382",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-10-01_MUSDT.npz",
+    "sha256": "a8e4c0cc17cb1b393e7e61d992e2267bd1693898ca67e3f4e7a7f1270671e223",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-10-01_NMRUSDT.npz",
+    "sha256": "672061fd8364cfa6f6012d0a79946a136d03253c8ccd9e57b6a8f613c5b79bbb",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-10-01_NOTUSDT.npz",
+    "sha256": "156d1175ead7e670acb20102c9993cfac61b6b5197a13ad7ff61b2b8831d989e",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-10-01_OGNUSDT.npz",
+    "sha256": "d4f6ff6454c06c55dd078a6cc7fe64c3ef8d4539deca1e0e9815b50eaea813e7",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-10-01_OPUSDT.npz",
+    "sha256": "51114aa182603c9db4e03d3d3a9d86832c5027849204ad0586adf32a03bc037b",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-10-01_PHAROSUSDT.npz",
+    "sha256": "709e448d8784ea300e2fcf257a6ae4bc9217145c4fddf9d674183ffd64845027",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-10-01_PIPPINUSDT.npz",
+    "sha256": "85921b9eb141286069e76cd66265041afec2860abeac2f23049031b1aacb5ecd",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-10-01_POLUSDT.npz",
+    "sha256": "fa3ad2d4720758f573822067e527330ac7529388dc1db1b2e0a874cdc0d7691e",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-10-01_PORTALUSDT.npz",
+    "sha256": "34cec70edd6839b5f325a5a1bd536dc8a73f19f40cf4c3392986f5fd4a6c6144",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-10-01_REZUSDT.npz",
+    "sha256": "7f32d79f88d3af1e2170387405927120ffbc8c6060005003364c6106db6c04fc",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-10-01_RVNUSDT.npz",
+    "sha256": "835ffaed6bf89eae16956eb01833de7cb03a925a88fbd2af79979d80f064e12f",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-10-01_SKLUSDT.npz",
+    "sha256": "74a19af62518c442be58ada2e8ae958686dae8547467ec4cb4c6dee3f110ce98",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-10-01_SOPHUSDT.npz",
+    "sha256": "d1607cdc3c93c36e269995c0b985bc410a416c225d289a413accfc2018fae606",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-10-01_SPELLUSDT.npz",
+    "sha256": "53bca384db597feb2d4f65c7845a0af8e5e1d4e55daf8a9233caecc89b1318d3",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-10-01_TACUSDT.npz",
+    "sha256": "72d590aca115e2bfbdbd139ee0b96f1a172b07d6f5c17c2167fdc2102a6836d2",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-10-01_THETAUSDT.npz",
+    "sha256": "ecfacc34609095262f16c868d2da000ac78733c5b8a2cfd44831dc03e90a837b",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-10-01_TRADOORUSDT.npz",
+    "sha256": "a5c02d7882393f518f65832771ec44387e69780b43b57105458bdacbd71cfa57",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-10-01_TRUMPUSDT.npz",
+    "sha256": "218a68c9aac9c165d24e88087d1e69b9e1022c6e095003a72fb7d064d684f7fa",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-10-01_TRUTHUSDT.npz",
+    "sha256": "1eac6e2b8d7740d8582d21a6026d3197dd6cb286ae9796201b014205987df2be",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-10-01_TURTLEUSDT.npz",
+    "sha256": "b1bc817811ebe842abfe4507e703494e0b318aa5eaa4aa163b95300ca1c83406",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-10-01_UNIUSDT.npz",
+    "sha256": "46ae9c8a36b261d7eed3928403fecbb2ef86500a0d10ae6497afefa376811a58",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-10-01_USDCUSDT.npz",
+    "sha256": "380e65d5f27a2b0567e04be4ae98c6e87b4fe248afba01f29de6d8c0569f2e12",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-10-01_WOOUSDT.npz",
+    "sha256": "de992e701cc3527679408c69e77aa6f3a9842724ad7b75bb9525f417beaaf0d2",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-10-01_YGGUSDT.npz",
+    "sha256": "630fcdf0e4f64c685dfbfb78483ce0891520e61fd1210ec348251d94b8459846",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-10-01_ZKCUSDT.npz",
+    "sha256": "47fcabf820527647b633429fc788d5cfd4da6e7f75f7c2012797519d59dc4957",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-11-01_1000BONKUSDT.npz",
+    "sha256": "9eb6bd5be719262be33488e364e19a0a9f6629aa5de783779ac3aeb3f91461d9",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-11-01_1000CHEEMSUSDT.npz",
+    "sha256": "0099719f3df2eb21015e4e08c4b75a3201746fa201b67d14de5c55dbbeb51879",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-11-01_1INCHUSDT.npz",
+    "sha256": "66668ab31c1ee3141d0c832e3145107d5855bee7cfcbfeb4a6b955b5e9a90bb5",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-11-01_AGLDUSDT.npz",
+    "sha256": "3116fb941c50a7f5d34f5bb73392d8021fe38f11e9065bc913cef620e77f713f",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-11-01_ALLOUSDT.npz",
+    "sha256": "7597506a528e6490b0ac80609f1ba9bda52753bf165547dc92dc3fb2e47dc26f",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-11-01_ARIAUSDT.npz",
+    "sha256": "30bba6d55fb0f9d72e50140db7696f2c2f23a5a248cefabb69570c35add02f70",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-11-01_ATUSDT.npz",
+    "sha256": "a10f4edc5f80ec788615a9155a7678920a27c50835d390f9c6bd651badba6b9d",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-11-01_AWEUSDT.npz",
+    "sha256": "169e202843d26f6632e461d9993e3945bafa00238917b6cb1f376566c19745cc",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-11-01_BABYUSDT.npz",
+    "sha256": "f9aed9f2560796ab469ed99e5f54c3c1d33fcfb1b57d309841b35dffb71ed03d",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-11-01_BASEDUSDT.npz",
+    "sha256": "d93e26fa4a395ebd218de3d46f9e54fb08d905fa2af9767340f25b1f7aff14fb",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-11-01_BATUSDT.npz",
+    "sha256": "61ba993dd2ecc75c39dd2ce42fec8e82a788314503904049a266c4f5e427c6fe",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-11-01_BBUSDT.npz",
+    "sha256": "81dd3f781b0c32d682232188dc55daef31f642278b5d6c1514786d16fe800180",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-11-01_BEATUSDT.npz",
+    "sha256": "dbdbf58f4afbc5e89c40c0cda559aeebc001d72511c2a6978cc5102e8b8d367f",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-11-01_BELUSDT.npz",
+    "sha256": "d318c86b2d0df8d81a5eb24c85e1c0674e98c590ef0ce21f61ed1371849a3500",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-11-01_BNBUSDT.npz",
+    "sha256": "1a2f4eeaaad180f26cfbc30e15847f681f88e449d50c9d637aa1e43291332e87",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-11-01_BROCCOLI714USDT.npz",
+    "sha256": "afdf30d00aa5a4b6616794d84dc06272cdd767e0e06cea56a277152ff27690a5",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-11-01_BUSDT.npz",
+    "sha256": "53444fa4e9db151d3662be7945bbd825d798765e783f8489aaa5d2770fecf949",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-11-01_CAKEUSDT.npz",
+    "sha256": "2675f295f84f2648e627f0e383493a048b7fcf2ce6e443651edb688b90e84816",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-11-01_CGPTUSDT.npz",
+    "sha256": "f7e7e06d9567e892343fdafbd720336d3c3178d6c0e8fd0896bd81d1b415a633",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-11-01_COWUSDT.npz",
+    "sha256": "a875daa1357a2e478beb436967b300d25fffa6c46ca1a8b5872b1bfeebe1912e",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-11-01_EGLDUSDT.npz",
+    "sha256": "a6cefdacd6187de6db2ba5bbb79ae51fb1a2b7254b99bc5be65c76c60ee5d0a3",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-11-01_ERAUSDT.npz",
+    "sha256": "de48d435283275247f1076156b9259c3e3d5477da5bf96706c1778763d00010a",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-11-01_FOGOUSDT.npz",
+    "sha256": "aa7d4433de01df466cb13474006f5fb9caa9702efd70a6afdcddff6737f7f9f3",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-11-01_GLMUSDT.npz",
+    "sha256": "e0fddbd7c1e25cdee3e433570dd82d5d29b9be80e52a785dc635e5db6276d13c",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-11-01_GRASSUSDT.npz",
+    "sha256": "48094d92b0159fb2031861ca42cc9696ae570cfa6d3eed9018eec3f6a9708059",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-11-01_HUMAUSDT.npz",
+    "sha256": "a15d4a337802ef21f6964e2d3f0aa47cd9c84ba728668a8d181731209938142f",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-11-01_IDUSDT.npz",
+    "sha256": "a41ea04527f267b7818bf8b4e02e1ecced33c5851806847e71109d7f46a9b1f2",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-11-01_ILVUSDT.npz",
+    "sha256": "74fc98ed1511c8150c29d73d08716675869997159c344fca3173de424f75fbc1",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-11-01_INJUSDT.npz",
+    "sha256": "a63ed8f6925ca4fb42ec4f95e7219684901fcba4aab32ca1ecbe5da83c72e63c",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-11-01_LABUSDT.npz",
+    "sha256": "43f4b1d3fc7e1fa27930c88c501afeb620f5310903a130b4ff7777c536f857ca",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-11-01_LIGHTUSDT.npz",
+    "sha256": "f09848bd9ade81eed95578baf9163c26bd4c9d688038a5ae4d0ec376b245e901",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-11-01_LSKUSDT.npz",
+    "sha256": "141ce38db754a692c996bd04e0e0866fff37fc1eede9de12e51ffa30166d5979",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-11-01_MARSCOINUSDT.npz",
+    "sha256": "ab6b91d6b154e075d2dbd805b5746cd076c32c308bedc99efa5732eec8c62e6a",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-11-01_MASKUSDT.npz",
+    "sha256": "07fad64e8aeef2b1f989eaf3b925781d010e0ea545c216ecda4ad8050b0c991c",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-11-01_MINAUSDT.npz",
+    "sha256": "4e4022b68dcdaac70bcb160672bda41286edba65dcdb6c2eb3861a8971961d2f",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-11-01_MUSDT.npz",
+    "sha256": "a10da9cd42792f640e998c72a9c96f0e304f1020d45394804a1d8a4ac9bbc12c",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-11-01_NMRUSDT.npz",
+    "sha256": "6c0792cd4202c353dd48ecaef4ff3bb381ebd4b7d18270fb890f3b4e62b51748",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-11-01_NOTUSDT.npz",
+    "sha256": "deac1b6d0ab37c7c71409aa9caa7abb6ec2ac8801dd665dd33bdd546a19e12b1",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-11-01_OGNUSDT.npz",
+    "sha256": "db29c30f027cbb587ed5cfc1d6183d592afe87501a1f19ed025b7fba32191efa",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-11-01_OPUSDT.npz",
+    "sha256": "aa5a4dc33e202c5a112cbe36d1737f5fe0251f6c84622d40123e9597fab07395",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-11-01_PHAROSUSDT.npz",
+    "sha256": "30301860828a62eb866cff0823df04d7af206a3893de3ea155363fee9f0fa488",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-11-01_PIPPINUSDT.npz",
+    "sha256": "7099cfc04f62c70b78f279d5df3c7b5d7aa2a8b2fa6c948a9c55b729cb6fc08f",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-11-01_POLUSDT.npz",
+    "sha256": "ffb6e6f216c2bb8106d0745d2f2f2cdcb098019f95430476cabc7fd3ed6cf2e1",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-11-01_PORTALUSDT.npz",
+    "sha256": "aa12b852ce5c886c34891907ddfb71a3c6be7bc8a223a5a8424a93685afbadb0",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-11-01_REZUSDT.npz",
+    "sha256": "27e9d11dda15f447c27b692e914aa9ad418e855cf8dafdd6da6db22ac6f23fbf",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-11-01_RVNUSDT.npz",
+    "sha256": "d12e411e327fe1ae2a1da4c71dbaf6e6f4d1c113c1ddd13db69cd310887225d2",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-11-01_SKLUSDT.npz",
+    "sha256": "232ee9dee6e914da887daa0ad5484ba0c91a0ceeeb203a906adb1726fdc37096",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-11-01_SOPHUSDT.npz",
+    "sha256": "41bc5a8d005365267953915f61a5e2c8db105463451567531c3637b70bd170a8",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-11-01_SPELLUSDT.npz",
+    "sha256": "06dcc4567645121484f5095936a3cd824b68d565801d8a448c7779d8890801ee",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-11-01_TACUSDT.npz",
+    "sha256": "233fe8d40014ce889a97bc2e635d1160e13b8fbd922f199062be316753ddd752",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-11-01_THETAUSDT.npz",
+    "sha256": "5992311edc180b7bc23d80ffb1319512c9b2d567893810818be3926820152c37",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-11-01_TRADOORUSDT.npz",
+    "sha256": "7a52a6451af5b12e23e160215d451c06f3114e5cfcd57f8d16895d35ee349775",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-11-01_TRUMPUSDT.npz",
+    "sha256": "16e4978c0f958fb64061316db512a8274d02d158f897c44e551a447ce0e5e275",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-11-01_TRUTHUSDT.npz",
+    "sha256": "9e39bc3f2d4c9ac9e1bd66e351d53769104d9ad3e89e6c673c48321d2bc589d7",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-11-01_TURTLEUSDT.npz",
+    "sha256": "4b88733a8ebba47dc95bcd317ea96f6abde1937c22121206789fad68aba5cebb",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-11-01_UNIUSDT.npz",
+    "sha256": "c8731f70c98dd3b05ab6aed7fdaec66540caca7eebf071dde8c8858c5dbae787",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-11-01_USDCUSDT.npz",
+    "sha256": "dee46a21b5194c3a26cb1010805076a04e753df14d8b6cc4715cd86ca5ce5050",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-11-01_WOOUSDT.npz",
+    "sha256": "950993cdd2bfbc12995f8397a2659d51bb167274d8e4aca5dcad538258732a66",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-11-01_YGGUSDT.npz",
+    "sha256": "50ebada58b6bb3d6766e7889a6e56cd740f8146d350e615d7a2fd5d042a4240a",
+    "kept": "outside git"
+   },
+   {
+    "file": "2026-11-01_ZKCUSDT.npz",
+    "sha256": "3c05e5f93c60a5d6e43c061f93d9bd5f6ce197ff371ad7f03032e7c341ea3de6",
+    "kept": "outside git"
+   }
+  ]
+ }
+}
