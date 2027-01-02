@@ -6,6 +6,12 @@ the unit fixed beforehand in units_DAY.json, every episode at the six delays und
 --v2 adds the settings decided on 2026-12-31 (replay README): the old resend rule beside every delayed
 setting and the drop then trade sensitivity at 1 and 10 ms.
 
+--grid10 (with --v2) starts an episode every 10 s instead of every 30 s, the change appended to ENGINE.md on
+2027-01-01. The compiled engine holds one episode at a time, so the day runs as three 30 s grids offset by 0,
+10 and 20 s, each its own FastRun fed the same events, and the values are put back in time order. The 0 s grid
+is the 30 s grid, with the same random queue seed, so it gives the 30 s values exactly; the 10 and 20 s grids
+take seeds (20261128, 10) and (20261128, 20).
+
 Writes DAY_SYMBOL.json (LCs, means, counts, premia summary, stamp) and the per episode values with the full
 premia to --values, outside git, hashed in the JSON. Refuses to start if any output it would write exists.
 """
@@ -41,6 +47,12 @@ DELAYS_MS = (1, 10, 50, 100, 250, 500)
 T = 10.0
 COUNTING = "section3"
 DEDUPE_MS = (1, 10)
+GRID10_S = 10
+GRID10_OFFSETS_S = (0, 10, 20)
+
+
+def grid10_seed(off):
+    return (20261128,) if off == 0 else (20261128, off)
 
 
 def settings(delays=DELAYS_MS):
@@ -127,6 +139,46 @@ def replay(feeds, st, prem, tick, delta, eps, qty):
     return run.result(), run
 
 
+def replay_grid10(feeds, st, prem, tick, delta, day0, qty):
+    """The 10 s grid as three interleaved 30 s grids, one FastRun each, all fed the same events. Returns the
+    merged result (values in time order, counts and skips summed), the episode start times and the runs."""
+    n = 86400 // E.SPACING_S
+    subs = [[day0 + (off + k * E.SPACING_S) * 1_000_000 for k in range(n)] for off in GRID10_OFFSETS_S]
+    runs = None
+    for ev, last, first in feeds:
+        if runs is None:
+            lo, size = F.bounds(first)
+            runs = [F.FastRun(st, prem, tick, delta, e, lo, size, qty, T, seed=grid10_seed(off))
+                    for e, off in zip(subs, GRID10_OFFSETS_S)]
+        for r in runs:
+            r.feed(ev, last)
+    parts = [r.result() for r in runs]
+    m = len(parts)
+    eps = [0] * (m * n)
+    for j, e in enumerate(subs):
+        eps[j::m] = e
+    if eps != [day0 + k * GRID10_S * 1_000_000 for k in range(86400 // GRID10_S)]:
+        raise ValueError("merged episodes are not the 10 s grid")
+    values = {}
+    for k in parts[0]["values"]:
+        v = [0.0] * (m * n)
+        for j, r in enumerate(parts):
+            v[j::m] = r["values"][k]
+        values[k] = v
+    res = {"values": values, "episodes": sum(r["episodes"] for r in parts)}
+    for c in ("skipped", "short_book", "no_bid_at_decision"):
+        res[c] = sum(r[c] for r in parts)
+    # dropped level updates are a count over the day's book, the same in every run, so it is taken once
+    if len({r["dropped"] for r in parts}) != 1:
+        raise ValueError("the three runs dropped different level updates")
+    res["dropped"] = parts[0]["dropped"]
+    res["counts"] = {k: [sum(r["counts"][k][i] for r in parts) for i in range(len(parts[0]["counts"][k]))]
+                     for k in parts[0]["counts"]}
+    res["by_offset"] = [{"offset_s": off, "seed": list(grid10_seed(off)), "episodes": r["episodes"],
+                         "skipped": r["skipped"], "dropped": r["dropped"]} for off, r in zip(GRID10_OFFSETS_S, parts)]
+    return res, eps, runs
+
+
 def rel(f):
     return Path(os.path.relpath(Path(f).resolve(), ROOT.resolve())).as_posix()
 
@@ -139,7 +191,7 @@ def commit_stamp():
     return c.stdout.strip() + ("+changes" if d.stdout.strip() else "")
 
 
-def run_one(day, sym, raw, out_dir, values_dir, inputs_file, unit_row, unit_file, v2=False):
+def run_one(day, sym, raw, out_dir, values_dir, inputs_file, unit_row, unit_file, v2=False, grid10=False):
     c0, w0 = time.process_time(), time.time()
     out = Path(out_dir) / f"{day}_{sym}.json"
     vf = Path(values_dir) / f"{day}_{sym}.npz"
@@ -166,7 +218,8 @@ def run_one(day, sym, raw, out_dir, values_dir, inputs_file, unit_row, unit_file
     t_solve = time.process_time() - t_solve
     qty = float(unit_row["unit"])
     day0 = int(dt.datetime.strptime(day, "%Y-%m-%d").replace(tzinfo=dt.timezone.utc).timestamp()) * 1_000_000
-    eps = [day0 + k * E.SPACING_S * 1_000_000 for k in range(86400 // E.SPACING_S)]
+    spacing = GRID10_S if grid10 else E.SPACING_S
+    eps = [day0 + k * spacing * 1_000_000 for k in range(86400 // spacing)]
     st = settings_v2() if v2 else settings()
     keys = [s.key() for s in st]
     trades = RW.trades_with_amount(Path(raw) / names[1])
@@ -185,7 +238,12 @@ def run_one(day, sym, raw, out_dir, values_dir, inputs_file, unit_row, unit_file
             yield ev, last, first
 
     t_rep = time.process_time()
-    res, run = replay(checked(feeds), st, prem, tick, delta, eps, qty)
+    if grid10:
+        res, eps_run, _ = replay_grid10(checked(feeds), st, prem, tick, delta, day0, qty)
+        if eps_run != eps:
+            raise ValueError("episode grid mismatch")
+    else:
+        res, run = replay(checked(feeds), st, prem, tick, delta, eps, qty)
     t_rep = time.process_time() - t_rep
     means, lcs = measure(res["values"], keys)
     vals = np.array([res["values"][k] for k in keys], float)
@@ -193,7 +251,7 @@ def run_one(day, sym, raw, out_dir, values_dir, inputs_file, unit_row, unit_file
     np.savez_compressed(vf, keys=np.array(keys), values=vals, episodes=np.array(eps, np.int64),
                         **{f"premia_{d}ms": np.asarray(prem[(d, COUNTING)], float) for d in DELAYS_MS})
     ru = resource.getrusage(resource.RUSAGE_SELF)
-    body = {"day": day, "symbol": sym, "T": T, "spacing_s": E.SPACING_S, "counting_in_replay": COUNTING,
+    body = {"day": day, "symbol": sym, "T": T, "spacing_s": spacing, "counting_in_replay": COUNTING,
             "inputs": {"sigma_per_sqrt_s": sigma, "delta": delta, "mu_buy_per_s": mu, "tick": tick,
                        "delta_ticks": math.floor(delta / tick + 1e-9)},
             "unit": unit_row["unit"], "unit_notional_binds": unit_row["notional_binds"], "opening_mid": first_mid[0],
@@ -207,7 +265,9 @@ def run_one(day, sym, raw, out_dir, values_dir, inputs_file, unit_row, unit_file
                                    "dedupes"],
                        "episodes_run": res["episodes"] - res["skipped"], "by_setting": res["counts"]},
             "rules": {"settings": "v2" if v2 else "base", "delayed_resend_default": "keep",
-                      "dedupe_ms": list(DEDUPE_MS) if v2 else []},
+                      "dedupe_ms": list(DEDUPE_MS) if v2 else [],
+                      **({"episode_grid": "10 s, appended to ENGINE.md 2027-01-01, run as three 30 s grids offset "
+                                          "0, 10, 20 s", "by_offset": res["by_offset"]} if grid10 else {})},
             "cpu_s": time.process_time() - c0, "solve_cpu_s": t_solve, "replay_cpu_s": t_rep,
             "wall_s": time.time() - w0, "peak_rss_mb": ru.ru_maxrss / 1024,
             "input_bytes": sum((Path(raw) / n).stat().st_size for n in names),
@@ -216,7 +276,9 @@ def run_one(day, sym, raw, out_dir, values_dir, inputs_file, unit_row, unit_file
                                             {"file": rel(unit_file),
                                              "sha256": hashlib.sha256(Path(unit_file).read_bytes()).hexdigest()}],
                            "values_file": {"file": vf.name, "sha256": tardis.sha256(vf), "kept": "outside git"},
-                           "random_queue_seed": "engine default (20261128, setting index)"}}
+                           "random_queue_seed": ("(20261128, setting index) on the 0 s grid, (20261128, offset s, "
+                                                 "setting index) on the 10 and 20 s grids") if grid10 else
+                           "engine default (20261128, setting index)"}}
     out.write_text(json.dumps(body, indent=1))
     return {"symbol": sym, "cpu_s": body["cpu_s"], "wall_s": body["wall_s"], "peak_rss_mb": body["peak_rss_mb"]}
 
@@ -232,7 +294,10 @@ def main():
     p.add_argument("--inputs", default=str(INPUTS))
     p.add_argument("--units", help="default OUT/units_DAY.json")
     p.add_argument("--v2", action="store_true")
+    p.add_argument("--grid10", action="store_true")
     a = p.parse_args()
+    if a.grid10 and not a.v2:
+        sys.exit("--grid10 runs only with --v2")
     out = Path(a.out)
     unit_file = Path(a.units) if a.units else out / f"units_{a.day}.json"
     units = json.loads(unit_file.read_text())["units"]
@@ -248,7 +313,7 @@ def main():
     w0 = time.time()
     with ProcessPoolExecutor(a.jobs, max_tasks_per_child=1) as ex:
         futs = [ex.submit(run_one, a.day, s, a.raw, out, a.values, Path(a.inputs) / f"{a.day}_{s}.json", units[s], unit_file,
-                          a.v2)
+                          a.v2, a.grid10)
                 for s in todo]
         done = []
         for s, f in zip(todo, futs):
