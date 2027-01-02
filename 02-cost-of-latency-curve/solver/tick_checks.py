@@ -25,7 +25,7 @@ def k1():
     worst = 0.0
     for ms in MS:
         dt = ms / 1000
-        sol = tick.solve(0.01, GS["delta"], GS["mu"], 0.0, dt, T)
+        sol = tick.solve(0.01, GS["delta"], GS["mu"], 0.0, dt, T, slots="net")
         for c in C:
             worst = max(worst, abs(sol.lc[c] - arrivals.lc0(GS["mu"] * dt, sol.n, c, "poisson")))
     return {"worst": worst, "pass": worst <= 1e-12}
@@ -40,7 +40,7 @@ def k2():
             gaps = []
             for ld in (10, 100, 1000, 10000):
                 lam = ld / dt
-                gaps.append(abs(tick.solve(s / math.sqrt(lam), d, mu, lam, dt, T).lc[c] - b[c]))
+                gaps.append(abs(tick.solve(s / math.sqrt(lam), d, mu, lam, dt, T, slots="net").lc[c] - b[c]))
             out[f"{dt:g}_{c}"] = gaps
             ok &= bool(np.all(np.diff(gaps) < 0) and gaps[-1] < 0.002)
     return {"gaps": out, "pass": ok}
@@ -49,7 +49,7 @@ def k2():
 def k3():
     rows, ok, ok_q0 = [], True, True
     for lam, hd, mu in K3_SET:
-        sols = [tick.solve(hd * D, D, mu, lam, ms / 1000, T) for ms in (1, 0.1, 0.01)]
+        sols = [tick.solve(hd * D, D, mu, lam, ms / 1000, T, slots="net") for ms in (1, 0.1, 0.01)]
         lc = [x.lc["section3"] for x in sols]
         good = bool(lc[0] > lc[1] > lc[2] and lc[2] < 1e-3)
         slope = float(np.polyfit(np.log([1, 0.1, 0.01]), np.log(lc), 1)[0]) if min(lc) > 0 else None
@@ -64,7 +64,7 @@ def k3():
 def k4():
     rows, ok, ok_q0, plain_all = [], True, True, []
     for lam, hd, mu in K4_GRID:
-        sols = [tick.solve(hd * D, D, mu, lam, ms / 1000, T) for ms in MS]
+        sols = [tick.solve(hd * D, D, mu, lam, ms / 1000, T, slots="net") for ms in MS]
         lc = [x.lc["section3"] for x in sols]
         good = bool(np.all(np.diff(lc) >= -1e-9))
         plain_all += [x.lc_plain[c] for x in sols for c in C]
@@ -78,7 +78,7 @@ def k4():
 
 def k5_at(hd):
     dt, lam = 0.5, 3.5
-    sols = [tick.solve(hd * D, D, x / dt, lam, dt, T) for x in K5_X]
+    sols = [tick.solve(hd * D, D, x / dt, lam, dt, T, slots="net") for x in K5_X]
     lc = {c: [s.lc[c] for s in sols] for c in C}
     inside = all(np.isfinite(v) and 0.0 <= v <= 1.0 for c in C for v in lc[c])
     i0 = K5_X.index(0.99)
@@ -120,7 +120,7 @@ def k6():
 
 
 def simulate(h, delta, mu, lam, dt, jumps, paths, seed):
-    sol = tick.solve(h, delta, mu, lam, dt, T, jumps)
+    sol = tick.solve(h, delta, mu, lam, dt, T, jumps, slots="net")
     prem = sol.premia["figure6"]
     kmin, pmf = tick.increment(lam * dt, jumps)
     g = np.random.default_rng(np.random.SeedSequence([SEED, seed]))

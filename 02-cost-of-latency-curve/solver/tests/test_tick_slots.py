@@ -92,7 +92,7 @@ def test_one_jump_law():
 
 
 def test_without_jumps_every_slot_model_is_the_same():
-    want = tick.solve(0.01, 0.058, 0.2, 0.0, 0.1, T).lc
+    want = tick.solve(0.01, 0.058, 0.2, 0.0, 0.1, T, slots="net").lc
     for s in tick.SLOTS:
         got = tick.solve(0.01, 0.058, 0.2, 0.0, 0.1, T, slots=s).lc
         assert got == pytest.approx(want, abs=1e-12)
@@ -100,7 +100,7 @@ def test_without_jumps_every_slot_model_is_the_same():
 
 @pytest.mark.parametrize("hd,lam,mu,dt", [(30.0, 3.5, 0.12, 0.25), (0.8, 3.5, 3.8, 0.5), (1.0, 20.0, 0.1, 0.1)])
 def test_first_passage_is_never_worth_more_than_net(hd, lam, mu, dt):
-    net = tick.solve(hd * 0.01, 0.01, mu, lam, dt, T).h0
+    net = tick.solve(hd * 0.01, 0.01, mu, lam, dt, T, slots="net").h0
     fp = tick.solve(hd * 0.01, 0.01, mu, lam, dt, T, slots="first_passage").h0
     for c in net:
         assert fp[c] <= net[c] + 1e-15
@@ -115,7 +115,7 @@ def test_unknown_slot_model_is_refused():
 def test_terms_at_any_price_agree_with_the_candidates(slots):
     h, delta, mu, lam, dt, jumps = 0.4, 1.0, 2.0, 3.0, 0.08, {1: 2.0, 2: 1.0}
     u, A, B, C = tick.candidates_slots(h, delta, mu, lam, dt, jumps, slots)
-    a, b, c = tick.slot_terms_at(u, h, delta, mu, lam, dt, jumps, slots)
+    a, b, c = tick.slot_terms_at(u, h, delta, mu, lam, dt, jumps, slots=slots)
     for x, y in ((A, a), (B, b), (C, c)):
         assert np.max(np.abs(x - y)) < 1e-12
 
@@ -125,7 +125,7 @@ def test_terms_at_any_price_match_enumeration(slots):
     h, delta, mu, lam, dt, jumps = 0.4, 1.0, 2.0, 3.0, 0.06, {1: 1.0}
     p = -math.expm1(-mu * dt)
     for u in (-0.1, 0.13, 0.55, 0.9, 1.31, 1.77):
-        a, b, c = (x[0] for x in tick.slot_terms_at([u], h, delta, mu, lam, dt, jumps, slots))
+        a, b, c = (x[0] for x in tick.slot_terms_at([u], h, delta, mu, lam, dt, jumps, slots=slots))
         if slots == "first_passage":
             assert (a, b, c) == pytest.approx(brute_fp(u, h, delta, lam * dt, jumps), abs=1e-7)
         else:
@@ -134,8 +134,8 @@ def test_terms_at_any_price_match_enumeration(slots):
 
 @pytest.mark.parametrize("slots", ["first_passage", "path", "one_jump"])
 def test_policy_value_of_the_optimal_premia_is_h0(slots):
-    sol = tick.solve(0.3, 1.0, 2.0, 3.0, 0.25, 3.0, {1: 1.0, 4: 0.5}, slots)
-    v = tick.policy_value(sol.premia["figure6"], 0.3, 1.0, 2.0, 3.0, 0.25, {1: 1.0, 4: 0.5}, slots)
+    sol = tick.solve(0.3, 1.0, 2.0, 3.0, 0.25, 3.0, {1: 1.0, 4: 0.5}, slots=slots)
+    v = tick.policy_value(sol.premia["figure6"], 0.3, 1.0, 2.0, 3.0, 0.25, {1: 1.0, 4: 0.5}, slots=slots)
     assert v == pytest.approx(sol.h0["figure6"], rel=1e-10)
 
 
@@ -145,7 +145,7 @@ def test_candidates_beat_a_grid_of_prices(slots):
     p = -math.expm1(-mu * dt)
     u, A, B, C = tick.candidates_slots(h, delta, mu, lam, dt, jumps, slots)
     grid = np.linspace(-1.0, u.max() + 1.0, 801 if slots == "path" else 4001)
-    a, b, c = tick.slot_terms_at(grid, h, delta, mu, lam, dt, jumps, slots)
+    a, b, c = tick.slot_terms_at(grid, h, delta, mu, lam, dt, jumps, slots=slots)
     for h1 in (0.0, 0.3, 0.9):
         best = max(h1, float(np.max(p * A + h1 * (B - p * C))))
         assert float(np.max(p * a + h1 * (b - p * c))) <= best + 1e-12

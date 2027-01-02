@@ -5,10 +5,10 @@ integers, given as {k: weight} for k > 0. Buyers come with chance 1 - exp(-mu dt
 An order at u over the bid seen dt earlier fills at the bid if u - X <= 0, and with a buyer if
 0 < u - X <= delta. LC is against the value without latency, (D.5) of the working paper's Appendix D.
 
-slots picks how a slot is read: "net" (the default, both checks against the move at the slot's end),
+slots picks how a slot is read: "net" (both checks against the move at the slot's end),
 "first_passage" (crossed if the bid reaches u at any time in the slot), "one_jump" (at most one jump,
 chance 1 - exp(-lam dt)) or "path" (first passage, and buyers at Poisson times inside the slot meet
-the order at the bid of that moment).
+the order at the bid of that moment). It has no default since 2027-01-01, so every call names it.
 """
 
 import math
@@ -243,7 +243,7 @@ def _at(u, h, delta):
     return b, np.maximum(w, 0)
 
 
-def slot_terms_at(u, h, delta, mu, lam, dt, jumps=ONE_STEP, slots="net"):
+def slot_terms_at(u, h, delta, mu, lam, dt, jumps=ONE_STEP, *, slots):
     """A, B, C as in candidates_slots, for any finite premia u."""
     u = np.asarray(u, dtype=float)
     p = -math.expm1(-mu * dt)
@@ -302,7 +302,7 @@ def _check(sigma_like, delta, mu, lam, dt, T):
     return core.slots(1.0, 1.0, 1e-300, dt, T)
 
 
-def solve(h, delta, mu, lam, dt, T, jumps=ONE_STEP, slots="net"):
+def solve(h, delta, mu, lam, dt, T, jumps=ONE_STEP, *, slots):
     """Both countings from one run of n + 1 slots, as core.solve."""
     n = _check(h, delta, mu, lam, dt, T)
     if slots not in SLOTS:
@@ -321,11 +321,11 @@ def solve(h, delta, mu, lam, dt, T, jumps=ONE_STEP, slots="net"):
                     premia={"section3": prem[1:].copy(), "figure6": prem.copy()})
 
 
-def lc(h, delta, mu, lam, dt, T, counting="section3", jumps=ONE_STEP, slots="net"):
-    return solve(h, delta, mu, lam, dt, T, jumps, slots).lc[core._counting(counting)]
+def lc(h, delta, mu, lam, dt, T, counting="section3", jumps=ONE_STEP, *, slots):
+    return solve(h, delta, mu, lam, dt, T, jumps, slots=slots).lc[core._counting(counting)]
 
 
-def policy_value(u, h, delta, mu, lam, dt, jumps=ONE_STEP, slots="net"):
+def policy_value(u, h, delta, mu, lam, dt, jumps=ONE_STEP, *, slots):
     """h_0 of the premia u_0..u_{m-1} followed by a market order, under jump dynamics."""
     if slots != "net":
         return _policy_value_slots(u, h, delta, mu, lam, dt, jumps, slots)
@@ -349,7 +349,7 @@ def _policy_value_slots(u, h, delta, mu, lam, dt, jumps, slots):
     u = np.asarray(u, dtype=float)
     p = -math.expm1(-float(mu) * float(dt))
     fin = np.unique(u[np.isfinite(u)])
-    terms = dict(zip(fin, zip(*slot_terms_at(fin, h, delta, mu, lam, dt, jumps, slots)))) if fin.size else {}
+    terms = dict(zip(fin, zip(*slot_terms_at(fin, h, delta, mu, lam, dt, jumps, slots=slots)))) if fin.size else {}
     v = 0.0
     for ui in u[::-1]:
         if ui == math.inf:
@@ -362,11 +362,11 @@ def _policy_value_slots(u, h, delta, mu, lam, dt, jumps, slots):
     return v
 
 
-def brownian_policy_lc(sigma, h, delta, mu, lam, dt, T, counting="section3", jumps=ONE_STEP, slots="net"):
+def brownian_policy_lc(sigma, h, delta, mu, lam, dt, T, counting="section3", jumps=ONE_STEP, *, slots):
     """LC under jump dynamics of the premia that are best for the Brownian bid (rule A)."""
     from . import arrivals
     sol = arrivals.solve(sigma, delta, mu, dt, T, arrivals="poisson")
     u = sol.premia[core._counting(counting)]
-    v = policy_value(u, h, delta, mu, lam, dt, jumps, slots)
+    v = policy_value(u, h, delta, mu, lam, dt, jumps, slots=slots)
     q = cross_chance(h, delta, jumps) if lam > 0 else 0.0
     return 1.0 - v / hbar(delta, mu, lam, q, T)

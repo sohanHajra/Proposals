@@ -24,7 +24,7 @@ def test_increment_is_a_symmetric_law_with_the_right_variance(lam_dt, jumps):
 def test_no_jumps_is_the_sigma_zero_value_under_rule_a():
     for ms in (1, 100, 500):
         dt = ms / 1000
-        sol = tick.solve(0.01, GS["delta"], GS["mu"], 0.0, dt, T)
+        sol = tick.solve(0.01, GS["delta"], GS["mu"], 0.0, dt, T, slots="net")
         for c in core.COUNTINGS:
             assert sol.lc[c] == pytest.approx(arrivals.lc0(GS["mu"] * dt, sol.n, c, "poisson"), abs=1e-12)
 
@@ -32,13 +32,13 @@ def test_no_jumps_is_the_sigma_zero_value_under_rule_a():
 def test_many_small_jumps_approach_the_brownian_lc():
     dt = 0.5
     b = arrivals.solve(dt=dt, T=T, arrivals="poisson", **GS).lc["section3"]
-    gaps = [abs(tick.lc(GS["sigma"] / math.sqrt(x / dt), GS["delta"], GS["mu"], x / dt, dt, T) - b)
+    gaps = [abs(tick.lc(GS["sigma"] / math.sqrt(x / dt), GS["delta"], GS["mu"], x / dt, dt, T, slots="net") - b)
             for x in (10, 1000, 10000)]
     assert gaps[0] > gaps[1] > gaps[2] and gaps[2] < 0.002
 
 
 def test_lc_goes_to_zero_with_the_delay_when_jumps_are_small():
-    lc = [tick.lc(0.008, 0.01, 3.8, 3.5, ms / 1000, T) for ms in (1, 0.1, 0.01)]
+    lc = [tick.lc(0.008, 0.01, 3.8, 3.5, ms / 1000, T, slots="net") for ms in (1, 0.1, 0.01)]
     assert lc[0] > lc[1] > lc[2] > 0 and lc[2] < 1e-3
     assert np.polyfit(np.log([1, 0.1, 0.01]), np.log(lc), 1)[0] == pytest.approx(1.0, abs=0.05)
 
@@ -52,7 +52,7 @@ def test_value_without_latency_follows_d5():
 
 def test_any_mu_dt_is_solved():
     for x in (0.5, math.log(2), 1.0, 1.88, 4.0):
-        sol = tick.solve(0.008, 0.01, x / 0.5, 3.5, 0.5, T)
+        sol = tick.solve(0.008, 0.01, x / 0.5, 3.5, 0.5, T, slots="net")
         assert all(0.0 <= v <= 1.0 for v in sol.lc.values())
 
 
@@ -72,24 +72,33 @@ def test_candidates_beat_a_fine_grid():
 
 
 def test_policy_value_of_the_best_premia_is_h0():
-    sol = tick.solve(0.01, 0.01, 0.12, 3.5, 0.5, T)
+    sol = tick.solve(0.01, 0.01, 0.12, 3.5, 0.5, T, slots="net")
     for c in core.COUNTINGS:
-        assert tick.policy_value(sol.premia[c], 0.01, 0.01, 0.12, 3.5, 0.5) == pytest.approx(sol.h0[c], rel=1e-12)
+        assert tick.policy_value(sol.premia[c], 0.01, 0.01, 0.12, 3.5, 0.5, slots="net") == pytest.approx(sol.h0[c], rel=1e-12)
 
 
 def test_brownian_premia_do_no_better_than_the_best_ones():
     s, d, mu = 0.004, 0.01, 1.0
     for c in core.COUNTINGS:
-        best = tick.lc(0.006, d, mu, 2.0, 0.1, T, c)
-        assert tick.brownian_policy_lc(s, 0.006, d, mu, 2.0, 0.1, T, c) >= best - 1e-12
+        best = tick.lc(0.006, d, mu, 2.0, 0.1, T, c, slots="net")
+        assert tick.brownian_policy_lc(s, 0.006, d, mu, 2.0, 0.1, T, c, slots="net") >= best - 1e-12
 
 
 @pytest.mark.parametrize("bad", [dict(lam=-1.0), dict(h=0.0), dict(delta=-0.01), dict(dt=0.3)])
 def test_bad_inputs_are_refused(bad):
-    args = dict(h=0.01, delta=0.01, mu=1.0, lam=1.0, dt=0.1, T=T)
+    args = dict(h=0.01, delta=0.01, mu=1.0, lam=1.0, dt=0.1, T=T, slots="net")
     args.update(bad)
     with pytest.raises(ValueError):
         tick.solve(**args)
+
+
+def test_slot_model_must_be_named():
+    for f, args in ((tick.solve, (0.01, 0.01, 1.0, 1.0, 0.1, T)), (tick.lc, (0.01, 0.01, 1.0, 1.0, 0.1, T)),
+                    (tick.policy_value, ([0.01], 0.01, 0.01, 1.0, 1.0, 0.1)),
+                    (tick.slot_terms_at, ([0.01], 0.01, 0.01, 1.0, 1.0, 0.1)),
+                    (tick.brownian_policy_lc, (0.004, 0.01, 0.01, 1.0, 1.0, 0.1, T))):
+        with pytest.raises(TypeError):
+            f(*args)
 
 
 def test_jump_law_must_be_given_on_positive_sizes():

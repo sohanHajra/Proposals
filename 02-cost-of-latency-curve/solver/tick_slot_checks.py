@@ -49,11 +49,11 @@ def build_days():
                 t0 = time.time()
                 rows = {}
                 for ms in MS + SMALL[1:]:
-                    sol = tick.solve(h, delta, mu, lam, ms / 1000, T, j, s)
+                    sol = tick.solve(h, delta, mu, lam, ms / 1000, T, j, slots=s)
                     row = {"lc": sol.lc, "lc_plain": sol.lc_plain, "h0": sol.h0, "hbar": sol.hbar}
                     if ms in MS:
                         row["brownian_premia_lc"] = {c: tick.brownian_policy_lc(sig, h, delta, mu, lam, ms / 1000, T,
-                                                                                c, j, s) for c in C}
+                                                                                c, j, slots=s) for c in C}
                     rows[str(ms)] = row
                 six = [rows[str(ms)] for ms in MS]
                 small = [rows[str(ms)]["lc"]["section3"] for ms in SMALL]
@@ -80,7 +80,7 @@ def finest():
         for rname, (h, j) in readings(d).items():
             grid = (1, 0.1, 0.01, 0.001) if rname != "measured_jumps" else (1, 0.1, 0.01)
             for s in SLOTS:
-                gap = [1 - tick.solve(h, d["delta"], d["mu_buy_per_s"], d["lam_per_s"], ms / 1000, T, j, s
+                gap = [1 - tick.solve(h, d["delta"], d["mu_buy_per_s"], d["lam_per_s"], ms / 1000, T, j, slots=s
                                       ).h0["section3"] / tick.hbar(d["delta"], d["mu_buy_per_s"], d["lam_per_s"],
                                                                    tick.cross_chance(h, d["delta"], j), T)
                        for ms in grid]
